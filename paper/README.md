@@ -113,6 +113,12 @@ separately budgeted, one-entry **new model** smoke.
 
 ## PAL native-source evaluation
 
+The [C companion](../benchmarks/nfv-micro-bench-c/README.md) separately lowers all
+206 programs to C with opaque Python-like values and declared environment APIs.
+It preserves the original intent and reference/mutant pairing without changing
+this dataset. It is not yet a semantically validated port or accepted PAL model;
+environment/intent formalization is still required before NFV evaluation.
+
 [PAL](https://github.com/FStarLang/pal) supports C only. All **206** retained
 nfv-micro-bench programs are Python; a native PAL evaluation must abort.
 NFV does not use agents to translate them into a supported language and does

@@ -15,6 +15,7 @@ benchmark runs spend credits and require explicit authorization.
 |---|---|
 | `nfv/` | Core implementation: agents, Dafny/CBMC/PAL backends, shared config and Copilot client |
 | `paper/` | Paper artifact (arXiv:2608.21516): dataset, retained results, smoke replay |
+| `benchmarks/nfv-micro-bench-c/` | Structural C companion of all 206 entries; open environment declarations, not validated PAL models |
 | `paper/data/nl2post_safe.json` | Main dataset; `paper/results/*.jsonl` are the retained paper runs, indexed by `paper/manifest.json` and `paper/provenance/` |
 | `tests/` | Core and artifact tests |
 | `workflow/` | `nfv-workflow` package: PR collection, Dafny refutation pipeline, publication |
@@ -134,6 +135,10 @@ under `workflow/tests/.general-scratch/`; never commit them.
   `paper/results`; they are checksum-pinned and marked `-text` in
   `.gitattributes`. Public docs must not reveal private provenance; keep model
   configuration generic.
+- Regenerate the separate C companion with `python -m paper.convert_c`.
+  Preserve its original pairing, intent and source hashes. Opaque environment
+  APIs avoid bounded-value substitutions; structural conversion and C parsing
+  do not establish semantic equivalence or PAL acceptance.
 - The general (workflow) path translates C, C++, Java, C#, Go, JavaScript,
   TypeScript, Python and Rust to **Dafny only**; CBMC is used only by the paper
   artifact.
