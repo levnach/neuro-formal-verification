@@ -37,6 +37,12 @@ jobs:
         with:
           github-token: ${{ github.token }}
           run-id: 46530149530
+          name: nfv-bench-statistics-46530149530-1
+          path: original-statistics
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46530149530
           name: nfv-bench-inputs-46530149530-1
           path: prepared
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c

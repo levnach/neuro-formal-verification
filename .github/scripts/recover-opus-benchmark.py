@@ -95,19 +95,29 @@ def main():
                 if summary["run"] == identity and summary["completed"] is False
                 and summary["evaluated"] == 198]
     require(len(partials) == 1, "Expected the preserved native 198-entry partial publication")
-    original, original_url = partials[0]
+    published_partial, original_url = partials[0]
+    original_path = Path("original-statistics/summary.json")
+    require(hashlib.sha256(original_path.read_bytes()).hexdigest()
+            == "a21b08be08dc3e5cdbe6a6901b415578797d16096b997e724db3e7e0ce81b80a",
+            "Original native partial artifact changed")
+    original = json.loads(original_path.read_text())
+    require(original["run"] == identity and original["completed"] is False
+            and all(original[key] == published_partial[key] for key in ("evaluated", "matched", "decisive")),
+            "Original partial artifact disagrees with its preserved publication")
     summary = bench.summarize("prepared", "evidence", "statistics",
                               workers_succeeded=True, usage_directory="accounted-usage",
                               fallback="agent-backups")
     require(summary["completed"] and summary["evaluated"] == 206 and not summary["errors"]
             and summary["ai_credits"]["complete"], "Native recovery checks did not complete")
     retained = {row["id"]: row for row in summary["rows"]}
-    require(all(retained[row["id"]] == row for row in original["rows"]),
+    original_rows = [row for row in original["rows"] if row["status"] != "not evaluated"]
+    require(len(original_rows) == 198 and all(retained[row["id"]] == row for row in original_rows),
             "An original evaluated case changed")
     provenance = {
         "run_id": RUN, "frozen_run": identity, "completed_inference_repeated": False,
         "previously_completed_cases_preserved": 198, "previously_unstarted_cases_completed": 8,
         "original_partial_publication": original_url,
+        "original_partial_artifact_sha256": hashlib.sha256(original_path.read_bytes()).hexdigest(),
         "excluded_unstarted_activation": {"artifact": UNSTARTED, **excluded},
         "accounted_actual_worker_artifacts": [path.name for path in artifacts if path.name != UNSTARTED],
         "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
