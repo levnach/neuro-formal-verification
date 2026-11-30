@@ -111,6 +111,41 @@ equivalence; historical admission gates are not rerun. CBMC bounded success
 remains **abstain**. [Setup](SETUP.md#bounded-new-model-smoke) also provides a
 separately budgeted, one-entry **new model** smoke.
 
+## PAL native-source evaluation
+
+[PAL](https://github.com/FStarLang/pal) supports C only. All **206** retained
+nfv-micro-bench programs are Python; a native PAL evaluation must abort.
+NFV does not use agents to translate them into a supported language and does
+not modify the frozen dataset.
+
+Dispatch the existing **NFV nightly micro-benchmark** Actions workflow with
+`backend=pal` and `entries=206`. Its isolated Ubuntu job records the unsupported
+languages in `nfv-pal-evidence/summary.json` and fails before tool installation
+or inference. The default/scheduled Dafny review runs remain unchanged.
+
+For a separately supplied native C dataset, each entry must declare
+`language: "c"` and carry its own PAL contracts in `code`; NFV does not generate
+or repair code or annotations. Set `NFV_PAL_ROOT` to a binary package bundling
+the matching F*/Pulse cache, then run:
+
+```text
+python -m nfv.pal --data native-c.json --out .nfv-work/pal
+```
+
+PAL translates the exact supplied C with `--portable`; F* checks every emitted
+interface and implementation. Evidence retains the generated modules and
+diagnostics. Success proves the supplied contracts in PAL's model; failure
+is **abstain**, never a refutation. These are not the paper's retained
+Python-to-Dafny/CBMC experiments.
+
+Actions can evaluate a native C dataset committed on its selected trusted ref
+using the `pal_dataset` input. After successful language admission, the Ubuntu
+job installs a checksum-pinned PAL package from upstream run `44658555223`
+(commit `5bff9b42a0fce69d8b991746b64f40ce8830725f`). PAL has no published
+release yet; expiration of that artifact fails installation explicitly.
+Local packages may be built using PAL's documented Ubuntu setup or its native
+Windows toolchain; PowerShell alone is not a PAL build environment.
+
 ## Notes
 
 These experiments accompany [arXiv:2608.21516](https://arxiv.org/abs/2608.21516);
