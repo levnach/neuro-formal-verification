@@ -122,6 +122,9 @@ environment/intent formalization is still required before NFV evaluation.
 The [PAL NFV run design](../benchmarks/nfv-micro-bench-c/PAL_RUN.md) specifies
 pair-shared frozen assumptions, a five-pair Ubuntu pilot and proof-only scoring.
 It is not an implemented or authorized inference run.
+The Actions `backend=pal-companion` path runs all 206 C bundles through strict
+PAL source admission and retains diagnostics. It does not formalize the
+environment or prove the assertions, so it publishes no NFV benchmark score.
 
 [PAL](https://github.com/FStarLang/pal) supports C only. All **206** retained
 nfv-micro-bench programs are Python; a native PAL evaluation must abort.

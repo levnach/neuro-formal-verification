@@ -8,16 +8,16 @@ on:
   workflow_dispatch:
     inputs:
       backend:
-        description: Dafny review pipeline or native C PAL (aborts on unsupported languages)
+        description: Dafny, preannotated PAL, or full C companion PAL source admission
         type: choice
-        options: ["dafny", "pal"]
+        options: ["dafny", "pal", "pal-companion"]
         default: "dafny"
       pal_dataset:
         description: Native PAL dataset in the trusted checkout (retained micro-bench is unsupported Python)
         type: string
         default: "paper/data/nl2post_safe.json"
       entries:
-        description: Entries to evaluate (5 is a pilot; scheduled runs always use 206)
+        description: Dafny entry count (scheduled runs and PAL companion admission always use 206)
         type: choice
         options: ["206", "5"]
         default: "206"
@@ -27,20 +27,21 @@ permissions:
   copilot-requests: none
 
 concurrency:
-  group: nfv-micro-bench-${{ github.repository }}${{ inputs.backend == 'pal' && format('-pal-{0}', github.run_id) || '' }}
+  group: nfv-micro-bench-${{ github.repository }}${{ (inputs.backend == 'pal' || inputs.backend == 'pal-companion') && format('-pal-{0}', github.run_id) || '' }}
   cancel-in-progress: false
 
 jobs:
   pal:
-    if: github.event_name == 'workflow_dispatch' && inputs.backend == 'pal'
+    if: github.event_name == 'workflow_dispatch' && (inputs.backend == 'pal' || inputs.backend == 'pal-companion')
     runs-on: ubuntu-22.04
-    timeout-minutes: 15
+    timeout-minutes: ${{ inputs.backend == 'pal-companion' && 130 || 15 }}
     permissions:
       contents: read
       actions: read
       copilot-requests: none
     env:
-      PAL_DATASET: ${{ inputs.pal_dataset || 'paper/data/nl2post_safe.json' }}
+      PAL_DATASET: ${{ inputs.backend == 'pal-companion' && 'benchmarks/nfv-micro-bench-c/manifest.json' || inputs.pal_dataset || 'paper/data/nl2post_safe.json' }}
+      PAL_BACKEND: ${{ inputs.backend }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -49,7 +50,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Abort unsupported languages before installing tools or invoking inference
-        run: python -m nfv.pal --data "$PAL_DATASET" --out pal-evidence --preflight
+        run: |
+          if [ "$PAL_BACKEND" = pal-companion ]; then
+            python -m nfv.pal_companion --manifest "$PAL_DATASET" --out pal-evidence --preflight
+          else
+            python -m nfv.pal --data "$PAL_DATASET" --out pal-evidence --preflight
+          fi
       - name: Install pinned Ubuntu PAL package with matching F*/Pulse
         env:
           GH_TOKEN: ${{ github.token }}
@@ -65,7 +71,12 @@ jobs:
           tar -xzf "$archive" -C "$RUNNER_TEMP/pal-package"
           echo "NFV_PAL_ROOT=$RUNNER_TEMP/pal-package/pal-0.1.0-5bff9b4-linux-x86_64" >> "$GITHUB_ENV"
       - name: Evaluate native sources with PAL, without agent translation
-        run: python -m nfv.pal --data "$PAL_DATASET" --out pal-evidence
+        run: |
+          if [ "$PAL_BACKEND" = pal-companion ]; then
+            python -m nfv.pal_companion --manifest "$PAL_DATASET" --out pal-evidence --timeout 30
+          else
+            python -m nfv.pal --data "$PAL_DATASET" --out pal-evidence
+          fi
       - name: Retain language admission and verification evidence even on abort
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -76,7 +87,7 @@ jobs:
           retention-days: 30
 
   prepare:
-    if: vars.NFV_BENCH_ENABLED == 'true' && (github.event_name != 'workflow_dispatch' || inputs.backend != 'pal')
+    if: vars.NFV_BENCH_ENABLED == 'true' && (github.event_name != 'workflow_dispatch' || (inputs.backend != 'pal' && inputs.backend != 'pal-companion'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

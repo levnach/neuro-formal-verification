@@ -47,6 +47,14 @@ pair-shared frozen environment contracts, complete-property correspondence,
 annotation-only proof repairs, budgets and retained evidence. It is a design,
 not a runnable or authorized inference sweep.
 
+`backend=pal-companion` in `nfv-micro-bench.yml` runs the **full 206-entry source
+admission stage** on the selected trusted branch. It verifies captured hashes
+before tool installation, sends each implementation/assertion bundle to pinned
+Ubuntu PAL and retains all translation diagnostics in `nfv-pal-evidence`.
+It neither runs agents nor executes benchmark code. Translation failures and the
+missing accepted environment/property models keep the job visibly unsuccessful;
+the artifact is not an NFV proof score or completed NFV evaluation.
+
 ## Reproduce and validate
 
 From the repository root:

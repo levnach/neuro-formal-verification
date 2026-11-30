@@ -5,6 +5,9 @@ Licensed under the MIT License. -->
 
 **Status: design, not an implemented or executed NFV run.** The repository has a
 native preannotated PAL verifier and structural C implementation/assertion ports.
+The full 206-entry PAL source-admission stage is runnable through
+`backend=pal-companion` in `nfv-micro-bench.yml`; its artifacts retain diagnostics,
+not accepted NFV results.
 It does not yet have PAL-specific environment formalization, property acceptance,
 annotation-only repair or benchmark orchestration. Passing C syntax checks does
 not establish PAL support for the opaque runtime, semantic equivalence or proof
@@ -58,6 +61,10 @@ supplied result. No generated code is executed to obtain a verdict.
 
 The native two-entry identity smoke in this PR only validates PAL installation
 and invocation. It is not evidence that this pilot's environment is supported.
+Source-admission records have `stage: source_admission`,
+`nfv_evaluation_completed: false`, and no proof prediction. Even successful PAL
+translation cannot mark this NFV evaluation complete. Both failed and interrupted
+full admissions retain `nfv-pal-evidence`; there is no empty-success fallback.
 The existing `nfv.pal` CLI requires preannotated C and cannot execute this NFV
 design as-is. The C companion manifest is also not its inline-code dataset format.
 

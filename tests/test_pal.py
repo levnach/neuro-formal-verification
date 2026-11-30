@@ -148,6 +148,38 @@ class PalTests(unittest.TestCase):
         self.assertIs(result.outcome, Outcome.VERIFIED)
         self.assertEqual(len(calls), 1)
 
+    def test_multi_file_translation_stages_relative_includes_and_retains_diagnostics(self):
+        context = {"nfv_environment.h": "typedef int value;\n",
+                   "src/source.c": '#include "../nfv_environment.h"\nint f(void) { return 1; }\n',
+                   "properties/property.c": "int f_post(int x) { return x == 1; }\n"}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+
+            def invoke(cmd, **kwargs):
+                self.assertIn("--portable", cmd)
+                self.assertEqual(Path(cmd[-2]).read_text(), context["src/source.c"])
+                self.assertEqual(Path(cmd[-1]).read_text(), context["properties/property.c"])
+                self.assertEqual((Path(cmd[-2]).parent.parent / "nfv_environment.h").read_text(),
+                                 context["nfv_environment.h"])
+                output = Path(cmd[cmd.index("--outdir") + 1])
+                output.mkdir()
+                (output / "TranslationErrors.fst").write_text("let _ = assert False\n")
+                (output / "Func_f.fst").write_text("module Func_f\n")
+                (output / "diagnostics.json").write_text('{"error":"unsupported arrays"}')
+                return subprocess.CompletedProcess(cmd, 0, "", "translation error")
+
+            with patch.object(pal, "toolchain", return_value=("pal", "fstar", root)):
+                with patch.object(pal.subprocess, "run", side_effect=invoke) as run:
+                    result = pal.translate_bundle(context, ["src/source.c", "properties/property.c"])
+            self.assertIs(result.outcome, Outcome.TYPE_ERROR)
+            self.assertEqual(run.call_count, 1)
+            self.assertIn("diagnostics.json", result.generated)
+            self.assertIn("unsupported arrays", result.stderr)
+        with patch.object(pal, "toolchain", side_effect=AssertionError("no tools")):
+            for path in ("../source.c", "/source.c", "C:\\source.c", "a/./source.c"):
+                with self.subTest(path=path), self.assertRaises(ValueError):
+                    pal.translate_bundle({path: "int f(void);"}, [path])
+
     def test_verification_checks_every_emitted_interface_and_implementation(self):
         result, calls = self.run_mocked()
         self.assertIs(result.outcome, Outcome.VERIFIED)

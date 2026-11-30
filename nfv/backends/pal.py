@@ -11,7 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import hashlib
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import shutil
 import subprocess
@@ -83,6 +83,7 @@ def toolchain() -> tuple[str, str, Path]:
 
 def _run(
     source: str, *, mode: str, timeout: float, workdir: str | Path | None,
+    context: dict[str, str] | None = None, inputs: list[str] | None = None,
 ) -> PalResult:
     if timeout <= 0:
         raise ValueError("timeout must be positive")
@@ -112,14 +113,28 @@ def _run(
         import tempfile
         with tempfile.TemporaryDirectory(prefix="invocation_", dir=parent) as directory:
             tmp = Path(directory).resolve()
-            source_path = tmp / "model.c"
-            source_path.write_text(source, encoding="utf-8", newline="\n")
+            if context is None:
+                source_path = tmp / "model.c"
+                source_path.write_text(source, encoding="utf-8", newline="\n")
+                input_paths = [str(source_path)]
+            else:
+                if inputs is None:
+                    raise ValueError("captured context requires explicit input paths")
+                for name, text in context.items():
+                    path = tmp.joinpath(*PurePosixPath(name).parts)
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text(text, encoding="utf-8", newline="\n")
+                input_paths = [str(tmp.joinpath(*PurePosixPath(name).parts)) for name in inputs]
             output = tmp / "pulse"
             cmd = [pal, "--portable", "-I", str(root / "include"),
                    "--outdir", str(output)]
-            cmd.append(str(source_path))
+            cmd.extend(input_paths)
             try:
                 proc = invoke(cmd, tmp)
+                if output.is_dir():
+                    for path in sorted(output.iterdir()):
+                        if path.suffix in (".fst", ".fsti", ".json") and path.is_file():
+                            generated[path.name] = path.read_text(encoding="utf-8", errors="replace")
                 if proc.returncode != 0:
                     # Translation failure is model validation, not a counterexample.
                     return result(Outcome.TYPE_ERROR if proc.returncode == 1
@@ -143,7 +158,9 @@ def _run(
                         stderr.append(diagnostics.read_text(encoding="utf-8"))
                     return result(Outcome.TYPE_ERROR, proc.returncode)
                 # Never accept admitted generated obligations as checked proofs.
-                for text in generated.values():
+                for name, text in generated.items():
+                    if not name.endswith((".fst", ".fsti")):
+                        continue
                     code = re.sub(r"//[^\n]*|\(\*.*?\*\)", "", text, flags=re.S)
                     if re.search(r"\b(?:admit|assume|admit_smt_queries)\b|--lax", code):
                         stderr.append("Generated Pulse contains an unchecked assumption/admission\n")
@@ -199,3 +216,23 @@ def type_check(
     if language not in SUPPORTED_LANGUAGES:
         raise ValueError(f"PAL does not support {language!r}; only C source is accepted")
     return _run(source, mode="typecheck", timeout=timeout, workdir=workdir)
+
+
+def translate_bundle(
+    context: dict[str, str], inputs: list[str], *,
+    timeout: float = 30, workdir: str | Path | None = None,
+) -> PalResult:
+    """Strict multi-file translation admission, not an F* or property proof."""
+    if not context or not inputs or len(inputs) != len(set(inputs)):
+        raise ValueError("translation requires a nonempty context and unique input paths")
+    for name, text in context.items():
+        path = PurePosixPath(name)
+        if (not name or "\\" in name or ":" in name or path.is_absolute()
+                or ".." in path.parts or str(path) != name):
+            raise ValueError(f"unsafe context path: {name!r}")
+        if not isinstance(text, str):
+            raise ValueError(f"context file must contain text: {name}")
+    if any(name not in context or not name.endswith(".c") for name in inputs):
+        raise ValueError("every input must identify a captured C file")
+    return _run("", mode="typecheck", timeout=timeout, workdir=workdir,
+                context=context, inputs=inputs)
