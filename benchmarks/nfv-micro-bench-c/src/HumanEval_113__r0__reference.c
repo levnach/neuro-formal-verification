@@ -25,16 +25,11 @@ static nfv_value *nfv_lambda_14(nfv_context *ctx, nfv_scope *scope, nfv_value **
     // src: HumanEval_113__r0__reference.py:4 | odd_cnt = len(list(filter(lambda ch: int(ch) % 2 == 1, s)))
     nfv_value *nfv_v_20 = nfv_mod(ctx, nfv_v_18, nfv_v_19);
     // src: HumanEval_113__r0__reference.py:4 | odd_cnt = len(list(filter(lambda ch: int(ch) % 2 == 1, s)))
-    nfv_value *nfv_v_21 = nfv_bool(ctx, 1);
+    nfv_value *nfv_v_21 = NULL;
     // src: HumanEval_113__r0__reference.py:4 | odd_cnt = len(list(filter(lambda ch: int(ch) % 2 == 1, s)))
-    if (nfv_truth(ctx, nfv_v_21)) {
-        // src: HumanEval_113__r0__reference.py:4 | odd_cnt = len(list(filter(lambda ch: int(ch) % 2 == 1, s)))
-        nfv_value *nfv_v_22 = nfv_integer(ctx, "1");
-        // src: HumanEval_113__r0__reference.py:4 | odd_cnt = len(list(filter(lambda ch: int(ch) % 2 == 1, s)))
-        nfv_v_21 = nfv_eq(ctx, nfv_v_20, nfv_v_22);
-        // src: HumanEval_113__r0__reference.py:4 | odd_cnt = len(list(filter(lambda ch: int(ch) % 2 == 1, s)))
-        nfv_v_20 = nfv_v_22;
-    }
+    nfv_value *nfv_v_22 = nfv_integer(ctx, "1");
+    // src: HumanEval_113__r0__reference.py:4 | odd_cnt = len(list(filter(lambda ch: int(ch) % 2 == 1, s)))
+    nfv_v_21 = nfv_eq(ctx, nfv_v_20, nfv_v_22);
     // src: HumanEval_113__r0__reference.py:4 | odd_cnt = len(list(filter(lambda ch: int(ch) % 2 == 1, s)))
     return nfv_v_21;
 }

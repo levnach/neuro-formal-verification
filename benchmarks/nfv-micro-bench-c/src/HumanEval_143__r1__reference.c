@@ -25,16 +25,11 @@ static nfv_value *nfv_generator_22(nfv_context *ctx, nfv_scope *scope) {
         // src: HumanEval_143__r1__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
         nfv_value *nfv_v_27 = nfv_mod(ctx, nfv_v_25, nfv_v_26);
         // src: HumanEval_143__r1__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-        nfv_value *nfv_v_28 = nfv_bool(ctx, 1);
+        nfv_value *nfv_v_28 = NULL;
         // src: HumanEval_143__r1__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-        if (nfv_truth(ctx, nfv_v_28)) {
-            // src: HumanEval_143__r1__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-            nfv_value *nfv_v_29 = nfv_integer(ctx, "0");
-            // src: HumanEval_143__r1__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-            nfv_v_28 = nfv_eq(ctx, nfv_v_27, nfv_v_29);
-            // src: HumanEval_143__r1__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-            nfv_v_27 = nfv_v_29;
-        }
+        nfv_value *nfv_v_29 = nfv_integer(ctx, "0");
+        // src: HumanEval_143__r1__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
+        nfv_v_28 = nfv_eq(ctx, nfv_v_27, nfv_v_29);
         // src: HumanEval_143__r1__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
         return nfv_v_28;
     }
@@ -50,16 +45,11 @@ static nfv_value *nfv_is_prime_2(nfv_context *ctx, nfv_scope *scope, nfv_value *
     // src: HumanEval_143__r1__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
     nfv_value *nfv_v_3 = nfv_scope_get(ctx, scope, "a");
     // src: HumanEval_143__r1__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-    nfv_value *nfv_v_4 = nfv_bool(ctx, 1);
+    nfv_value *nfv_v_4 = NULL;
     // src: HumanEval_143__r1__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-    if (nfv_truth(ctx, nfv_v_4)) {
-        // src: HumanEval_143__r1__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-        nfv_value *nfv_v_5 = nfv_integer(ctx, "2");
-        // src: HumanEval_143__r1__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-        nfv_v_4 = nfv_lt(ctx, nfv_v_3, nfv_v_5);
-        // src: HumanEval_143__r1__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-        nfv_v_3 = nfv_v_5;
-    }
+    nfv_value *nfv_v_5 = nfv_integer(ctx, "2");
+    // src: HumanEval_143__r1__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
+    nfv_v_4 = nfv_lt(ctx, nfv_v_3, nfv_v_5);
     // src: HumanEval_143__r1__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
     nfv_value *nfv_v_6 = nfv_v_4;
     // src: HumanEval_143__r1__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))

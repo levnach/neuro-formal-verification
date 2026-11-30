@@ -82,35 +82,37 @@ static nfv_value *nfv_fruit_distribution_1(nfv_context *ctx, nfv_scope *scope, n
     // src: HumanEval_67__r0__reference.py:4 | assert n - c1 - c2 >= 0, 'invalid inputs'
     nfv_value *nfv_v_27 = nfv_sub(ctx, nfv_v_25, nfv_v_26);
     // src: HumanEval_67__r0__reference.py:4 | assert n - c1 - c2 >= 0, 'invalid inputs'
-    nfv_value *nfv_v_28 = nfv_bool(ctx, 1);
+    int nfv_truth_28 = 1;
     // src: HumanEval_67__r0__reference.py:4 | assert n - c1 - c2 >= 0, 'invalid inputs'
-    if (nfv_truth(ctx, nfv_v_28)) {
+    if (nfv_truth_28) {
         // src: HumanEval_67__r0__reference.py:4 | assert n - c1 - c2 >= 0, 'invalid inputs'
         nfv_value *nfv_v_29 = nfv_integer(ctx, "0");
         // src: HumanEval_67__r0__reference.py:4 | assert n - c1 - c2 >= 0, 'invalid inputs'
-        nfv_v_28 = nfv_ge(ctx, nfv_v_27, nfv_v_29);
+        nfv_value *nfv_v_30 = nfv_ge(ctx, nfv_v_27, nfv_v_29);
+        // src: HumanEval_67__r0__reference.py:4 | assert n - c1 - c2 >= 0, 'invalid inputs'
+        nfv_truth_28 = nfv_truth(ctx, nfv_v_30);
         // src: HumanEval_67__r0__reference.py:4 | assert n - c1 - c2 >= 0, 'invalid inputs'
         nfv_v_27 = nfv_v_29;
     }
     // src: HumanEval_67__r0__reference.py:4 | assert n - c1 - c2 >= 0, 'invalid inputs'
-    if (!nfv_truth(ctx, nfv_v_28)) {
+    if (!nfv_truth_28) {
         // src: HumanEval_67__r0__reference.py:4 | assert n - c1 - c2 >= 0, 'invalid inputs'
-        nfv_value *nfv_v_30 = nfv_string(ctx, "invalid inputs", 14);
+        nfv_value *nfv_v_31 = nfv_string(ctx, "invalid inputs", 14);
         // src: HumanEval_67__r0__reference.py:4 | assert n - c1 - c2 >= 0, 'invalid inputs'
-        nfv_raise_assertion(ctx, nfv_v_30);
+        nfv_raise_assertion(ctx, nfv_v_31);
     }
     // src: HumanEval_67__r0__reference.py:5 | return n - c1 - c2
-    nfv_value *nfv_v_31 = nfv_scope_get(ctx, scope, "n");
+    nfv_value *nfv_v_32 = nfv_scope_get(ctx, scope, "n");
     // src: HumanEval_67__r0__reference.py:5 | return n - c1 - c2
-    nfv_value *nfv_v_32 = nfv_scope_get(ctx, scope, "c1");
+    nfv_value *nfv_v_33 = nfv_scope_get(ctx, scope, "c1");
     // src: HumanEval_67__r0__reference.py:5 | return n - c1 - c2
-    nfv_value *nfv_v_33 = nfv_sub(ctx, nfv_v_31, nfv_v_32);
+    nfv_value *nfv_v_34 = nfv_sub(ctx, nfv_v_32, nfv_v_33);
     // src: HumanEval_67__r0__reference.py:5 | return n - c1 - c2
-    nfv_value *nfv_v_34 = nfv_scope_get(ctx, scope, "c2");
+    nfv_value *nfv_v_35 = nfv_scope_get(ctx, scope, "c2");
     // src: HumanEval_67__r0__reference.py:5 | return n - c1 - c2
-    nfv_value *nfv_v_35 = nfv_sub(ctx, nfv_v_33, nfv_v_34);
+    nfv_value *nfv_v_36 = nfv_sub(ctx, nfv_v_34, nfv_v_35);
     // src: HumanEval_67__r0__reference.py:5 | return n - c1 - c2
-    return nfv_v_35;
+    return nfv_v_36;
     return nfv_none(ctx);
 }
 
@@ -118,16 +120,16 @@ nfv_value *fruit_distribution(nfv_context *ctx, nfv_value *input_s, nfv_value *i
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "fruit_distribution");
     // src: HumanEval_67__r0__reference.py:1 | def fruit_distribution(s, n):
-    const char * nfv_args_36[] = { "s", "n" };
+    const char * nfv_args_37[] = { "s", "n" };
     // src: HumanEval_67__r0__reference.py:1 | def fruit_distribution(s, n):
-    nfv_value *nfv_v_37 = nfv_function(ctx, nfv_fruit_distribution_1, scope, nfv_args_36, 2);
+    nfv_value *nfv_v_38 = nfv_function(ctx, nfv_fruit_distribution_1, scope, nfv_args_37, 2);
     // src: HumanEval_67__r0__reference.py:1 | def fruit_distribution(s, n):
-    nfv_scope_set(ctx, scope, "fruit_distribution", nfv_v_37);
+    nfv_scope_set(ctx, scope, "fruit_distribution", nfv_v_38);
     // src: HumanEval_67__r0__reference.py:1 | def fruit_distribution(s, n):
-    nfv_value *nfv_v_38 = nfv_scope_get(ctx, scope, "fruit_distribution");
+    nfv_value *nfv_v_39 = nfv_scope_get(ctx, scope, "fruit_distribution");
     // src: HumanEval_67__r0__reference.py:1 | def fruit_distribution(s, n):
-    nfv_value * nfv_args_39[] = { input_s, input_n };
+    nfv_value * nfv_args_40[] = { input_s, input_n };
     // src: HumanEval_67__r0__reference.py:1 | def fruit_distribution(s, n):
-    nfv_value *nfv_v_40 = nfv_call(ctx, nfv_v_38, nfv_args_39, 2, NULL, 0);
-    return nfv_v_40;
+    nfv_value *nfv_v_41 = nfv_call(ctx, nfv_v_39, nfv_args_40, 2, NULL, 0);
+    return nfv_v_41;
 }

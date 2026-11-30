@@ -79,9 +79,10 @@ agent-translating it to C or reporting an empty successful benchmark. See the
 The existing PR reviewer continues to use Dafny.
 
 A separate [nfv-micro-bench-C companion](benchmarks/nfv-micro-bench-c/README.md)
-contains structural C lowerings of all 206 benchmark programs with declared
-open-environment APIs. It does not yet establish Python/C equivalence or PAL
-acceptance; intent/environment contracts remain NFV formalization inputs.
+contains structural C lowerings of all 206 programs and their complete assertions
+with declared open-environment APIs. The [PAL NFV run design](benchmarks/nfv-micro-bench-c/PAL_RUN.md)
+specifies a pilot and frozen-contract proof pipeline, not an implemented sweep.
+Python/C equivalence and PAL acceptance remain unestablished.
 
 ## Citation
 

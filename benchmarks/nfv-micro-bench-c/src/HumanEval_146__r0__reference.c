@@ -62,92 +62,98 @@ static nfv_value *nfv_specialFilter_1(nfv_context *ctx, nfv_scope *scope, nfv_va
         // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
         nfv_value *nfv_v_17 = nfv_scope_get(ctx, scope, "num");
         // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-        nfv_value *nfv_v_18 = nfv_bool(ctx, 1);
+        int nfv_truth_18 = 1;
         // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-        if (nfv_truth(ctx, nfv_v_18)) {
+        if (nfv_truth_18) {
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
             nfv_value *nfv_v_19 = nfv_integer(ctx, "10");
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            nfv_v_18 = nfv_gt(ctx, nfv_v_17, nfv_v_19);
+            nfv_value *nfv_v_20 = nfv_gt(ctx, nfv_v_17, nfv_v_19);
+            // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
+            nfv_truth_18 = nfv_truth(ctx, nfv_v_20);
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
             nfv_v_17 = nfv_v_19;
         }
         // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-        nfv_value *nfv_v_20 = nfv_v_18;
+        int nfv_truth_21 = nfv_truth_18;
         // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-        if (nfv_truth(ctx, nfv_v_20)) {
+        if (nfv_truth_21) {
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            nfv_value *nfv_v_21 = nfv_scope_get(ctx, scope, "str");
+            nfv_value *nfv_v_22 = nfv_scope_get(ctx, scope, "str");
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            nfv_value *nfv_v_22 = nfv_scope_get(ctx, scope, "num");
+            nfv_value *nfv_v_23 = nfv_scope_get(ctx, scope, "num");
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            nfv_value * nfv_args_23[] = { nfv_v_22 };
+            nfv_value * nfv_args_24[] = { nfv_v_23 };
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            nfv_value *nfv_v_24 = nfv_call(ctx, nfv_v_21, nfv_args_23, 1, NULL, 0);
+            nfv_value *nfv_v_25 = nfv_call(ctx, nfv_v_22, nfv_args_24, 1, NULL, 0);
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            nfv_value *nfv_v_25 = nfv_integer(ctx, "0");
+            nfv_value *nfv_v_26 = nfv_integer(ctx, "0");
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            nfv_value *nfv_v_26 = nfv_getitem(ctx, nfv_v_24, nfv_v_25);
+            nfv_value *nfv_v_27 = nfv_getitem(ctx, nfv_v_25, nfv_v_26);
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            nfv_value *nfv_v_27 = nfv_bool(ctx, 1);
+            int nfv_truth_28 = 1;
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            if (nfv_truth(ctx, nfv_v_27)) {
+            if (nfv_truth_28) {
                 // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-                nfv_value *nfv_v_28 = nfv_scope_get(ctx, scope, "odd");
+                nfv_value *nfv_v_29 = nfv_scope_get(ctx, scope, "odd");
                 // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-                nfv_v_27 = nfv_in(ctx, nfv_v_26, nfv_v_28);
+                nfv_value *nfv_v_30 = nfv_in(ctx, nfv_v_27, nfv_v_29);
                 // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-                nfv_v_26 = nfv_v_28;
+                nfv_truth_28 = nfv_truth(ctx, nfv_v_30);
+                // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
+                nfv_v_27 = nfv_v_29;
             }
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            nfv_v_20 = nfv_v_27;
+            nfv_truth_21 = nfv_truth_28;
         }
         // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-        if (nfv_truth(ctx, nfv_v_20)) {
+        if (nfv_truth_21) {
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            nfv_value *nfv_v_29 = nfv_scope_get(ctx, scope, "str");
+            nfv_value *nfv_v_31 = nfv_scope_get(ctx, scope, "str");
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            nfv_value *nfv_v_30 = nfv_scope_get(ctx, scope, "num");
+            nfv_value *nfv_v_32 = nfv_scope_get(ctx, scope, "num");
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            nfv_value * nfv_args_31[] = { nfv_v_30 };
+            nfv_value * nfv_args_33[] = { nfv_v_32 };
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            nfv_value *nfv_v_32 = nfv_call(ctx, nfv_v_29, nfv_args_31, 1, NULL, 0);
+            nfv_value *nfv_v_34 = nfv_call(ctx, nfv_v_31, nfv_args_33, 1, NULL, 0);
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            nfv_value *nfv_v_33 = nfv_integer(ctx, "1");
+            nfv_value *nfv_v_35 = nfv_integer(ctx, "1");
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            nfv_value *nfv_v_34 = nfv_neg(ctx, nfv_v_33);
+            nfv_value *nfv_v_36 = nfv_neg(ctx, nfv_v_35);
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            nfv_value *nfv_v_35 = nfv_getitem(ctx, nfv_v_32, nfv_v_34);
+            nfv_value *nfv_v_37 = nfv_getitem(ctx, nfv_v_34, nfv_v_36);
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            nfv_value *nfv_v_36 = nfv_bool(ctx, 1);
+            int nfv_truth_38 = 1;
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            if (nfv_truth(ctx, nfv_v_36)) {
+            if (nfv_truth_38) {
                 // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-                nfv_value *nfv_v_37 = nfv_scope_get(ctx, scope, "odd");
+                nfv_value *nfv_v_39 = nfv_scope_get(ctx, scope, "odd");
                 // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-                nfv_v_36 = nfv_in(ctx, nfv_v_35, nfv_v_37);
+                nfv_value *nfv_v_40 = nfv_in(ctx, nfv_v_37, nfv_v_39);
                 // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-                nfv_v_35 = nfv_v_37;
+                nfv_truth_38 = nfv_truth(ctx, nfv_v_40);
+                // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
+                nfv_v_37 = nfv_v_39;
             }
             // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-            nfv_v_20 = nfv_v_36;
+            nfv_truth_21 = nfv_truth_38;
         }
         // src: HumanEval_146__r0__reference.py:4 | if num > 10 and str(num)[0] in odd and (str(num)[-1] in odd):
-        if (nfv_truth(ctx, nfv_v_20)) {
+        if (nfv_truth_21) {
             // src: HumanEval_146__r0__reference.py:5 | ans += 1
-            nfv_value *nfv_v_38 = nfv_scope_get(ctx, scope, "ans");
+            nfv_value *nfv_v_41 = nfv_scope_get(ctx, scope, "ans");
             // src: HumanEval_146__r0__reference.py:5 | ans += 1
-            nfv_value *nfv_v_39 = nfv_integer(ctx, "1");
+            nfv_value *nfv_v_42 = nfv_integer(ctx, "1");
             // src: HumanEval_146__r0__reference.py:5 | ans += 1
-            nfv_value *nfv_v_40 = nfv_iadd(ctx, nfv_v_38, nfv_v_39);
+            nfv_value *nfv_v_43 = nfv_iadd(ctx, nfv_v_41, nfv_v_42);
             // src: HumanEval_146__r0__reference.py:5 | ans += 1
-            nfv_scope_set(ctx, scope, "ans", nfv_v_40);
+            nfv_scope_set(ctx, scope, "ans", nfv_v_43);
         }
     }
     // src: HumanEval_146__r0__reference.py:6 | return ans
-    nfv_value *nfv_v_41 = nfv_scope_get(ctx, scope, "ans");
+    nfv_value *nfv_v_44 = nfv_scope_get(ctx, scope, "ans");
     // src: HumanEval_146__r0__reference.py:6 | return ans
-    return nfv_v_41;
+    return nfv_v_44;
     return nfv_none(ctx);
 }
 
@@ -155,16 +161,16 @@ nfv_value *specialFilter(nfv_context *ctx, nfv_value *input_nums) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "specialFilter");
     // src: HumanEval_146__r0__reference.py:1 | def specialFilter(nums):
-    const char * nfv_args_42[] = { "nums" };
+    const char * nfv_args_45[] = { "nums" };
     // src: HumanEval_146__r0__reference.py:1 | def specialFilter(nums):
-    nfv_value *nfv_v_43 = nfv_function(ctx, nfv_specialFilter_1, scope, nfv_args_42, 1);
+    nfv_value *nfv_v_46 = nfv_function(ctx, nfv_specialFilter_1, scope, nfv_args_45, 1);
     // src: HumanEval_146__r0__reference.py:1 | def specialFilter(nums):
-    nfv_scope_set(ctx, scope, "specialFilter", nfv_v_43);
+    nfv_scope_set(ctx, scope, "specialFilter", nfv_v_46);
     // src: HumanEval_146__r0__reference.py:1 | def specialFilter(nums):
-    nfv_value *nfv_v_44 = nfv_scope_get(ctx, scope, "specialFilter");
+    nfv_value *nfv_v_47 = nfv_scope_get(ctx, scope, "specialFilter");
     // src: HumanEval_146__r0__reference.py:1 | def specialFilter(nums):
-    nfv_value * nfv_args_45[] = { input_nums };
+    nfv_value * nfv_args_48[] = { input_nums };
     // src: HumanEval_146__r0__reference.py:1 | def specialFilter(nums):
-    nfv_value *nfv_v_46 = nfv_call(ctx, nfv_v_44, nfv_args_45, 1, NULL, 0);
-    return nfv_v_46;
+    nfv_value *nfv_v_49 = nfv_call(ctx, nfv_v_47, nfv_args_48, 1, NULL, 0);
+    return nfv_v_49;
 }

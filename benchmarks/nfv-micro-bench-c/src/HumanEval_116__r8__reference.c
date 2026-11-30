@@ -17,16 +17,11 @@ static nfv_value *nfv_lambda_8(nfv_context *ctx, nfv_scope *scope, nfv_value **a
     // src: HumanEval_116__r8__reference.py:5 | x1 = len(list(filter(lambda ch: ch == '1', bin(x))))
     nfv_value *nfv_v_9 = nfv_scope_get(ctx, scope, "ch");
     // src: HumanEval_116__r8__reference.py:5 | x1 = len(list(filter(lambda ch: ch == '1', bin(x))))
-    nfv_value *nfv_v_10 = nfv_bool(ctx, 1);
+    nfv_value *nfv_v_10 = NULL;
     // src: HumanEval_116__r8__reference.py:5 | x1 = len(list(filter(lambda ch: ch == '1', bin(x))))
-    if (nfv_truth(ctx, nfv_v_10)) {
-        // src: HumanEval_116__r8__reference.py:5 | x1 = len(list(filter(lambda ch: ch == '1', bin(x))))
-        nfv_value *nfv_v_11 = nfv_string(ctx, "1", 1);
-        // src: HumanEval_116__r8__reference.py:5 | x1 = len(list(filter(lambda ch: ch == '1', bin(x))))
-        nfv_v_10 = nfv_eq(ctx, nfv_v_9, nfv_v_11);
-        // src: HumanEval_116__r8__reference.py:5 | x1 = len(list(filter(lambda ch: ch == '1', bin(x))))
-        nfv_v_9 = nfv_v_11;
-    }
+    nfv_value *nfv_v_11 = nfv_string(ctx, "1", 1);
+    // src: HumanEval_116__r8__reference.py:5 | x1 = len(list(filter(lambda ch: ch == '1', bin(x))))
+    nfv_v_10 = nfv_eq(ctx, nfv_v_9, nfv_v_11);
     // src: HumanEval_116__r8__reference.py:5 | x1 = len(list(filter(lambda ch: ch == '1', bin(x))))
     return nfv_v_10;
 }
@@ -41,16 +36,11 @@ static nfv_value *nfv_lambda_27(nfv_context *ctx, nfv_scope *scope, nfv_value **
     // src: HumanEval_116__r8__reference.py:6 | y1 = len(list(filter(lambda ch: ch == '1', bin(y))))
     nfv_value *nfv_v_28 = nfv_scope_get(ctx, scope, "ch");
     // src: HumanEval_116__r8__reference.py:6 | y1 = len(list(filter(lambda ch: ch == '1', bin(y))))
-    nfv_value *nfv_v_29 = nfv_bool(ctx, 1);
+    nfv_value *nfv_v_29 = NULL;
     // src: HumanEval_116__r8__reference.py:6 | y1 = len(list(filter(lambda ch: ch == '1', bin(y))))
-    if (nfv_truth(ctx, nfv_v_29)) {
-        // src: HumanEval_116__r8__reference.py:6 | y1 = len(list(filter(lambda ch: ch == '1', bin(y))))
-        nfv_value *nfv_v_30 = nfv_string(ctx, "1", 1);
-        // src: HumanEval_116__r8__reference.py:6 | y1 = len(list(filter(lambda ch: ch == '1', bin(y))))
-        nfv_v_29 = nfv_eq(ctx, nfv_v_28, nfv_v_30);
-        // src: HumanEval_116__r8__reference.py:6 | y1 = len(list(filter(lambda ch: ch == '1', bin(y))))
-        nfv_v_28 = nfv_v_30;
-    }
+    nfv_value *nfv_v_30 = nfv_string(ctx, "1", 1);
+    // src: HumanEval_116__r8__reference.py:6 | y1 = len(list(filter(lambda ch: ch == '1', bin(y))))
+    nfv_v_29 = nfv_eq(ctx, nfv_v_28, nfv_v_30);
     // src: HumanEval_116__r8__reference.py:6 | y1 = len(list(filter(lambda ch: ch == '1', bin(y))))
     return nfv_v_29;
 }
@@ -137,35 +127,37 @@ static nfv_value *nfv_cmp_4(nfv_context *ctx, nfv_scope *scope, nfv_value **argv
     // src: HumanEval_116__r8__reference.py:7 | if x1 != y1:
     nfv_value *nfv_v_43 = nfv_scope_get(ctx, scope, "x1");
     // src: HumanEval_116__r8__reference.py:7 | if x1 != y1:
-    nfv_value *nfv_v_44 = nfv_bool(ctx, 1);
+    int nfv_truth_44 = 1;
     // src: HumanEval_116__r8__reference.py:7 | if x1 != y1:
-    if (nfv_truth(ctx, nfv_v_44)) {
+    if (nfv_truth_44) {
         // src: HumanEval_116__r8__reference.py:7 | if x1 != y1:
         nfv_value *nfv_v_45 = nfv_scope_get(ctx, scope, "y1");
         // src: HumanEval_116__r8__reference.py:7 | if x1 != y1:
-        nfv_v_44 = nfv_ne(ctx, nfv_v_43, nfv_v_45);
+        nfv_value *nfv_v_46 = nfv_ne(ctx, nfv_v_43, nfv_v_45);
+        // src: HumanEval_116__r8__reference.py:7 | if x1 != y1:
+        nfv_truth_44 = nfv_truth(ctx, nfv_v_46);
         // src: HumanEval_116__r8__reference.py:7 | if x1 != y1:
         nfv_v_43 = nfv_v_45;
     }
     // src: HumanEval_116__r8__reference.py:7 | if x1 != y1:
-    if (nfv_truth(ctx, nfv_v_44)) {
+    if (nfv_truth_44) {
         // src: HumanEval_116__r8__reference.py:8 | return x1 - y1
-        nfv_value *nfv_v_46 = nfv_scope_get(ctx, scope, "x1");
+        nfv_value *nfv_v_47 = nfv_scope_get(ctx, scope, "x1");
         // src: HumanEval_116__r8__reference.py:8 | return x1 - y1
-        nfv_value *nfv_v_47 = nfv_scope_get(ctx, scope, "y1");
+        nfv_value *nfv_v_48 = nfv_scope_get(ctx, scope, "y1");
         // src: HumanEval_116__r8__reference.py:8 | return x1 - y1
-        nfv_value *nfv_v_48 = nfv_sub(ctx, nfv_v_46, nfv_v_47);
+        nfv_value *nfv_v_49 = nfv_sub(ctx, nfv_v_47, nfv_v_48);
         // src: HumanEval_116__r8__reference.py:8 | return x1 - y1
-        return nfv_v_48;
+        return nfv_v_49;
     }
     // src: HumanEval_116__r8__reference.py:9 | return x - y
-    nfv_value *nfv_v_49 = nfv_scope_get(ctx, scope, "x");
+    nfv_value *nfv_v_50 = nfv_scope_get(ctx, scope, "x");
     // src: HumanEval_116__r8__reference.py:9 | return x - y
-    nfv_value *nfv_v_50 = nfv_scope_get(ctx, scope, "y");
+    nfv_value *nfv_v_51 = nfv_scope_get(ctx, scope, "y");
     // src: HumanEval_116__r8__reference.py:9 | return x - y
-    nfv_value *nfv_v_51 = nfv_sub(ctx, nfv_v_49, nfv_v_50);
+    nfv_value *nfv_v_52 = nfv_sub(ctx, nfv_v_50, nfv_v_51);
     // src: HumanEval_116__r8__reference.py:9 | return x - y
-    return nfv_v_51;
+    return nfv_v_52;
     return nfv_none(ctx);
 }
 
@@ -187,31 +179,31 @@ static nfv_value *nfv_sort_array_1(nfv_context *ctx, nfv_scope *scope, nfv_value
     // src: HumanEval_116__r8__reference.py:2 | from functools import cmp_to_key
     nfv_scope_set(ctx, scope, "cmp_to_key", nfv_v_3);
     // src: HumanEval_116__r8__reference.py:4 | def cmp(x: int, y: int) -> int:
-    const char * nfv_args_52[] = { "x", "y" };
+    const char * nfv_args_53[] = { "x", "y" };
     // src: HumanEval_116__r8__reference.py:4 | def cmp(x: int, y: int) -> int:
-    nfv_value *nfv_v_53 = nfv_function(ctx, nfv_cmp_4, scope, nfv_args_52, 2);
+    nfv_value *nfv_v_54 = nfv_function(ctx, nfv_cmp_4, scope, nfv_args_53, 2);
     // src: HumanEval_116__r8__reference.py:4 | def cmp(x: int, y: int) -> int:
-    nfv_scope_set(ctx, scope, "cmp", nfv_v_53);
+    nfv_scope_set(ctx, scope, "cmp", nfv_v_54);
     // src: HumanEval_116__r8__reference.py:10 | return sorted(arr, key=cmp_to_key(cmp))
-    nfv_value *nfv_v_54 = nfv_scope_get(ctx, scope, "sorted");
+    nfv_value *nfv_v_55 = nfv_scope_get(ctx, scope, "sorted");
     // src: HumanEval_116__r8__reference.py:10 | return sorted(arr, key=cmp_to_key(cmp))
-    nfv_value *nfv_v_55 = nfv_scope_get(ctx, scope, "arr");
+    nfv_value *nfv_v_56 = nfv_scope_get(ctx, scope, "arr");
     // src: HumanEval_116__r8__reference.py:10 | return sorted(arr, key=cmp_to_key(cmp))
-    nfv_value *nfv_v_56 = nfv_scope_get(ctx, scope, "cmp_to_key");
+    nfv_value *nfv_v_57 = nfv_scope_get(ctx, scope, "cmp_to_key");
     // src: HumanEval_116__r8__reference.py:10 | return sorted(arr, key=cmp_to_key(cmp))
-    nfv_value *nfv_v_57 = nfv_scope_get(ctx, scope, "cmp");
+    nfv_value *nfv_v_58 = nfv_scope_get(ctx, scope, "cmp");
     // src: HumanEval_116__r8__reference.py:10 | return sorted(arr, key=cmp_to_key(cmp))
-    nfv_value * nfv_args_58[] = { nfv_v_57 };
+    nfv_value * nfv_args_59[] = { nfv_v_58 };
     // src: HumanEval_116__r8__reference.py:10 | return sorted(arr, key=cmp_to_key(cmp))
-    nfv_value *nfv_v_59 = nfv_call(ctx, nfv_v_56, nfv_args_58, 1, NULL, 0);
+    nfv_value *nfv_v_60 = nfv_call(ctx, nfv_v_57, nfv_args_59, 1, NULL, 0);
     // src: HumanEval_116__r8__reference.py:10 | return sorted(arr, key=cmp_to_key(cmp))
-    nfv_value * nfv_args_60[] = { nfv_v_55, nfv_v_59 };
+    nfv_value * nfv_args_61[] = { nfv_v_56, nfv_v_60 };
     // src: HumanEval_116__r8__reference.py:10 | return sorted(arr, key=cmp_to_key(cmp))
-    const char * nfv_args_61[] = { "key" };
+    const char * nfv_args_62[] = { "key" };
     // src: HumanEval_116__r8__reference.py:10 | return sorted(arr, key=cmp_to_key(cmp))
-    nfv_value *nfv_v_62 = nfv_call(ctx, nfv_v_54, nfv_args_60, 1, nfv_args_61, 1);
+    nfv_value *nfv_v_63 = nfv_call(ctx, nfv_v_55, nfv_args_61, 1, nfv_args_62, 1);
     // src: HumanEval_116__r8__reference.py:10 | return sorted(arr, key=cmp_to_key(cmp))
-    return nfv_v_62;
+    return nfv_v_63;
     return nfv_none(ctx);
 }
 
@@ -219,16 +211,16 @@ nfv_value *sort_array(nfv_context *ctx, nfv_value *input_arr) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "sort_array");
     // src: HumanEval_116__r8__reference.py:1 | def sort_array(arr):
-    const char * nfv_args_63[] = { "arr" };
+    const char * nfv_args_64[] = { "arr" };
     // src: HumanEval_116__r8__reference.py:1 | def sort_array(arr):
-    nfv_value *nfv_v_64 = nfv_function(ctx, nfv_sort_array_1, scope, nfv_args_63, 1);
+    nfv_value *nfv_v_65 = nfv_function(ctx, nfv_sort_array_1, scope, nfv_args_64, 1);
     // src: HumanEval_116__r8__reference.py:1 | def sort_array(arr):
-    nfv_scope_set(ctx, scope, "sort_array", nfv_v_64);
+    nfv_scope_set(ctx, scope, "sort_array", nfv_v_65);
     // src: HumanEval_116__r8__reference.py:1 | def sort_array(arr):
-    nfv_value *nfv_v_65 = nfv_scope_get(ctx, scope, "sort_array");
+    nfv_value *nfv_v_66 = nfv_scope_get(ctx, scope, "sort_array");
     // src: HumanEval_116__r8__reference.py:1 | def sort_array(arr):
-    nfv_value * nfv_args_66[] = { input_arr };
+    nfv_value * nfv_args_67[] = { input_arr };
     // src: HumanEval_116__r8__reference.py:1 | def sort_array(arr):
-    nfv_value *nfv_v_67 = nfv_call(ctx, nfv_v_65, nfv_args_66, 1, NULL, 0);
-    return nfv_v_67;
+    nfv_value *nfv_v_68 = nfv_call(ctx, nfv_v_66, nfv_args_67, 1, NULL, 0);
+    return nfv_v_68;
 }

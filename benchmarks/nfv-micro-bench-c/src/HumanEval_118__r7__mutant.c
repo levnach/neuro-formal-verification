@@ -84,66 +84,72 @@ static nfv_value *nfv_get_closest_vowel_1(nfv_context *ctx, nfv_scope *scope, nf
         // src: HumanEval_118__r7__mutant.py:6 | if word[i] in vowels:
         nfv_value *nfv_v_27 = nfv_getitem(ctx, nfv_v_25, nfv_v_26);
         // src: HumanEval_118__r7__mutant.py:6 | if word[i] in vowels:
-        nfv_value *nfv_v_28 = nfv_bool(ctx, 1);
+        int nfv_truth_28 = 1;
         // src: HumanEval_118__r7__mutant.py:6 | if word[i] in vowels:
-        if (nfv_truth(ctx, nfv_v_28)) {
+        if (nfv_truth_28) {
             // src: HumanEval_118__r7__mutant.py:6 | if word[i] in vowels:
             nfv_value *nfv_v_29 = nfv_scope_get(ctx, scope, "vowels");
             // src: HumanEval_118__r7__mutant.py:6 | if word[i] in vowels:
-            nfv_v_28 = nfv_in(ctx, nfv_v_27, nfv_v_29);
+            nfv_value *nfv_v_30 = nfv_in(ctx, nfv_v_27, nfv_v_29);
+            // src: HumanEval_118__r7__mutant.py:6 | if word[i] in vowels:
+            nfv_truth_28 = nfv_truth(ctx, nfv_v_30);
             // src: HumanEval_118__r7__mutant.py:6 | if word[i] in vowels:
             nfv_v_27 = nfv_v_29;
         }
         // src: HumanEval_118__r7__mutant.py:6 | if word[i] in vowels:
-        if (nfv_truth(ctx, nfv_v_28)) {
+        if (nfv_truth_28) {
             // src: HumanEval_118__r7__mutant.py:7 | flag = True
-            nfv_value *nfv_v_30 = nfv_bool(ctx, 1);
+            nfv_value *nfv_v_31 = nfv_bool(ctx, 1);
             // src: HumanEval_118__r7__mutant.py:7 | flag = True
-            nfv_scope_set(ctx, scope, "flag", nfv_v_30);
+            nfv_scope_set(ctx, scope, "flag", nfv_v_31);
         } else {
             // src: HumanEval_118__r7__mutant.py:8 | elif word[i] in consonants and flag:
-            nfv_value *nfv_v_31 = nfv_scope_get(ctx, scope, "word");
+            nfv_value *nfv_v_32 = nfv_scope_get(ctx, scope, "word");
             // src: HumanEval_118__r7__mutant.py:8 | elif word[i] in consonants and flag:
-            nfv_value *nfv_v_32 = nfv_scope_get(ctx, scope, "i");
+            nfv_value *nfv_v_33 = nfv_scope_get(ctx, scope, "i");
             // src: HumanEval_118__r7__mutant.py:8 | elif word[i] in consonants and flag:
-            nfv_value *nfv_v_33 = nfv_getitem(ctx, nfv_v_31, nfv_v_32);
+            nfv_value *nfv_v_34 = nfv_getitem(ctx, nfv_v_32, nfv_v_33);
             // src: HumanEval_118__r7__mutant.py:8 | elif word[i] in consonants and flag:
-            nfv_value *nfv_v_34 = nfv_bool(ctx, 1);
+            int nfv_truth_35 = 1;
             // src: HumanEval_118__r7__mutant.py:8 | elif word[i] in consonants and flag:
-            if (nfv_truth(ctx, nfv_v_34)) {
+            if (nfv_truth_35) {
                 // src: HumanEval_118__r7__mutant.py:8 | elif word[i] in consonants and flag:
-                nfv_value *nfv_v_35 = nfv_scope_get(ctx, scope, "consonants");
+                nfv_value *nfv_v_36 = nfv_scope_get(ctx, scope, "consonants");
                 // src: HumanEval_118__r7__mutant.py:8 | elif word[i] in consonants and flag:
-                nfv_v_34 = nfv_in(ctx, nfv_v_33, nfv_v_35);
+                nfv_value *nfv_v_37 = nfv_in(ctx, nfv_v_34, nfv_v_36);
                 // src: HumanEval_118__r7__mutant.py:8 | elif word[i] in consonants and flag:
-                nfv_v_33 = nfv_v_35;
+                nfv_truth_35 = nfv_truth(ctx, nfv_v_37);
+                // src: HumanEval_118__r7__mutant.py:8 | elif word[i] in consonants and flag:
+                nfv_v_34 = nfv_v_36;
             }
             // src: HumanEval_118__r7__mutant.py:8 | elif word[i] in consonants and flag:
-            nfv_value *nfv_v_36 = nfv_v_34;
+            int nfv_truth_38 = nfv_truth_35;
             // src: HumanEval_118__r7__mutant.py:8 | elif word[i] in consonants and flag:
-            if (nfv_truth(ctx, nfv_v_36)) {
+            if (nfv_truth_38) {
                 // src: HumanEval_118__r7__mutant.py:8 | elif word[i] in consonants and flag:
-                nfv_value *nfv_v_37 = nfv_scope_get(ctx, scope, "flag");
+                nfv_value *nfv_v_39 = nfv_scope_get(ctx, scope, "flag");
                 // src: HumanEval_118__r7__mutant.py:8 | elif word[i] in consonants and flag:
-                nfv_v_36 = nfv_v_37;
+                int nfv_truth_40 = nfv_truth(ctx, nfv_v_39);
+                // src: HumanEval_118__r7__mutant.py:8 | elif word[i] in consonants and flag:
+                nfv_truth_38 = nfv_truth_40;
             }
             // src: HumanEval_118__r7__mutant.py:8 | elif word[i] in consonants and flag:
-            if (nfv_truth(ctx, nfv_v_36)) {
+            if (nfv_truth_38) {
                 // src: HumanEval_118__r7__mutant.py:9 | return word[i]
-                nfv_value *nfv_v_38 = nfv_scope_get(ctx, scope, "word");
+                nfv_value *nfv_v_41 = nfv_scope_get(ctx, scope, "word");
                 // src: HumanEval_118__r7__mutant.py:9 | return word[i]
-                nfv_value *nfv_v_39 = nfv_scope_get(ctx, scope, "i");
+                nfv_value *nfv_v_42 = nfv_scope_get(ctx, scope, "i");
                 // src: HumanEval_118__r7__mutant.py:9 | return word[i]
-                nfv_value *nfv_v_40 = nfv_getitem(ctx, nfv_v_38, nfv_v_39);
+                nfv_value *nfv_v_43 = nfv_getitem(ctx, nfv_v_41, nfv_v_42);
                 // src: HumanEval_118__r7__mutant.py:9 | return word[i]
-                return nfv_v_40;
+                return nfv_v_43;
             }
         }
     }
     // src: HumanEval_118__r7__mutant.py:10 | return ''
-    nfv_value *nfv_v_41 = nfv_string(ctx, "", 0);
+    nfv_value *nfv_v_44 = nfv_string(ctx, "", 0);
     // src: HumanEval_118__r7__mutant.py:10 | return ''
-    return nfv_v_41;
+    return nfv_v_44;
     return nfv_none(ctx);
 }
 
@@ -151,16 +157,16 @@ nfv_value *get_closest_vowel(nfv_context *ctx, nfv_value *input_word) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "get_closest_vowel");
     // src: HumanEval_118__r7__mutant.py:1 | def get_closest_vowel(word):
-    const char * nfv_args_42[] = { "word" };
+    const char * nfv_args_45[] = { "word" };
     // src: HumanEval_118__r7__mutant.py:1 | def get_closest_vowel(word):
-    nfv_value *nfv_v_43 = nfv_function(ctx, nfv_get_closest_vowel_1, scope, nfv_args_42, 1);
+    nfv_value *nfv_v_46 = nfv_function(ctx, nfv_get_closest_vowel_1, scope, nfv_args_45, 1);
     // src: HumanEval_118__r7__mutant.py:1 | def get_closest_vowel(word):
-    nfv_scope_set(ctx, scope, "get_closest_vowel", nfv_v_43);
+    nfv_scope_set(ctx, scope, "get_closest_vowel", nfv_v_46);
     // src: HumanEval_118__r7__mutant.py:1 | def get_closest_vowel(word):
-    nfv_value *nfv_v_44 = nfv_scope_get(ctx, scope, "get_closest_vowel");
+    nfv_value *nfv_v_47 = nfv_scope_get(ctx, scope, "get_closest_vowel");
     // src: HumanEval_118__r7__mutant.py:1 | def get_closest_vowel(word):
-    nfv_value * nfv_args_45[] = { input_word };
+    nfv_value * nfv_args_48[] = { input_word };
     // src: HumanEval_118__r7__mutant.py:1 | def get_closest_vowel(word):
-    nfv_value *nfv_v_46 = nfv_call(ctx, nfv_v_44, nfv_args_45, 1, NULL, 0);
-    return nfv_v_46;
+    nfv_value *nfv_v_49 = nfv_call(ctx, nfv_v_47, nfv_args_48, 1, NULL, 0);
+    return nfv_v_49;
 }

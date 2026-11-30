@@ -15,16 +15,11 @@ static nfv_value *nfv_is_vowel_2(nfv_context *ctx, nfv_scope *scope, nfv_value *
     // src: HumanEval_118__r7__reference.py:4 | return ch in 'aeiouAEIOU'
     nfv_value *nfv_v_3 = nfv_scope_get(ctx, scope, "ch");
     // src: HumanEval_118__r7__reference.py:4 | return ch in 'aeiouAEIOU'
-    nfv_value *nfv_v_4 = nfv_bool(ctx, 1);
+    nfv_value *nfv_v_4 = NULL;
     // src: HumanEval_118__r7__reference.py:4 | return ch in 'aeiouAEIOU'
-    if (nfv_truth(ctx, nfv_v_4)) {
-        // src: HumanEval_118__r7__reference.py:4 | return ch in 'aeiouAEIOU'
-        nfv_value *nfv_v_5 = nfv_string(ctx, "aeiouAEIOU", 10);
-        // src: HumanEval_118__r7__reference.py:4 | return ch in 'aeiouAEIOU'
-        nfv_v_4 = nfv_in(ctx, nfv_v_3, nfv_v_5);
-        // src: HumanEval_118__r7__reference.py:4 | return ch in 'aeiouAEIOU'
-        nfv_v_3 = nfv_v_5;
-    }
+    nfv_value *nfv_v_5 = nfv_string(ctx, "aeiouAEIOU", 10);
+    // src: HumanEval_118__r7__reference.py:4 | return ch in 'aeiouAEIOU'
+    nfv_v_4 = nfv_in(ctx, nfv_v_3, nfv_v_5);
     // src: HumanEval_118__r7__reference.py:4 | return ch in 'aeiouAEIOU'
     return nfv_v_4;
     return nfv_none(ctx);
@@ -94,69 +89,75 @@ static nfv_value *nfv_get_closest_vowel_1(nfv_context *ctx, nfv_scope *scope, nf
         // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
         nfv_value *nfv_v_27 = nfv_call(ctx, nfv_v_22, nfv_args_26, 1, NULL, 0);
         // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-        nfv_value *nfv_v_28 = nfv_v_27;
+        int nfv_truth_28 = nfv_truth(ctx, nfv_v_27);
         // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-        if (nfv_truth(ctx, nfv_v_28)) {
+        int nfv_truth_29 = nfv_truth_28;
+        // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
+        if (nfv_truth_29) {
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_value *nfv_v_29 = nfv_scope_get(ctx, scope, "is_vowel");
+            nfv_value *nfv_v_30 = nfv_scope_get(ctx, scope, "is_vowel");
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_value *nfv_v_30 = nfv_scope_get(ctx, scope, "word");
+            nfv_value *nfv_v_31 = nfv_scope_get(ctx, scope, "word");
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_value *nfv_v_31 = nfv_scope_get(ctx, scope, "i");
+            nfv_value *nfv_v_32 = nfv_scope_get(ctx, scope, "i");
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_value *nfv_v_32 = nfv_integer(ctx, "1");
+            nfv_value *nfv_v_33 = nfv_integer(ctx, "1");
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_value *nfv_v_33 = nfv_sub(ctx, nfv_v_31, nfv_v_32);
+            nfv_value *nfv_v_34 = nfv_sub(ctx, nfv_v_32, nfv_v_33);
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_value *nfv_v_34 = nfv_getitem(ctx, nfv_v_30, nfv_v_33);
+            nfv_value *nfv_v_35 = nfv_getitem(ctx, nfv_v_31, nfv_v_34);
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_value * nfv_args_35[] = { nfv_v_34 };
+            nfv_value * nfv_args_36[] = { nfv_v_35 };
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_value *nfv_v_36 = nfv_call(ctx, nfv_v_29, nfv_args_35, 1, NULL, 0);
+            nfv_value *nfv_v_37 = nfv_call(ctx, nfv_v_30, nfv_args_36, 1, NULL, 0);
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_value *nfv_v_37 = nfv_not(ctx, nfv_v_36);
+            int nfv_truth_38 = nfv_truth(ctx, nfv_v_37);
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_v_28 = nfv_v_37;
+            int nfv_truth_39 = !nfv_truth_38;
+            // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
+            nfv_truth_29 = nfv_truth_39;
         }
         // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-        if (nfv_truth(ctx, nfv_v_28)) {
+        if (nfv_truth_29) {
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_value *nfv_v_38 = nfv_scope_get(ctx, scope, "is_vowel");
+            nfv_value *nfv_v_40 = nfv_scope_get(ctx, scope, "is_vowel");
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_value *nfv_v_39 = nfv_scope_get(ctx, scope, "word");
+            nfv_value *nfv_v_41 = nfv_scope_get(ctx, scope, "word");
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_value *nfv_v_40 = nfv_scope_get(ctx, scope, "i");
+            nfv_value *nfv_v_42 = nfv_scope_get(ctx, scope, "i");
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_value *nfv_v_41 = nfv_integer(ctx, "1");
+            nfv_value *nfv_v_43 = nfv_integer(ctx, "1");
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_value *nfv_v_42 = nfv_add(ctx, nfv_v_40, nfv_v_41);
+            nfv_value *nfv_v_44 = nfv_add(ctx, nfv_v_42, nfv_v_43);
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_value *nfv_v_43 = nfv_getitem(ctx, nfv_v_39, nfv_v_42);
+            nfv_value *nfv_v_45 = nfv_getitem(ctx, nfv_v_41, nfv_v_44);
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_value * nfv_args_44[] = { nfv_v_43 };
+            nfv_value * nfv_args_46[] = { nfv_v_45 };
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_value *nfv_v_45 = nfv_call(ctx, nfv_v_38, nfv_args_44, 1, NULL, 0);
+            nfv_value *nfv_v_47 = nfv_call(ctx, nfv_v_40, nfv_args_46, 1, NULL, 0);
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_value *nfv_v_46 = nfv_not(ctx, nfv_v_45);
+            int nfv_truth_48 = nfv_truth(ctx, nfv_v_47);
             // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-            nfv_v_28 = nfv_v_46;
+            int nfv_truth_49 = !nfv_truth_48;
+            // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
+            nfv_truth_29 = nfv_truth_49;
         }
         // src: HumanEval_118__r7__reference.py:6 | if is_vowel(word[i]) and (not is_vowel(word[i - 1])) and (not is_vowel(word[i + 1])):
-        if (nfv_truth(ctx, nfv_v_28)) {
+        if (nfv_truth_29) {
             // src: HumanEval_118__r7__reference.py:7 | return word[i]
-            nfv_value *nfv_v_47 = nfv_scope_get(ctx, scope, "word");
+            nfv_value *nfv_v_50 = nfv_scope_get(ctx, scope, "word");
             // src: HumanEval_118__r7__reference.py:7 | return word[i]
-            nfv_value *nfv_v_48 = nfv_scope_get(ctx, scope, "i");
+            nfv_value *nfv_v_51 = nfv_scope_get(ctx, scope, "i");
             // src: HumanEval_118__r7__reference.py:7 | return word[i]
-            nfv_value *nfv_v_49 = nfv_getitem(ctx, nfv_v_47, nfv_v_48);
+            nfv_value *nfv_v_52 = nfv_getitem(ctx, nfv_v_50, nfv_v_51);
             // src: HumanEval_118__r7__reference.py:7 | return word[i]
-            return nfv_v_49;
+            return nfv_v_52;
         }
     }
     // src: HumanEval_118__r7__reference.py:8 | return ''
-    nfv_value *nfv_v_50 = nfv_string(ctx, "", 0);
+    nfv_value *nfv_v_53 = nfv_string(ctx, "", 0);
     // src: HumanEval_118__r7__reference.py:8 | return ''
-    return nfv_v_50;
+    return nfv_v_53;
     return nfv_none(ctx);
 }
 
@@ -164,16 +165,16 @@ nfv_value *get_closest_vowel(nfv_context *ctx, nfv_value *input_word) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "get_closest_vowel");
     // src: HumanEval_118__r7__reference.py:1 | def get_closest_vowel(word):
-    const char * nfv_args_51[] = { "word" };
+    const char * nfv_args_54[] = { "word" };
     // src: HumanEval_118__r7__reference.py:1 | def get_closest_vowel(word):
-    nfv_value *nfv_v_52 = nfv_function(ctx, nfv_get_closest_vowel_1, scope, nfv_args_51, 1);
+    nfv_value *nfv_v_55 = nfv_function(ctx, nfv_get_closest_vowel_1, scope, nfv_args_54, 1);
     // src: HumanEval_118__r7__reference.py:1 | def get_closest_vowel(word):
-    nfv_scope_set(ctx, scope, "get_closest_vowel", nfv_v_52);
+    nfv_scope_set(ctx, scope, "get_closest_vowel", nfv_v_55);
     // src: HumanEval_118__r7__reference.py:1 | def get_closest_vowel(word):
-    nfv_value *nfv_v_53 = nfv_scope_get(ctx, scope, "get_closest_vowel");
+    nfv_value *nfv_v_56 = nfv_scope_get(ctx, scope, "get_closest_vowel");
     // src: HumanEval_118__r7__reference.py:1 | def get_closest_vowel(word):
-    nfv_value * nfv_args_54[] = { input_word };
+    nfv_value * nfv_args_57[] = { input_word };
     // src: HumanEval_118__r7__reference.py:1 | def get_closest_vowel(word):
-    nfv_value *nfv_v_55 = nfv_call(ctx, nfv_v_53, nfv_args_54, 1, NULL, 0);
-    return nfv_v_55;
+    nfv_value *nfv_v_58 = nfv_call(ctx, nfv_v_56, nfv_args_57, 1, NULL, 0);
+    return nfv_v_58;
 }

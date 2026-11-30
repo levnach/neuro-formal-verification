@@ -3,9 +3,9 @@
 #include "../nfv_environment.h"
 
 static nfv_value *nfv_select_words_1(nfv_context *ctx, nfv_scope *scope, nfv_value **argv, size_t argc);
-static nfv_value *nfv_lambda_16(nfv_context *ctx, nfv_scope *scope, nfv_value **argv, size_t argc);
+static nfv_value *nfv_lambda_17(nfv_context *ctx, nfv_scope *scope, nfv_value **argv, size_t argc);
 
-static nfv_value *nfv_lambda_16(nfv_context *ctx, nfv_scope *scope, nfv_value **argv, size_t argc) {
+static nfv_value *nfv_lambda_17(nfv_context *ctx, nfv_scope *scope, nfv_value **argv, size_t argc) {
     // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
     if (argc != 1) nfv_raise_arity(ctx);
     // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
@@ -13,20 +13,15 @@ static nfv_value *nfv_lambda_16(nfv_context *ctx, nfv_scope *scope, nfv_value **
     // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
     nfv_scope_set(ctx, scope, "ch", argv[0]);
     // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-    nfv_value *nfv_v_17 = nfv_scope_get(ctx, scope, "ch");
+    nfv_value *nfv_v_18 = nfv_scope_get(ctx, scope, "ch");
     // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-    nfv_value *nfv_v_18 = nfv_bool(ctx, 1);
+    nfv_value *nfv_v_19 = NULL;
     // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-    if (nfv_truth(ctx, nfv_v_18)) {
-        // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-        nfv_value *nfv_v_19 = nfv_string(ctx, "aeiouAEIOU", 10);
-        // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-        nfv_v_18 = nfv_notin(ctx, nfv_v_17, nfv_v_19);
-        // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-        nfv_v_17 = nfv_v_19;
-    }
+    nfv_value *nfv_v_20 = nfv_string(ctx, "aeiouAEIOU", 10);
     // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-    return nfv_v_18;
+    nfv_v_19 = nfv_notin(ctx, nfv_v_18, nfv_v_20);
+    // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
+    return nfv_v_19;
 }
 
 static nfv_value *nfv_select_words_1(nfv_context *ctx, nfv_scope *scope, nfv_value **argv, size_t argc) {
@@ -73,76 +68,80 @@ static nfv_value *nfv_select_words_1(nfv_context *ctx, nfv_scope *scope, nfv_val
         // src: HumanEval_117__r7__reference.py:4 | if word != '':
         nfv_value *nfv_v_10 = nfv_scope_get(ctx, scope, "word");
         // src: HumanEval_117__r7__reference.py:4 | if word != '':
-        nfv_value *nfv_v_11 = nfv_bool(ctx, 1);
+        int nfv_truth_11 = 1;
         // src: HumanEval_117__r7__reference.py:4 | if word != '':
-        if (nfv_truth(ctx, nfv_v_11)) {
+        if (nfv_truth_11) {
             // src: HumanEval_117__r7__reference.py:4 | if word != '':
             nfv_value *nfv_v_12 = nfv_string(ctx, "", 0);
             // src: HumanEval_117__r7__reference.py:4 | if word != '':
-            nfv_v_11 = nfv_ne(ctx, nfv_v_10, nfv_v_12);
+            nfv_value *nfv_v_13 = nfv_ne(ctx, nfv_v_10, nfv_v_12);
+            // src: HumanEval_117__r7__reference.py:4 | if word != '':
+            nfv_truth_11 = nfv_truth(ctx, nfv_v_13);
             // src: HumanEval_117__r7__reference.py:4 | if word != '':
             nfv_v_10 = nfv_v_12;
         }
         // src: HumanEval_117__r7__reference.py:4 | if word != '':
-        if (nfv_truth(ctx, nfv_v_11)) {
+        if (nfv_truth_11) {
             // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-            nfv_value *nfv_v_13 = nfv_scope_get(ctx, scope, "len");
+            nfv_value *nfv_v_14 = nfv_scope_get(ctx, scope, "len");
             // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-            nfv_value *nfv_v_14 = nfv_scope_get(ctx, scope, "list");
+            nfv_value *nfv_v_15 = nfv_scope_get(ctx, scope, "list");
             // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-            nfv_value *nfv_v_15 = nfv_scope_get(ctx, scope, "filter");
+            nfv_value *nfv_v_16 = nfv_scope_get(ctx, scope, "filter");
             // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-            const char * nfv_args_20[] = { "ch" };
+            const char * nfv_args_21[] = { "ch" };
             // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-            nfv_value *nfv_v_21 = nfv_function(ctx, nfv_lambda_16, scope, nfv_args_20, 1);
+            nfv_value *nfv_v_22 = nfv_function(ctx, nfv_lambda_17, scope, nfv_args_21, 1);
             // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-            nfv_value *nfv_v_22 = nfv_scope_get(ctx, scope, "word");
+            nfv_value *nfv_v_23 = nfv_scope_get(ctx, scope, "word");
             // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-            nfv_value * nfv_args_23[] = { nfv_v_21, nfv_v_22 };
+            nfv_value * nfv_args_24[] = { nfv_v_22, nfv_v_23 };
             // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-            nfv_value *nfv_v_24 = nfv_call(ctx, nfv_v_15, nfv_args_23, 2, NULL, 0);
+            nfv_value *nfv_v_25 = nfv_call(ctx, nfv_v_16, nfv_args_24, 2, NULL, 0);
             // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-            nfv_value * nfv_args_25[] = { nfv_v_24 };
+            nfv_value * nfv_args_26[] = { nfv_v_25 };
             // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-            nfv_value *nfv_v_26 = nfv_call(ctx, nfv_v_14, nfv_args_25, 1, NULL, 0);
+            nfv_value *nfv_v_27 = nfv_call(ctx, nfv_v_15, nfv_args_26, 1, NULL, 0);
             // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-            nfv_value * nfv_args_27[] = { nfv_v_26 };
+            nfv_value * nfv_args_28[] = { nfv_v_27 };
             // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-            nfv_value *nfv_v_28 = nfv_call(ctx, nfv_v_13, nfv_args_27, 1, NULL, 0);
+            nfv_value *nfv_v_29 = nfv_call(ctx, nfv_v_14, nfv_args_28, 1, NULL, 0);
             // src: HumanEval_117__r7__reference.py:5 | c_cnt = len(list(filter(lambda ch: ch not in 'aeiouAEIOU', word)))
-            nfv_scope_set(ctx, scope, "c_cnt", nfv_v_28);
+            nfv_scope_set(ctx, scope, "c_cnt", nfv_v_29);
             // src: HumanEval_117__r7__reference.py:6 | if c_cnt == n:
-            nfv_value *nfv_v_29 = nfv_scope_get(ctx, scope, "c_cnt");
+            nfv_value *nfv_v_30 = nfv_scope_get(ctx, scope, "c_cnt");
             // src: HumanEval_117__r7__reference.py:6 | if c_cnt == n:
-            nfv_value *nfv_v_30 = nfv_bool(ctx, 1);
+            int nfv_truth_31 = 1;
             // src: HumanEval_117__r7__reference.py:6 | if c_cnt == n:
-            if (nfv_truth(ctx, nfv_v_30)) {
+            if (nfv_truth_31) {
                 // src: HumanEval_117__r7__reference.py:6 | if c_cnt == n:
-                nfv_value *nfv_v_31 = nfv_scope_get(ctx, scope, "n");
+                nfv_value *nfv_v_32 = nfv_scope_get(ctx, scope, "n");
                 // src: HumanEval_117__r7__reference.py:6 | if c_cnt == n:
-                nfv_v_30 = nfv_eq(ctx, nfv_v_29, nfv_v_31);
+                nfv_value *nfv_v_33 = nfv_eq(ctx, nfv_v_30, nfv_v_32);
                 // src: HumanEval_117__r7__reference.py:6 | if c_cnt == n:
-                nfv_v_29 = nfv_v_31;
+                nfv_truth_31 = nfv_truth(ctx, nfv_v_33);
+                // src: HumanEval_117__r7__reference.py:6 | if c_cnt == n:
+                nfv_v_30 = nfv_v_32;
             }
             // src: HumanEval_117__r7__reference.py:6 | if c_cnt == n:
-            if (nfv_truth(ctx, nfv_v_30)) {
+            if (nfv_truth_31) {
                 // src: HumanEval_117__r7__reference.py:7 | ans.append(word)
-                nfv_value *nfv_v_32 = nfv_scope_get(ctx, scope, "ans");
+                nfv_value *nfv_v_34 = nfv_scope_get(ctx, scope, "ans");
                 // src: HumanEval_117__r7__reference.py:7 | ans.append(word)
-                nfv_value *nfv_v_33 = nfv_getattr(ctx, nfv_v_32, "append");
+                nfv_value *nfv_v_35 = nfv_getattr(ctx, nfv_v_34, "append");
                 // src: HumanEval_117__r7__reference.py:7 | ans.append(word)
-                nfv_value *nfv_v_34 = nfv_scope_get(ctx, scope, "word");
+                nfv_value *nfv_v_36 = nfv_scope_get(ctx, scope, "word");
                 // src: HumanEval_117__r7__reference.py:7 | ans.append(word)
-                nfv_value * nfv_args_35[] = { nfv_v_34 };
+                nfv_value * nfv_args_37[] = { nfv_v_36 };
                 // src: HumanEval_117__r7__reference.py:7 | ans.append(word)
-                nfv_value *nfv_v_36 = nfv_call(ctx, nfv_v_33, nfv_args_35, 1, NULL, 0);
+                nfv_value *nfv_v_38 = nfv_call(ctx, nfv_v_35, nfv_args_37, 1, NULL, 0);
             }
         }
     }
     // src: HumanEval_117__r7__reference.py:8 | return ans
-    nfv_value *nfv_v_37 = nfv_scope_get(ctx, scope, "ans");
+    nfv_value *nfv_v_39 = nfv_scope_get(ctx, scope, "ans");
     // src: HumanEval_117__r7__reference.py:8 | return ans
-    return nfv_v_37;
+    return nfv_v_39;
     return nfv_none(ctx);
 }
 
@@ -150,16 +149,16 @@ nfv_value *select_words(nfv_context *ctx, nfv_value *input_s, nfv_value *input_n
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "select_words");
     // src: HumanEval_117__r7__reference.py:1 | def select_words(s, n):
-    const char * nfv_args_38[] = { "s", "n" };
+    const char * nfv_args_40[] = { "s", "n" };
     // src: HumanEval_117__r7__reference.py:1 | def select_words(s, n):
-    nfv_value *nfv_v_39 = nfv_function(ctx, nfv_select_words_1, scope, nfv_args_38, 2);
+    nfv_value *nfv_v_41 = nfv_function(ctx, nfv_select_words_1, scope, nfv_args_40, 2);
     // src: HumanEval_117__r7__reference.py:1 | def select_words(s, n):
-    nfv_scope_set(ctx, scope, "select_words", nfv_v_39);
+    nfv_scope_set(ctx, scope, "select_words", nfv_v_41);
     // src: HumanEval_117__r7__reference.py:1 | def select_words(s, n):
-    nfv_value *nfv_v_40 = nfv_scope_get(ctx, scope, "select_words");
+    nfv_value *nfv_v_42 = nfv_scope_get(ctx, scope, "select_words");
     // src: HumanEval_117__r7__reference.py:1 | def select_words(s, n):
-    nfv_value * nfv_args_41[] = { input_s, input_n };
+    nfv_value * nfv_args_43[] = { input_s, input_n };
     // src: HumanEval_117__r7__reference.py:1 | def select_words(s, n):
-    nfv_value *nfv_v_42 = nfv_call(ctx, nfv_v_40, nfv_args_41, 2, NULL, 0);
-    return nfv_v_42;
+    nfv_value *nfv_v_44 = nfv_call(ctx, nfv_v_42, nfv_args_43, 2, NULL, 0);
+    return nfv_v_44;
 }

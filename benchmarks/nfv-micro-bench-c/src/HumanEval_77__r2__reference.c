@@ -48,16 +48,11 @@ static nfv_value *nfv_iscube_1(nfv_context *ctx, nfv_scope *scope, nfv_value **a
     // src: HumanEval_77__r2__reference.py:3 | return int(round(a ** (1.0 / 3))) ** 3 == a
     nfv_value *nfv_v_18 = nfv_pow(ctx, nfv_v_16, nfv_v_17);
     // src: HumanEval_77__r2__reference.py:3 | return int(round(a ** (1.0 / 3))) ** 3 == a
-    nfv_value *nfv_v_19 = nfv_bool(ctx, 1);
+    nfv_value *nfv_v_19 = NULL;
     // src: HumanEval_77__r2__reference.py:3 | return int(round(a ** (1.0 / 3))) ** 3 == a
-    if (nfv_truth(ctx, nfv_v_19)) {
-        // src: HumanEval_77__r2__reference.py:3 | return int(round(a ** (1.0 / 3))) ** 3 == a
-        nfv_value *nfv_v_20 = nfv_scope_get(ctx, scope, "a");
-        // src: HumanEval_77__r2__reference.py:3 | return int(round(a ** (1.0 / 3))) ** 3 == a
-        nfv_v_19 = nfv_eq(ctx, nfv_v_18, nfv_v_20);
-        // src: HumanEval_77__r2__reference.py:3 | return int(round(a ** (1.0 / 3))) ** 3 == a
-        nfv_v_18 = nfv_v_20;
-    }
+    nfv_value *nfv_v_20 = nfv_scope_get(ctx, scope, "a");
+    // src: HumanEval_77__r2__reference.py:3 | return int(round(a ** (1.0 / 3))) ** 3 == a
+    nfv_v_19 = nfv_eq(ctx, nfv_v_18, nfv_v_20);
     // src: HumanEval_77__r2__reference.py:3 | return int(round(a ** (1.0 / 3))) ** 3 == a
     return nfv_v_19;
     return nfv_none(ctx);

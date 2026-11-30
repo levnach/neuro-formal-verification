@@ -165,37 +165,39 @@ static nfv_value *nfv_sort_numbers_1(nfv_context *ctx, nfv_scope *scope, nfv_val
         // src: HumanEval_19__r0__mutant.py:8 | sorted_num_list = [num for num, val in num_dict.items() if val in sorted_int_list]
         nfv_value *nfv_v_47 = nfv_scope_get(ctx, nfv_scope_41, "val");
         // src: HumanEval_19__r0__mutant.py:8 | sorted_num_list = [num for num, val in num_dict.items() if val in sorted_int_list]
-        nfv_value *nfv_v_48 = nfv_bool(ctx, 1);
+        int nfv_truth_48 = 1;
         // src: HumanEval_19__r0__mutant.py:8 | sorted_num_list = [num for num, val in num_dict.items() if val in sorted_int_list]
-        if (nfv_truth(ctx, nfv_v_48)) {
+        if (nfv_truth_48) {
             // src: HumanEval_19__r0__mutant.py:8 | sorted_num_list = [num for num, val in num_dict.items() if val in sorted_int_list]
             nfv_value *nfv_v_49 = nfv_scope_get(ctx, nfv_scope_41, "sorted_int_list");
             // src: HumanEval_19__r0__mutant.py:8 | sorted_num_list = [num for num, val in num_dict.items() if val in sorted_int_list]
-            nfv_v_48 = nfv_in(ctx, nfv_v_47, nfv_v_49);
+            nfv_value *nfv_v_50 = nfv_in(ctx, nfv_v_47, nfv_v_49);
+            // src: HumanEval_19__r0__mutant.py:8 | sorted_num_list = [num for num, val in num_dict.items() if val in sorted_int_list]
+            nfv_truth_48 = nfv_truth(ctx, nfv_v_50);
             // src: HumanEval_19__r0__mutant.py:8 | sorted_num_list = [num for num, val in num_dict.items() if val in sorted_int_list]
             nfv_v_47 = nfv_v_49;
         }
         // src: HumanEval_19__r0__mutant.py:8 | sorted_num_list = [num for num, val in num_dict.items() if val in sorted_int_list]
-        if (!nfv_truth(ctx, nfv_v_48)) continue;
+        if (!nfv_truth_48) continue;
         // src: HumanEval_19__r0__mutant.py:8 | sorted_num_list = [num for num, val in num_dict.items() if val in sorted_int_list]
-        nfv_value *nfv_v_50 = nfv_scope_get(ctx, nfv_scope_41, "num");
+        nfv_value *nfv_v_51 = nfv_scope_get(ctx, nfv_scope_41, "num");
         // src: HumanEval_19__r0__mutant.py:8 | sorted_num_list = [num for num, val in num_dict.items() if val in sorted_int_list]
-        nfv_list_append(ctx, nfv_v_42, nfv_v_50);
+        nfv_list_append(ctx, nfv_v_42, nfv_v_51);
     }
     // src: HumanEval_19__r0__mutant.py:8 | sorted_num_list = [num for num, val in num_dict.items() if val in sorted_int_list]
     nfv_scope_set(ctx, scope, "sorted_num_list", nfv_v_42);
     // src: HumanEval_19__r0__mutant.py:9 | return ' '.join(sorted_num_list)
-    nfv_value *nfv_v_51 = nfv_string(ctx, " ", 1);
+    nfv_value *nfv_v_52 = nfv_string(ctx, " ", 1);
     // src: HumanEval_19__r0__mutant.py:9 | return ' '.join(sorted_num_list)
-    nfv_value *nfv_v_52 = nfv_getattr(ctx, nfv_v_51, "join");
+    nfv_value *nfv_v_53 = nfv_getattr(ctx, nfv_v_52, "join");
     // src: HumanEval_19__r0__mutant.py:9 | return ' '.join(sorted_num_list)
-    nfv_value *nfv_v_53 = nfv_scope_get(ctx, scope, "sorted_num_list");
+    nfv_value *nfv_v_54 = nfv_scope_get(ctx, scope, "sorted_num_list");
     // src: HumanEval_19__r0__mutant.py:9 | return ' '.join(sorted_num_list)
-    nfv_value * nfv_args_54[] = { nfv_v_53 };
+    nfv_value * nfv_args_55[] = { nfv_v_54 };
     // src: HumanEval_19__r0__mutant.py:9 | return ' '.join(sorted_num_list)
-    nfv_value *nfv_v_55 = nfv_call(ctx, nfv_v_52, nfv_args_54, 1, NULL, 0);
+    nfv_value *nfv_v_56 = nfv_call(ctx, nfv_v_53, nfv_args_55, 1, NULL, 0);
     // src: HumanEval_19__r0__mutant.py:9 | return ' '.join(sorted_num_list)
-    return nfv_v_55;
+    return nfv_v_56;
     return nfv_none(ctx);
 }
 
@@ -203,16 +205,16 @@ nfv_value *sort_numbers(nfv_context *ctx, nfv_value *input_numbers) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "sort_numbers");
     // src: HumanEval_19__r0__mutant.py:3 | def sort_numbers(numbers: str) -> str:
-    const char * nfv_args_56[] = { "numbers" };
+    const char * nfv_args_57[] = { "numbers" };
     // src: HumanEval_19__r0__mutant.py:3 | def sort_numbers(numbers: str) -> str:
-    nfv_value *nfv_v_57 = nfv_function(ctx, nfv_sort_numbers_1, scope, nfv_args_56, 1);
+    nfv_value *nfv_v_58 = nfv_function(ctx, nfv_sort_numbers_1, scope, nfv_args_57, 1);
     // src: HumanEval_19__r0__mutant.py:3 | def sort_numbers(numbers: str) -> str:
-    nfv_scope_set(ctx, scope, "sort_numbers", nfv_v_57);
+    nfv_scope_set(ctx, scope, "sort_numbers", nfv_v_58);
     // src: HumanEval_19__r0__mutant.py:3 | def sort_numbers(numbers: str) -> str:
-    nfv_value *nfv_v_58 = nfv_scope_get(ctx, scope, "sort_numbers");
+    nfv_value *nfv_v_59 = nfv_scope_get(ctx, scope, "sort_numbers");
     // src: HumanEval_19__r0__mutant.py:3 | def sort_numbers(numbers: str) -> str:
-    nfv_value * nfv_args_59[] = { input_numbers };
+    nfv_value * nfv_args_60[] = { input_numbers };
     // src: HumanEval_19__r0__mutant.py:3 | def sort_numbers(numbers: str) -> str:
-    nfv_value *nfv_v_60 = nfv_call(ctx, nfv_v_58, nfv_args_59, 1, NULL, 0);
-    return nfv_v_60;
+    nfv_value *nfv_v_61 = nfv_call(ctx, nfv_v_59, nfv_args_60, 1, NULL, 0);
+    return nfv_v_61;
 }

@@ -50,41 +50,43 @@ static nfv_value *nfv_minSubArraySum_2(nfv_context *ctx, nfv_scope *scope, nfv_v
         // src: HumanEval_114__r4__mutant.py:8 | if current_sum < 0:
         nfv_value *nfv_v_12 = nfv_scope_get(ctx, scope, "current_sum");
         // src: HumanEval_114__r4__mutant.py:8 | if current_sum < 0:
-        nfv_value *nfv_v_13 = nfv_bool(ctx, 1);
+        int nfv_truth_13 = 1;
         // src: HumanEval_114__r4__mutant.py:8 | if current_sum < 0:
-        if (nfv_truth(ctx, nfv_v_13)) {
+        if (nfv_truth_13) {
             // src: HumanEval_114__r4__mutant.py:8 | if current_sum < 0:
             nfv_value *nfv_v_14 = nfv_integer(ctx, "0");
             // src: HumanEval_114__r4__mutant.py:8 | if current_sum < 0:
-            nfv_v_13 = nfv_lt(ctx, nfv_v_12, nfv_v_14);
+            nfv_value *nfv_v_15 = nfv_lt(ctx, nfv_v_12, nfv_v_14);
+            // src: HumanEval_114__r4__mutant.py:8 | if current_sum < 0:
+            nfv_truth_13 = nfv_truth(ctx, nfv_v_15);
             // src: HumanEval_114__r4__mutant.py:8 | if current_sum < 0:
             nfv_v_12 = nfv_v_14;
         }
         // src: HumanEval_114__r4__mutant.py:8 | if current_sum < 0:
-        if (nfv_truth(ctx, nfv_v_13)) {
+        if (nfv_truth_13) {
             // src: HumanEval_114__r4__mutant.py:9 | current_sum = 0
-            nfv_value *nfv_v_15 = nfv_integer(ctx, "0");
+            nfv_value *nfv_v_16 = nfv_integer(ctx, "0");
             // src: HumanEval_114__r4__mutant.py:9 | current_sum = 0
-            nfv_scope_set(ctx, scope, "current_sum", nfv_v_15);
+            nfv_scope_set(ctx, scope, "current_sum", nfv_v_16);
         } else {
             // src: HumanEval_114__r4__mutant.py:11 | min_sum = min(min_sum, current_sum)
-            nfv_value *nfv_v_16 = nfv_scope_get(ctx, scope, "min");
+            nfv_value *nfv_v_17 = nfv_scope_get(ctx, scope, "min");
             // src: HumanEval_114__r4__mutant.py:11 | min_sum = min(min_sum, current_sum)
-            nfv_value *nfv_v_17 = nfv_scope_get(ctx, scope, "min_sum");
+            nfv_value *nfv_v_18 = nfv_scope_get(ctx, scope, "min_sum");
             // src: HumanEval_114__r4__mutant.py:11 | min_sum = min(min_sum, current_sum)
-            nfv_value *nfv_v_18 = nfv_scope_get(ctx, scope, "current_sum");
+            nfv_value *nfv_v_19 = nfv_scope_get(ctx, scope, "current_sum");
             // src: HumanEval_114__r4__mutant.py:11 | min_sum = min(min_sum, current_sum)
-            nfv_value * nfv_args_19[] = { nfv_v_17, nfv_v_18 };
+            nfv_value * nfv_args_20[] = { nfv_v_18, nfv_v_19 };
             // src: HumanEval_114__r4__mutant.py:11 | min_sum = min(min_sum, current_sum)
-            nfv_value *nfv_v_20 = nfv_call(ctx, nfv_v_16, nfv_args_19, 2, NULL, 0);
+            nfv_value *nfv_v_21 = nfv_call(ctx, nfv_v_17, nfv_args_20, 2, NULL, 0);
             // src: HumanEval_114__r4__mutant.py:11 | min_sum = min(min_sum, current_sum)
-            nfv_scope_set(ctx, scope, "min_sum", nfv_v_20);
+            nfv_scope_set(ctx, scope, "min_sum", nfv_v_21);
         }
     }
     // src: HumanEval_114__r4__mutant.py:12 | return min_sum
-    nfv_value *nfv_v_21 = nfv_scope_get(ctx, scope, "min_sum");
+    nfv_value *nfv_v_22 = nfv_scope_get(ctx, scope, "min_sum");
     // src: HumanEval_114__r4__mutant.py:12 | return min_sum
-    return nfv_v_21;
+    return nfv_v_22;
     return nfv_none(ctx);
 }
 
@@ -97,16 +99,16 @@ nfv_value *minSubArraySum(nfv_context *ctx, nfv_value *input_nums) {
     // src: HumanEval_114__r4__mutant.py:1 | import math
     nfv_scope_set(ctx, scope, "math", nfv_v_1);
     // src: HumanEval_114__r4__mutant.py:3 | def minSubArraySum(nums):
-    const char * nfv_args_22[] = { "nums" };
+    const char * nfv_args_23[] = { "nums" };
     // src: HumanEval_114__r4__mutant.py:3 | def minSubArraySum(nums):
-    nfv_value *nfv_v_23 = nfv_function(ctx, nfv_minSubArraySum_2, scope, nfv_args_22, 1);
+    nfv_value *nfv_v_24 = nfv_function(ctx, nfv_minSubArraySum_2, scope, nfv_args_23, 1);
     // src: HumanEval_114__r4__mutant.py:3 | def minSubArraySum(nums):
-    nfv_scope_set(ctx, scope, "minSubArraySum", nfv_v_23);
+    nfv_scope_set(ctx, scope, "minSubArraySum", nfv_v_24);
     // src: HumanEval_114__r4__mutant.py:3 | def minSubArraySum(nums):
-    nfv_value *nfv_v_24 = nfv_scope_get(ctx, scope, "minSubArraySum");
+    nfv_value *nfv_v_25 = nfv_scope_get(ctx, scope, "minSubArraySum");
     // src: HumanEval_114__r4__mutant.py:3 | def minSubArraySum(nums):
-    nfv_value * nfv_args_25[] = { input_nums };
+    nfv_value * nfv_args_26[] = { input_nums };
     // src: HumanEval_114__r4__mutant.py:3 | def minSubArraySum(nums):
-    nfv_value *nfv_v_26 = nfv_call(ctx, nfv_v_24, nfv_args_25, 1, NULL, 0);
-    return nfv_v_26;
+    nfv_value *nfv_v_27 = nfv_call(ctx, nfv_v_25, nfv_args_26, 1, NULL, 0);
+    return nfv_v_27;
 }

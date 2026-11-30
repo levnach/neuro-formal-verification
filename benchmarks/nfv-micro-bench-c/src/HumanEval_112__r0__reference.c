@@ -15,16 +15,11 @@ static nfv_value *nfv_lambda_5(nfv_context *ctx, nfv_scope *scope, nfv_value **a
     // src: HumanEval_112__r0__reference.py:2 | ss = ''.join(filter(lambda ch: ch not in c, s))
     nfv_value *nfv_v_6 = nfv_scope_get(ctx, scope, "ch");
     // src: HumanEval_112__r0__reference.py:2 | ss = ''.join(filter(lambda ch: ch not in c, s))
-    nfv_value *nfv_v_7 = nfv_bool(ctx, 1);
+    nfv_value *nfv_v_7 = NULL;
     // src: HumanEval_112__r0__reference.py:2 | ss = ''.join(filter(lambda ch: ch not in c, s))
-    if (nfv_truth(ctx, nfv_v_7)) {
-        // src: HumanEval_112__r0__reference.py:2 | ss = ''.join(filter(lambda ch: ch not in c, s))
-        nfv_value *nfv_v_8 = nfv_scope_get(ctx, scope, "c");
-        // src: HumanEval_112__r0__reference.py:2 | ss = ''.join(filter(lambda ch: ch not in c, s))
-        nfv_v_7 = nfv_notin(ctx, nfv_v_6, nfv_v_8);
-        // src: HumanEval_112__r0__reference.py:2 | ss = ''.join(filter(lambda ch: ch not in c, s))
-        nfv_v_6 = nfv_v_8;
-    }
+    nfv_value *nfv_v_8 = nfv_scope_get(ctx, scope, "c");
+    // src: HumanEval_112__r0__reference.py:2 | ss = ''.join(filter(lambda ch: ch not in c, s))
+    nfv_v_7 = nfv_notin(ctx, nfv_v_6, nfv_v_8);
     // src: HumanEval_112__r0__reference.py:2 | ss = ''.join(filter(lambda ch: ch not in c, s))
     return nfv_v_7;
 }
@@ -69,28 +64,23 @@ static nfv_value *nfv_reverse_delete_1(nfv_context *ctx, nfv_scope *scope, nfv_v
     // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
     nfv_value *nfv_v_17 = nfv_scope_get(ctx, scope, "ss");
     // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
-    nfv_value *nfv_v_18 = nfv_bool(ctx, 1);
+    nfv_value *nfv_v_18 = NULL;
     // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
-    if (nfv_truth(ctx, nfv_v_18)) {
-        // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
-        nfv_value *nfv_v_19 = nfv_scope_get(ctx, scope, "ss");
-        // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
-        nfv_value *nfv_v_20 = nfv_none(ctx);
-        // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
-        nfv_value *nfv_v_21 = nfv_none(ctx);
-        // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
-        nfv_value *nfv_v_22 = nfv_integer(ctx, "1");
-        // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
-        nfv_value *nfv_v_23 = nfv_neg(ctx, nfv_v_22);
-        // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
-        nfv_value *nfv_v_24 = nfv_slice(ctx, nfv_v_20, nfv_v_21, nfv_v_23);
-        // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
-        nfv_value *nfv_v_25 = nfv_getitem(ctx, nfv_v_19, nfv_v_24);
-        // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
-        nfv_v_18 = nfv_eq(ctx, nfv_v_17, nfv_v_25);
-        // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
-        nfv_v_17 = nfv_v_25;
-    }
+    nfv_value *nfv_v_19 = nfv_scope_get(ctx, scope, "ss");
+    // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
+    nfv_value *nfv_v_20 = nfv_none(ctx);
+    // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
+    nfv_value *nfv_v_21 = nfv_none(ctx);
+    // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
+    nfv_value *nfv_v_22 = nfv_integer(ctx, "1");
+    // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
+    nfv_value *nfv_v_23 = nfv_neg(ctx, nfv_v_22);
+    // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
+    nfv_value *nfv_v_24 = nfv_slice(ctx, nfv_v_20, nfv_v_21, nfv_v_23);
+    // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
+    nfv_value *nfv_v_25 = nfv_getitem(ctx, nfv_v_19, nfv_v_24);
+    // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
+    nfv_v_18 = nfv_eq(ctx, nfv_v_17, nfv_v_25);
     // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])
     nfv_value * nfv_args_26[] = { nfv_v_16, nfv_v_18 };
     // src: HumanEval_112__r0__reference.py:3 | return (ss, ss == ss[::-1])

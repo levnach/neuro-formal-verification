@@ -34,20 +34,15 @@ static nfv_value *nfv_right_angle_triangle_1(nfv_context *ctx, nfv_scope *scope,
     // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
     nfv_value *nfv_v_8 = nfv_add(ctx, nfv_v_4, nfv_v_7);
     // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-    nfv_value *nfv_v_9 = nfv_bool(ctx, 1);
+    nfv_value *nfv_v_9 = NULL;
     // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-    if (nfv_truth(ctx, nfv_v_9)) {
-        // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-        nfv_value *nfv_v_10 = nfv_scope_get(ctx, scope, "c");
-        // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-        nfv_value *nfv_v_11 = nfv_integer(ctx, "2");
-        // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-        nfv_value *nfv_v_12 = nfv_pow(ctx, nfv_v_10, nfv_v_11);
-        // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-        nfv_v_9 = nfv_eq(ctx, nfv_v_8, nfv_v_12);
-        // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-        nfv_v_8 = nfv_v_12;
-    }
+    nfv_value *nfv_v_10 = nfv_scope_get(ctx, scope, "c");
+    // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
+    nfv_value *nfv_v_11 = nfv_integer(ctx, "2");
+    // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
+    nfv_value *nfv_v_12 = nfv_pow(ctx, nfv_v_10, nfv_v_11);
+    // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
+    nfv_v_9 = nfv_eq(ctx, nfv_v_8, nfv_v_12);
     // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
     nfv_value *nfv_v_13 = nfv_v_9;
     // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
@@ -67,43 +62,35 @@ static nfv_value *nfv_right_angle_triangle_1(nfv_context *ctx, nfv_scope *scope,
         // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
         nfv_value *nfv_v_20 = nfv_add(ctx, nfv_v_16, nfv_v_19);
         // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-        nfv_value *nfv_v_21 = nfv_bool(ctx, 1);
+        nfv_value *nfv_v_21 = NULL;
         // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-        if (nfv_truth(ctx, nfv_v_21)) {
-            // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-            nfv_value *nfv_v_22 = nfv_scope_get(ctx, scope, "b");
-            // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-            nfv_value *nfv_v_23 = nfv_integer(ctx, "2");
-            // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-            nfv_value *nfv_v_24 = nfv_pow(ctx, nfv_v_22, nfv_v_23);
-            // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-            nfv_v_21 = nfv_eq(ctx, nfv_v_20, nfv_v_24);
-            // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-            nfv_v_20 = nfv_v_24;
-        }
+        nfv_value *nfv_v_22 = nfv_scope_get(ctx, scope, "b");
+        // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
+        nfv_value *nfv_v_23 = nfv_integer(ctx, "2");
+        // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
+        nfv_value *nfv_v_24 = nfv_pow(ctx, nfv_v_22, nfv_v_23);
+        // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
+        nfv_v_21 = nfv_eq(ctx, nfv_v_20, nfv_v_24);
         // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
         nfv_v_13 = nfv_v_21;
-    }
-    // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-    if (!nfv_truth(ctx, nfv_v_13)) {
         // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-        nfv_value *nfv_v_25 = nfv_scope_get(ctx, scope, "b");
-        // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-        nfv_value *nfv_v_26 = nfv_integer(ctx, "2");
-        // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-        nfv_value *nfv_v_27 = nfv_pow(ctx, nfv_v_25, nfv_v_26);
-        // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-        nfv_value *nfv_v_28 = nfv_scope_get(ctx, scope, "c");
-        // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-        nfv_value *nfv_v_29 = nfv_integer(ctx, "2");
-        // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-        nfv_value *nfv_v_30 = nfv_pow(ctx, nfv_v_28, nfv_v_29);
-        // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-        nfv_value *nfv_v_31 = nfv_add(ctx, nfv_v_27, nfv_v_30);
-        // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-        nfv_value *nfv_v_32 = nfv_bool(ctx, 1);
-        // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-        if (nfv_truth(ctx, nfv_v_32)) {
+        if (!nfv_truth(ctx, nfv_v_13)) {
+            // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
+            nfv_value *nfv_v_25 = nfv_scope_get(ctx, scope, "b");
+            // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
+            nfv_value *nfv_v_26 = nfv_integer(ctx, "2");
+            // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
+            nfv_value *nfv_v_27 = nfv_pow(ctx, nfv_v_25, nfv_v_26);
+            // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
+            nfv_value *nfv_v_28 = nfv_scope_get(ctx, scope, "c");
+            // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
+            nfv_value *nfv_v_29 = nfv_integer(ctx, "2");
+            // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
+            nfv_value *nfv_v_30 = nfv_pow(ctx, nfv_v_28, nfv_v_29);
+            // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
+            nfv_value *nfv_v_31 = nfv_add(ctx, nfv_v_27, nfv_v_30);
+            // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
+            nfv_value *nfv_v_32 = NULL;
             // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
             nfv_value *nfv_v_33 = nfv_scope_get(ctx, scope, "a");
             // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
@@ -113,10 +100,8 @@ static nfv_value *nfv_right_angle_triangle_1(nfv_context *ctx, nfv_scope *scope,
             // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
             nfv_v_32 = nfv_eq(ctx, nfv_v_31, nfv_v_35);
             // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-            nfv_v_31 = nfv_v_35;
+            nfv_v_13 = nfv_v_32;
         }
-        // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
-        nfv_v_13 = nfv_v_32;
     }
     // src: HumanEval_157__r1__reference.py:2 | return a ** 2 + b ** 2 == c ** 2 or a ** 2 + c ** 2 == b ** 2 or b ** 2 + c ** 2 == a ** 2
     return nfv_v_13;

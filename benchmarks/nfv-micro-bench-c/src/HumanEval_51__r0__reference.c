@@ -15,16 +15,11 @@ static nfv_value *nfv_lambda_6(nfv_context *ctx, nfv_scope *scope, nfv_value **a
     // src: HumanEval_51__r0__reference.py:2 | return ''.join(list(filter(lambda ch: ch not in 'aeiouAEIOU', text)))
     nfv_value *nfv_v_7 = nfv_scope_get(ctx, scope, "ch");
     // src: HumanEval_51__r0__reference.py:2 | return ''.join(list(filter(lambda ch: ch not in 'aeiouAEIOU', text)))
-    nfv_value *nfv_v_8 = nfv_bool(ctx, 1);
+    nfv_value *nfv_v_8 = NULL;
     // src: HumanEval_51__r0__reference.py:2 | return ''.join(list(filter(lambda ch: ch not in 'aeiouAEIOU', text)))
-    if (nfv_truth(ctx, nfv_v_8)) {
-        // src: HumanEval_51__r0__reference.py:2 | return ''.join(list(filter(lambda ch: ch not in 'aeiouAEIOU', text)))
-        nfv_value *nfv_v_9 = nfv_string(ctx, "aeiouAEIOU", 10);
-        // src: HumanEval_51__r0__reference.py:2 | return ''.join(list(filter(lambda ch: ch not in 'aeiouAEIOU', text)))
-        nfv_v_8 = nfv_notin(ctx, nfv_v_7, nfv_v_9);
-        // src: HumanEval_51__r0__reference.py:2 | return ''.join(list(filter(lambda ch: ch not in 'aeiouAEIOU', text)))
-        nfv_v_7 = nfv_v_9;
-    }
+    nfv_value *nfv_v_9 = nfv_string(ctx, "aeiouAEIOU", 10);
+    // src: HumanEval_51__r0__reference.py:2 | return ''.join(list(filter(lambda ch: ch not in 'aeiouAEIOU', text)))
+    nfv_v_8 = nfv_notin(ctx, nfv_v_7, nfv_v_9);
     // src: HumanEval_51__r0__reference.py:2 | return ''.join(list(filter(lambda ch: ch not in 'aeiouAEIOU', text)))
     return nfv_v_8;
 }

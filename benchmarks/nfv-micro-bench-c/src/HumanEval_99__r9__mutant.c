@@ -52,95 +52,103 @@ static nfv_value *nfv_closest_integer_1(nfv_context *ctx, nfv_scope *scope, nfv_
     // src: HumanEval_99__r9__mutant.py:5 | if diff == 0.5 and value <= 0:
     nfv_value *nfv_v_16 = nfv_scope_get(ctx, scope, "diff");
     // src: HumanEval_99__r9__mutant.py:5 | if diff == 0.5 and value <= 0:
-    nfv_value *nfv_v_17 = nfv_bool(ctx, 1);
+    int nfv_truth_17 = 1;
     // src: HumanEval_99__r9__mutant.py:5 | if diff == 0.5 and value <= 0:
-    if (nfv_truth(ctx, nfv_v_17)) {
+    if (nfv_truth_17) {
         // src: HumanEval_99__r9__mutant.py:5 | if diff == 0.5 and value <= 0:
         nfv_value *nfv_v_18 = nfv_float(ctx, "0.5");
         // src: HumanEval_99__r9__mutant.py:5 | if diff == 0.5 and value <= 0:
-        nfv_v_17 = nfv_eq(ctx, nfv_v_16, nfv_v_18);
+        nfv_value *nfv_v_19 = nfv_eq(ctx, nfv_v_16, nfv_v_18);
+        // src: HumanEval_99__r9__mutant.py:5 | if diff == 0.5 and value <= 0:
+        nfv_truth_17 = nfv_truth(ctx, nfv_v_19);
         // src: HumanEval_99__r9__mutant.py:5 | if diff == 0.5 and value <= 0:
         nfv_v_16 = nfv_v_18;
     }
     // src: HumanEval_99__r9__mutant.py:5 | if diff == 0.5 and value <= 0:
-    nfv_value *nfv_v_19 = nfv_v_17;
+    int nfv_truth_20 = nfv_truth_17;
     // src: HumanEval_99__r9__mutant.py:5 | if diff == 0.5 and value <= 0:
-    if (nfv_truth(ctx, nfv_v_19)) {
+    if (nfv_truth_20) {
         // src: HumanEval_99__r9__mutant.py:5 | if diff == 0.5 and value <= 0:
-        nfv_value *nfv_v_20 = nfv_scope_get(ctx, scope, "value");
+        nfv_value *nfv_v_21 = nfv_scope_get(ctx, scope, "value");
         // src: HumanEval_99__r9__mutant.py:5 | if diff == 0.5 and value <= 0:
-        nfv_value *nfv_v_21 = nfv_bool(ctx, 1);
+        int nfv_truth_22 = 1;
         // src: HumanEval_99__r9__mutant.py:5 | if diff == 0.5 and value <= 0:
-        if (nfv_truth(ctx, nfv_v_21)) {
+        if (nfv_truth_22) {
             // src: HumanEval_99__r9__mutant.py:5 | if diff == 0.5 and value <= 0:
-            nfv_value *nfv_v_22 = nfv_integer(ctx, "0");
+            nfv_value *nfv_v_23 = nfv_integer(ctx, "0");
             // src: HumanEval_99__r9__mutant.py:5 | if diff == 0.5 and value <= 0:
-            nfv_v_21 = nfv_le(ctx, nfv_v_20, nfv_v_22);
+            nfv_value *nfv_v_24 = nfv_le(ctx, nfv_v_21, nfv_v_23);
             // src: HumanEval_99__r9__mutant.py:5 | if diff == 0.5 and value <= 0:
-            nfv_v_20 = nfv_v_22;
+            nfv_truth_22 = nfv_truth(ctx, nfv_v_24);
+            // src: HumanEval_99__r9__mutant.py:5 | if diff == 0.5 and value <= 0:
+            nfv_v_21 = nfv_v_23;
         }
         // src: HumanEval_99__r9__mutant.py:5 | if diff == 0.5 and value <= 0:
-        nfv_v_19 = nfv_v_21;
+        nfv_truth_20 = nfv_truth_22;
     }
     // src: HumanEval_99__r9__mutant.py:5 | if diff == 0.5 and value <= 0:
-    if (nfv_truth(ctx, nfv_v_19)) {
+    if (nfv_truth_20) {
         // src: HumanEval_99__r9__mutant.py:6 | return rounded - 1
-        nfv_value *nfv_v_23 = nfv_scope_get(ctx, scope, "rounded");
+        nfv_value *nfv_v_25 = nfv_scope_get(ctx, scope, "rounded");
         // src: HumanEval_99__r9__mutant.py:6 | return rounded - 1
-        nfv_value *nfv_v_24 = nfv_integer(ctx, "1");
+        nfv_value *nfv_v_26 = nfv_integer(ctx, "1");
         // src: HumanEval_99__r9__mutant.py:6 | return rounded - 1
-        nfv_value *nfv_v_25 = nfv_sub(ctx, nfv_v_23, nfv_v_24);
+        nfv_value *nfv_v_27 = nfv_sub(ctx, nfv_v_25, nfv_v_26);
         // src: HumanEval_99__r9__mutant.py:6 | return rounded - 1
-        return nfv_v_25;
+        return nfv_v_27;
     } else {
         // src: HumanEval_99__r9__mutant.py:7 | elif diff == 0.5 and value > 0:
-        nfv_value *nfv_v_26 = nfv_scope_get(ctx, scope, "diff");
+        nfv_value *nfv_v_28 = nfv_scope_get(ctx, scope, "diff");
         // src: HumanEval_99__r9__mutant.py:7 | elif diff == 0.5 and value > 0:
-        nfv_value *nfv_v_27 = nfv_bool(ctx, 1);
+        int nfv_truth_29 = 1;
         // src: HumanEval_99__r9__mutant.py:7 | elif diff == 0.5 and value > 0:
-        if (nfv_truth(ctx, nfv_v_27)) {
+        if (nfv_truth_29) {
             // src: HumanEval_99__r9__mutant.py:7 | elif diff == 0.5 and value > 0:
-            nfv_value *nfv_v_28 = nfv_float(ctx, "0.5");
+            nfv_value *nfv_v_30 = nfv_float(ctx, "0.5");
             // src: HumanEval_99__r9__mutant.py:7 | elif diff == 0.5 and value > 0:
-            nfv_v_27 = nfv_eq(ctx, nfv_v_26, nfv_v_28);
+            nfv_value *nfv_v_31 = nfv_eq(ctx, nfv_v_28, nfv_v_30);
             // src: HumanEval_99__r9__mutant.py:7 | elif diff == 0.5 and value > 0:
-            nfv_v_26 = nfv_v_28;
+            nfv_truth_29 = nfv_truth(ctx, nfv_v_31);
+            // src: HumanEval_99__r9__mutant.py:7 | elif diff == 0.5 and value > 0:
+            nfv_v_28 = nfv_v_30;
         }
         // src: HumanEval_99__r9__mutant.py:7 | elif diff == 0.5 and value > 0:
-        nfv_value *nfv_v_29 = nfv_v_27;
+        int nfv_truth_32 = nfv_truth_29;
         // src: HumanEval_99__r9__mutant.py:7 | elif diff == 0.5 and value > 0:
-        if (nfv_truth(ctx, nfv_v_29)) {
+        if (nfv_truth_32) {
             // src: HumanEval_99__r9__mutant.py:7 | elif diff == 0.5 and value > 0:
-            nfv_value *nfv_v_30 = nfv_scope_get(ctx, scope, "value");
+            nfv_value *nfv_v_33 = nfv_scope_get(ctx, scope, "value");
             // src: HumanEval_99__r9__mutant.py:7 | elif diff == 0.5 and value > 0:
-            nfv_value *nfv_v_31 = nfv_bool(ctx, 1);
+            int nfv_truth_34 = 1;
             // src: HumanEval_99__r9__mutant.py:7 | elif diff == 0.5 and value > 0:
-            if (nfv_truth(ctx, nfv_v_31)) {
+            if (nfv_truth_34) {
                 // src: HumanEval_99__r9__mutant.py:7 | elif diff == 0.5 and value > 0:
-                nfv_value *nfv_v_32 = nfv_integer(ctx, "0");
+                nfv_value *nfv_v_35 = nfv_integer(ctx, "0");
                 // src: HumanEval_99__r9__mutant.py:7 | elif diff == 0.5 and value > 0:
-                nfv_v_31 = nfv_gt(ctx, nfv_v_30, nfv_v_32);
+                nfv_value *nfv_v_36 = nfv_gt(ctx, nfv_v_33, nfv_v_35);
                 // src: HumanEval_99__r9__mutant.py:7 | elif diff == 0.5 and value > 0:
-                nfv_v_30 = nfv_v_32;
+                nfv_truth_34 = nfv_truth(ctx, nfv_v_36);
+                // src: HumanEval_99__r9__mutant.py:7 | elif diff == 0.5 and value > 0:
+                nfv_v_33 = nfv_v_35;
             }
             // src: HumanEval_99__r9__mutant.py:7 | elif diff == 0.5 and value > 0:
-            nfv_v_29 = nfv_v_31;
+            nfv_truth_32 = nfv_truth_34;
         }
         // src: HumanEval_99__r9__mutant.py:7 | elif diff == 0.5 and value > 0:
-        if (nfv_truth(ctx, nfv_v_29)) {
+        if (nfv_truth_32) {
             // src: HumanEval_99__r9__mutant.py:8 | return rounded + 1
-            nfv_value *nfv_v_33 = nfv_scope_get(ctx, scope, "rounded");
+            nfv_value *nfv_v_37 = nfv_scope_get(ctx, scope, "rounded");
             // src: HumanEval_99__r9__mutant.py:8 | return rounded + 1
-            nfv_value *nfv_v_34 = nfv_integer(ctx, "1");
+            nfv_value *nfv_v_38 = nfv_integer(ctx, "1");
             // src: HumanEval_99__r9__mutant.py:8 | return rounded + 1
-            nfv_value *nfv_v_35 = nfv_add(ctx, nfv_v_33, nfv_v_34);
+            nfv_value *nfv_v_39 = nfv_add(ctx, nfv_v_37, nfv_v_38);
             // src: HumanEval_99__r9__mutant.py:8 | return rounded + 1
-            return nfv_v_35;
+            return nfv_v_39;
         } else {
             // src: HumanEval_99__r9__mutant.py:10 | return rounded
-            nfv_value *nfv_v_36 = nfv_scope_get(ctx, scope, "rounded");
+            nfv_value *nfv_v_40 = nfv_scope_get(ctx, scope, "rounded");
             // src: HumanEval_99__r9__mutant.py:10 | return rounded
-            return nfv_v_36;
+            return nfv_v_40;
         }
     }
     return nfv_none(ctx);
@@ -150,16 +158,16 @@ nfv_value *closest_integer(nfv_context *ctx, nfv_value *input_value) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "closest_integer");
     // src: HumanEval_99__r9__mutant.py:1 | def closest_integer(value):
-    const char * nfv_args_37[] = { "value" };
+    const char * nfv_args_41[] = { "value" };
     // src: HumanEval_99__r9__mutant.py:1 | def closest_integer(value):
-    nfv_value *nfv_v_38 = nfv_function(ctx, nfv_closest_integer_1, scope, nfv_args_37, 1);
+    nfv_value *nfv_v_42 = nfv_function(ctx, nfv_closest_integer_1, scope, nfv_args_41, 1);
     // src: HumanEval_99__r9__mutant.py:1 | def closest_integer(value):
-    nfv_scope_set(ctx, scope, "closest_integer", nfv_v_38);
+    nfv_scope_set(ctx, scope, "closest_integer", nfv_v_42);
     // src: HumanEval_99__r9__mutant.py:1 | def closest_integer(value):
-    nfv_value *nfv_v_39 = nfv_scope_get(ctx, scope, "closest_integer");
+    nfv_value *nfv_v_43 = nfv_scope_get(ctx, scope, "closest_integer");
     // src: HumanEval_99__r9__mutant.py:1 | def closest_integer(value):
-    nfv_value * nfv_args_40[] = { input_value };
+    nfv_value * nfv_args_44[] = { input_value };
     // src: HumanEval_99__r9__mutant.py:1 | def closest_integer(value):
-    nfv_value *nfv_v_41 = nfv_call(ctx, nfv_v_39, nfv_args_40, 1, NULL, 0);
-    return nfv_v_41;
+    nfv_value *nfv_v_45 = nfv_call(ctx, nfv_v_43, nfv_args_44, 1, NULL, 0);
+    return nfv_v_45;
 }

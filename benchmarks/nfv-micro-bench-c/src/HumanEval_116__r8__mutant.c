@@ -51,42 +51,44 @@ static nfv_value *nfv_lambda_15(nfv_context *ctx, nfv_scope *scope, nfv_value **
     // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
     nfv_value *nfv_v_20 = nfv_scope_get(ctx, scope, "x");
     // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-    nfv_value *nfv_v_21 = nfv_bool(ctx, 1);
+    int nfv_truth_21 = 1;
     // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-    if (nfv_truth(ctx, nfv_v_21)) {
+    if (nfv_truth_21) {
         // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
         nfv_value *nfv_v_22 = nfv_integer(ctx, "0");
         // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-        nfv_v_21 = nfv_ge(ctx, nfv_v_20, nfv_v_22);
+        nfv_value *nfv_v_23 = nfv_ge(ctx, nfv_v_20, nfv_v_22);
+        // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
+        nfv_truth_21 = nfv_truth(ctx, nfv_v_23);
         // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
         nfv_v_20 = nfv_v_22;
     }
     // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-    nfv_value *nfv_v_23 = NULL;
+    nfv_value *nfv_v_24 = NULL;
     // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-    if (nfv_truth(ctx, nfv_v_21)) {
+    if (nfv_truth_21) {
         // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-        nfv_value *nfv_v_24 = nfv_scope_get(ctx, scope, "x");
+        nfv_value *nfv_v_25 = nfv_scope_get(ctx, scope, "x");
         // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-        nfv_v_23 = nfv_v_24;
+        nfv_v_24 = nfv_v_25;
     } else {
         // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-        nfv_value *nfv_v_25 = nfv_scope_get(ctx, scope, "float");
+        nfv_value *nfv_v_26 = nfv_scope_get(ctx, scope, "float");
         // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-        nfv_value *nfv_v_26 = nfv_string(ctx, "-inf", 4);
+        nfv_value *nfv_v_27 = nfv_string(ctx, "-inf", 4);
         // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-        nfv_value * nfv_args_27[] = { nfv_v_26 };
+        nfv_value * nfv_args_28[] = { nfv_v_27 };
         // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-        nfv_value *nfv_v_28 = nfv_call(ctx, nfv_v_25, nfv_args_27, 1, NULL, 0);
+        nfv_value *nfv_v_29 = nfv_call(ctx, nfv_v_26, nfv_args_28, 1, NULL, 0);
         // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-        nfv_v_23 = nfv_v_28;
+        nfv_v_24 = nfv_v_29;
     }
     // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-    nfv_value * nfv_args_29[] = { nfv_v_19, nfv_v_23 };
+    nfv_value * nfv_args_30[] = { nfv_v_19, nfv_v_24 };
     // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-    nfv_value *nfv_v_30 = nfv_tuple(ctx, nfv_args_29, 2);
+    nfv_value *nfv_v_31 = nfv_tuple(ctx, nfv_args_30, 2);
     // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-    return nfv_v_30;
+    return nfv_v_31;
 }
 
 static nfv_value *nfv_sort_array_1(nfv_context *ctx, nfv_scope *scope, nfv_value **argv, size_t argc) {
@@ -109,19 +111,19 @@ static nfv_value *nfv_sort_array_1(nfv_context *ctx, nfv_scope *scope, nfv_value
     // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
     nfv_value *nfv_v_14 = nfv_getattr(ctx, nfv_v_13, "sort");
     // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-    const char * nfv_args_31[] = { "x" };
+    const char * nfv_args_32[] = { "x" };
     // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-    nfv_value *nfv_v_32 = nfv_function(ctx, nfv_lambda_15, scope, nfv_args_31, 1);
+    nfv_value *nfv_v_33 = nfv_function(ctx, nfv_lambda_15, scope, nfv_args_32, 1);
     // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-    nfv_value * nfv_args_33[] = { nfv_v_32 };
+    nfv_value * nfv_args_34[] = { nfv_v_33 };
     // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-    const char * nfv_args_34[] = { "key" };
+    const char * nfv_args_35[] = { "key" };
     // src: HumanEval_116__r8__mutant.py:3 | arr.sort(key=lambda x: (count_ones(x), x if x >= 0 else float('-inf')))
-    nfv_value *nfv_v_35 = nfv_call(ctx, nfv_v_14, nfv_args_33, 0, nfv_args_34, 1);
+    nfv_value *nfv_v_36 = nfv_call(ctx, nfv_v_14, nfv_args_34, 0, nfv_args_35, 1);
     // src: HumanEval_116__r8__mutant.py:4 | return arr
-    nfv_value *nfv_v_36 = nfv_scope_get(ctx, scope, "arr");
+    nfv_value *nfv_v_37 = nfv_scope_get(ctx, scope, "arr");
     // src: HumanEval_116__r8__mutant.py:4 | return arr
-    return nfv_v_36;
+    return nfv_v_37;
     return nfv_none(ctx);
 }
 
@@ -129,16 +131,16 @@ nfv_value *sort_array(nfv_context *ctx, nfv_value *input_arr) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "sort_array");
     // src: HumanEval_116__r8__mutant.py:1 | def sort_array(arr):
-    const char * nfv_args_37[] = { "arr" };
+    const char * nfv_args_38[] = { "arr" };
     // src: HumanEval_116__r8__mutant.py:1 | def sort_array(arr):
-    nfv_value *nfv_v_38 = nfv_function(ctx, nfv_sort_array_1, scope, nfv_args_37, 1);
+    nfv_value *nfv_v_39 = nfv_function(ctx, nfv_sort_array_1, scope, nfv_args_38, 1);
     // src: HumanEval_116__r8__mutant.py:1 | def sort_array(arr):
-    nfv_scope_set(ctx, scope, "sort_array", nfv_v_38);
+    nfv_scope_set(ctx, scope, "sort_array", nfv_v_39);
     // src: HumanEval_116__r8__mutant.py:1 | def sort_array(arr):
-    nfv_value *nfv_v_39 = nfv_scope_get(ctx, scope, "sort_array");
+    nfv_value *nfv_v_40 = nfv_scope_get(ctx, scope, "sort_array");
     // src: HumanEval_116__r8__mutant.py:1 | def sort_array(arr):
-    nfv_value * nfv_args_40[] = { input_arr };
+    nfv_value * nfv_args_41[] = { input_arr };
     // src: HumanEval_116__r8__mutant.py:1 | def sort_array(arr):
-    nfv_value *nfv_v_41 = nfv_call(ctx, nfv_v_39, nfv_args_40, 1, NULL, 0);
-    return nfv_v_41;
+    nfv_value *nfv_v_42 = nfv_call(ctx, nfv_v_40, nfv_args_41, 1, NULL, 0);
+    return nfv_v_42;
 }

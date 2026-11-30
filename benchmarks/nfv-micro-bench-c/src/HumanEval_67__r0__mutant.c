@@ -66,105 +66,111 @@ static nfv_value *nfv_fruit_distribution_1(nfv_context *ctx, nfv_scope *scope, n
         // src: HumanEval_67__r0__mutant.py:4 | if words[i].isnumeric():
         nfv_value *nfv_v_18 = nfv_call(ctx, nfv_v_17, NULL, 0, NULL, 0);
         // src: HumanEval_67__r0__mutant.py:4 | if words[i].isnumeric():
-        if (nfv_truth(ctx, nfv_v_18)) {
+        int nfv_truth_19 = nfv_truth(ctx, nfv_v_18);
+        // src: HumanEval_67__r0__mutant.py:4 | if words[i].isnumeric():
+        if (nfv_truth_19) {
             // src: HumanEval_67__r0__mutant.py:5 | words[i] = int(words[i])
-            nfv_value *nfv_v_19 = nfv_scope_get(ctx, scope, "int");
+            nfv_value *nfv_v_20 = nfv_scope_get(ctx, scope, "int");
             // src: HumanEval_67__r0__mutant.py:5 | words[i] = int(words[i])
-            nfv_value *nfv_v_20 = nfv_scope_get(ctx, scope, "words");
+            nfv_value *nfv_v_21 = nfv_scope_get(ctx, scope, "words");
             // src: HumanEval_67__r0__mutant.py:5 | words[i] = int(words[i])
-            nfv_value *nfv_v_21 = nfv_scope_get(ctx, scope, "i");
+            nfv_value *nfv_v_22 = nfv_scope_get(ctx, scope, "i");
             // src: HumanEval_67__r0__mutant.py:5 | words[i] = int(words[i])
-            nfv_value *nfv_v_22 = nfv_getitem(ctx, nfv_v_20, nfv_v_21);
+            nfv_value *nfv_v_23 = nfv_getitem(ctx, nfv_v_21, nfv_v_22);
             // src: HumanEval_67__r0__mutant.py:5 | words[i] = int(words[i])
-            nfv_value * nfv_args_23[] = { nfv_v_22 };
+            nfv_value * nfv_args_24[] = { nfv_v_23 };
             // src: HumanEval_67__r0__mutant.py:5 | words[i] = int(words[i])
-            nfv_value *nfv_v_24 = nfv_call(ctx, nfv_v_19, nfv_args_23, 1, NULL, 0);
+            nfv_value *nfv_v_25 = nfv_call(ctx, nfv_v_20, nfv_args_24, 1, NULL, 0);
             // src: HumanEval_67__r0__mutant.py:5 | words[i] = int(words[i])
-            nfv_value *nfv_v_25 = nfv_scope_get(ctx, scope, "words");
+            nfv_value *nfv_v_26 = nfv_scope_get(ctx, scope, "words");
             // src: HumanEval_67__r0__mutant.py:5 | words[i] = int(words[i])
-            nfv_value *nfv_v_26 = nfv_scope_get(ctx, scope, "i");
+            nfv_value *nfv_v_27 = nfv_scope_get(ctx, scope, "i");
             // src: HumanEval_67__r0__mutant.py:5 | words[i] = int(words[i])
-            nfv_setitem(ctx, nfv_v_25, nfv_v_26, nfv_v_24);
+            nfv_setitem(ctx, nfv_v_26, nfv_v_27, nfv_v_25);
         }
     }
     // src: HumanEval_67__r0__mutant.py:6 | apples = words[0] if 'apple' in s else 0
-    nfv_value *nfv_v_27 = nfv_string(ctx, "apple", 5);
+    nfv_value *nfv_v_28 = nfv_string(ctx, "apple", 5);
     // src: HumanEval_67__r0__mutant.py:6 | apples = words[0] if 'apple' in s else 0
-    nfv_value *nfv_v_28 = nfv_bool(ctx, 1);
+    int nfv_truth_29 = 1;
     // src: HumanEval_67__r0__mutant.py:6 | apples = words[0] if 'apple' in s else 0
-    if (nfv_truth(ctx, nfv_v_28)) {
+    if (nfv_truth_29) {
         // src: HumanEval_67__r0__mutant.py:6 | apples = words[0] if 'apple' in s else 0
-        nfv_value *nfv_v_29 = nfv_scope_get(ctx, scope, "s");
+        nfv_value *nfv_v_30 = nfv_scope_get(ctx, scope, "s");
         // src: HumanEval_67__r0__mutant.py:6 | apples = words[0] if 'apple' in s else 0
-        nfv_v_28 = nfv_in(ctx, nfv_v_27, nfv_v_29);
+        nfv_value *nfv_v_31 = nfv_in(ctx, nfv_v_28, nfv_v_30);
         // src: HumanEval_67__r0__mutant.py:6 | apples = words[0] if 'apple' in s else 0
-        nfv_v_27 = nfv_v_29;
+        nfv_truth_29 = nfv_truth(ctx, nfv_v_31);
+        // src: HumanEval_67__r0__mutant.py:6 | apples = words[0] if 'apple' in s else 0
+        nfv_v_28 = nfv_v_30;
     }
     // src: HumanEval_67__r0__mutant.py:6 | apples = words[0] if 'apple' in s else 0
-    nfv_value *nfv_v_30 = NULL;
+    nfv_value *nfv_v_32 = NULL;
     // src: HumanEval_67__r0__mutant.py:6 | apples = words[0] if 'apple' in s else 0
-    if (nfv_truth(ctx, nfv_v_28)) {
+    if (nfv_truth_29) {
         // src: HumanEval_67__r0__mutant.py:6 | apples = words[0] if 'apple' in s else 0
-        nfv_value *nfv_v_31 = nfv_scope_get(ctx, scope, "words");
-        // src: HumanEval_67__r0__mutant.py:6 | apples = words[0] if 'apple' in s else 0
-        nfv_value *nfv_v_32 = nfv_integer(ctx, "0");
-        // src: HumanEval_67__r0__mutant.py:6 | apples = words[0] if 'apple' in s else 0
-        nfv_value *nfv_v_33 = nfv_getitem(ctx, nfv_v_31, nfv_v_32);
-        // src: HumanEval_67__r0__mutant.py:6 | apples = words[0] if 'apple' in s else 0
-        nfv_v_30 = nfv_v_33;
-    } else {
+        nfv_value *nfv_v_33 = nfv_scope_get(ctx, scope, "words");
         // src: HumanEval_67__r0__mutant.py:6 | apples = words[0] if 'apple' in s else 0
         nfv_value *nfv_v_34 = nfv_integer(ctx, "0");
         // src: HumanEval_67__r0__mutant.py:6 | apples = words[0] if 'apple' in s else 0
-        nfv_v_30 = nfv_v_34;
+        nfv_value *nfv_v_35 = nfv_getitem(ctx, nfv_v_33, nfv_v_34);
+        // src: HumanEval_67__r0__mutant.py:6 | apples = words[0] if 'apple' in s else 0
+        nfv_v_32 = nfv_v_35;
+    } else {
+        // src: HumanEval_67__r0__mutant.py:6 | apples = words[0] if 'apple' in s else 0
+        nfv_value *nfv_v_36 = nfv_integer(ctx, "0");
+        // src: HumanEval_67__r0__mutant.py:6 | apples = words[0] if 'apple' in s else 0
+        nfv_v_32 = nfv_v_36;
     }
     // src: HumanEval_67__r0__mutant.py:6 | apples = words[0] if 'apple' in s else 0
-    nfv_scope_set(ctx, scope, "apples", nfv_v_30);
+    nfv_scope_set(ctx, scope, "apples", nfv_v_32);
     // src: HumanEval_67__r0__mutant.py:7 | oranges = words[0] if 'orange' in s else 0
-    nfv_value *nfv_v_35 = nfv_string(ctx, "orange", 6);
+    nfv_value *nfv_v_37 = nfv_string(ctx, "orange", 6);
     // src: HumanEval_67__r0__mutant.py:7 | oranges = words[0] if 'orange' in s else 0
-    nfv_value *nfv_v_36 = nfv_bool(ctx, 1);
+    int nfv_truth_38 = 1;
     // src: HumanEval_67__r0__mutant.py:7 | oranges = words[0] if 'orange' in s else 0
-    if (nfv_truth(ctx, nfv_v_36)) {
+    if (nfv_truth_38) {
         // src: HumanEval_67__r0__mutant.py:7 | oranges = words[0] if 'orange' in s else 0
-        nfv_value *nfv_v_37 = nfv_scope_get(ctx, scope, "s");
+        nfv_value *nfv_v_39 = nfv_scope_get(ctx, scope, "s");
         // src: HumanEval_67__r0__mutant.py:7 | oranges = words[0] if 'orange' in s else 0
-        nfv_v_36 = nfv_in(ctx, nfv_v_35, nfv_v_37);
+        nfv_value *nfv_v_40 = nfv_in(ctx, nfv_v_37, nfv_v_39);
         // src: HumanEval_67__r0__mutant.py:7 | oranges = words[0] if 'orange' in s else 0
-        nfv_v_35 = nfv_v_37;
+        nfv_truth_38 = nfv_truth(ctx, nfv_v_40);
+        // src: HumanEval_67__r0__mutant.py:7 | oranges = words[0] if 'orange' in s else 0
+        nfv_v_37 = nfv_v_39;
     }
     // src: HumanEval_67__r0__mutant.py:7 | oranges = words[0] if 'orange' in s else 0
-    nfv_value *nfv_v_38 = NULL;
+    nfv_value *nfv_v_41 = NULL;
     // src: HumanEval_67__r0__mutant.py:7 | oranges = words[0] if 'orange' in s else 0
-    if (nfv_truth(ctx, nfv_v_36)) {
+    if (nfv_truth_38) {
         // src: HumanEval_67__r0__mutant.py:7 | oranges = words[0] if 'orange' in s else 0
-        nfv_value *nfv_v_39 = nfv_scope_get(ctx, scope, "words");
+        nfv_value *nfv_v_42 = nfv_scope_get(ctx, scope, "words");
         // src: HumanEval_67__r0__mutant.py:7 | oranges = words[0] if 'orange' in s else 0
-        nfv_value *nfv_v_40 = nfv_integer(ctx, "0");
+        nfv_value *nfv_v_43 = nfv_integer(ctx, "0");
         // src: HumanEval_67__r0__mutant.py:7 | oranges = words[0] if 'orange' in s else 0
-        nfv_value *nfv_v_41 = nfv_getitem(ctx, nfv_v_39, nfv_v_40);
+        nfv_value *nfv_v_44 = nfv_getitem(ctx, nfv_v_42, nfv_v_43);
         // src: HumanEval_67__r0__mutant.py:7 | oranges = words[0] if 'orange' in s else 0
-        nfv_v_38 = nfv_v_41;
+        nfv_v_41 = nfv_v_44;
     } else {
         // src: HumanEval_67__r0__mutant.py:7 | oranges = words[0] if 'orange' in s else 0
-        nfv_value *nfv_v_42 = nfv_integer(ctx, "0");
+        nfv_value *nfv_v_45 = nfv_integer(ctx, "0");
         // src: HumanEval_67__r0__mutant.py:7 | oranges = words[0] if 'orange' in s else 0
-        nfv_v_38 = nfv_v_42;
+        nfv_v_41 = nfv_v_45;
     }
     // src: HumanEval_67__r0__mutant.py:7 | oranges = words[0] if 'orange' in s else 0
-    nfv_scope_set(ctx, scope, "oranges", nfv_v_38);
+    nfv_scope_set(ctx, scope, "oranges", nfv_v_41);
     // src: HumanEval_67__r0__mutant.py:8 | return n - apples - oranges
-    nfv_value *nfv_v_43 = nfv_scope_get(ctx, scope, "n");
+    nfv_value *nfv_v_46 = nfv_scope_get(ctx, scope, "n");
     // src: HumanEval_67__r0__mutant.py:8 | return n - apples - oranges
-    nfv_value *nfv_v_44 = nfv_scope_get(ctx, scope, "apples");
+    nfv_value *nfv_v_47 = nfv_scope_get(ctx, scope, "apples");
     // src: HumanEval_67__r0__mutant.py:8 | return n - apples - oranges
-    nfv_value *nfv_v_45 = nfv_sub(ctx, nfv_v_43, nfv_v_44);
+    nfv_value *nfv_v_48 = nfv_sub(ctx, nfv_v_46, nfv_v_47);
     // src: HumanEval_67__r0__mutant.py:8 | return n - apples - oranges
-    nfv_value *nfv_v_46 = nfv_scope_get(ctx, scope, "oranges");
+    nfv_value *nfv_v_49 = nfv_scope_get(ctx, scope, "oranges");
     // src: HumanEval_67__r0__mutant.py:8 | return n - apples - oranges
-    nfv_value *nfv_v_47 = nfv_sub(ctx, nfv_v_45, nfv_v_46);
+    nfv_value *nfv_v_50 = nfv_sub(ctx, nfv_v_48, nfv_v_49);
     // src: HumanEval_67__r0__mutant.py:8 | return n - apples - oranges
-    return nfv_v_47;
+    return nfv_v_50;
     return nfv_none(ctx);
 }
 
@@ -172,16 +178,16 @@ nfv_value *fruit_distribution(nfv_context *ctx, nfv_value *input_s, nfv_value *i
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "fruit_distribution");
     // src: HumanEval_67__r0__mutant.py:1 | def fruit_distribution(s, n):
-    const char * nfv_args_48[] = { "s", "n" };
+    const char * nfv_args_51[] = { "s", "n" };
     // src: HumanEval_67__r0__mutant.py:1 | def fruit_distribution(s, n):
-    nfv_value *nfv_v_49 = nfv_function(ctx, nfv_fruit_distribution_1, scope, nfv_args_48, 2);
+    nfv_value *nfv_v_52 = nfv_function(ctx, nfv_fruit_distribution_1, scope, nfv_args_51, 2);
     // src: HumanEval_67__r0__mutant.py:1 | def fruit_distribution(s, n):
-    nfv_scope_set(ctx, scope, "fruit_distribution", nfv_v_49);
+    nfv_scope_set(ctx, scope, "fruit_distribution", nfv_v_52);
     // src: HumanEval_67__r0__mutant.py:1 | def fruit_distribution(s, n):
-    nfv_value *nfv_v_50 = nfv_scope_get(ctx, scope, "fruit_distribution");
+    nfv_value *nfv_v_53 = nfv_scope_get(ctx, scope, "fruit_distribution");
     // src: HumanEval_67__r0__mutant.py:1 | def fruit_distribution(s, n):
-    nfv_value * nfv_args_51[] = { input_s, input_n };
+    nfv_value * nfv_args_54[] = { input_s, input_n };
     // src: HumanEval_67__r0__mutant.py:1 | def fruit_distribution(s, n):
-    nfv_value *nfv_v_52 = nfv_call(ctx, nfv_v_50, nfv_args_51, 2, NULL, 0);
-    return nfv_v_52;
+    nfv_value *nfv_v_55 = nfv_call(ctx, nfv_v_53, nfv_args_54, 2, NULL, 0);
+    return nfv_v_55;
 }

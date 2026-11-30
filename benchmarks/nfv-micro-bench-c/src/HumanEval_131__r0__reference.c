@@ -66,58 +66,62 @@ static nfv_value *nfv_digits_1(nfv_context *ctx, nfv_scope *scope, nfv_value **a
         // src: HumanEval_131__r0__reference.py:4 | if int(ch) % 2 == 1:
         nfv_value *nfv_v_19 = nfv_mod(ctx, nfv_v_17, nfv_v_18);
         // src: HumanEval_131__r0__reference.py:4 | if int(ch) % 2 == 1:
-        nfv_value *nfv_v_20 = nfv_bool(ctx, 1);
+        int nfv_truth_20 = 1;
         // src: HumanEval_131__r0__reference.py:4 | if int(ch) % 2 == 1:
-        if (nfv_truth(ctx, nfv_v_20)) {
+        if (nfv_truth_20) {
             // src: HumanEval_131__r0__reference.py:4 | if int(ch) % 2 == 1:
             nfv_value *nfv_v_21 = nfv_integer(ctx, "1");
             // src: HumanEval_131__r0__reference.py:4 | if int(ch) % 2 == 1:
-            nfv_v_20 = nfv_eq(ctx, nfv_v_19, nfv_v_21);
+            nfv_value *nfv_v_22 = nfv_eq(ctx, nfv_v_19, nfv_v_21);
+            // src: HumanEval_131__r0__reference.py:4 | if int(ch) % 2 == 1:
+            nfv_truth_20 = nfv_truth(ctx, nfv_v_22);
             // src: HumanEval_131__r0__reference.py:4 | if int(ch) % 2 == 1:
             nfv_v_19 = nfv_v_21;
         }
         // src: HumanEval_131__r0__reference.py:4 | if int(ch) % 2 == 1:
-        if (nfv_truth(ctx, nfv_v_20)) {
+        if (nfv_truth_20) {
             // src: HumanEval_131__r0__reference.py:5 | has_odd = True
-            nfv_value *nfv_v_22 = nfv_bool(ctx, 1);
+            nfv_value *nfv_v_23 = nfv_bool(ctx, 1);
             // src: HumanEval_131__r0__reference.py:5 | has_odd = True
-            nfv_scope_set(ctx, scope, "has_odd", nfv_v_22);
+            nfv_scope_set(ctx, scope, "has_odd", nfv_v_23);
             // src: HumanEval_131__r0__reference.py:6 | prod *= int(ch)
-            nfv_value *nfv_v_23 = nfv_scope_get(ctx, scope, "prod");
+            nfv_value *nfv_v_24 = nfv_scope_get(ctx, scope, "prod");
             // src: HumanEval_131__r0__reference.py:6 | prod *= int(ch)
-            nfv_value *nfv_v_24 = nfv_scope_get(ctx, scope, "int");
+            nfv_value *nfv_v_25 = nfv_scope_get(ctx, scope, "int");
             // src: HumanEval_131__r0__reference.py:6 | prod *= int(ch)
-            nfv_value *nfv_v_25 = nfv_scope_get(ctx, scope, "ch");
+            nfv_value *nfv_v_26 = nfv_scope_get(ctx, scope, "ch");
             // src: HumanEval_131__r0__reference.py:6 | prod *= int(ch)
-            nfv_value * nfv_args_26[] = { nfv_v_25 };
+            nfv_value * nfv_args_27[] = { nfv_v_26 };
             // src: HumanEval_131__r0__reference.py:6 | prod *= int(ch)
-            nfv_value *nfv_v_27 = nfv_call(ctx, nfv_v_24, nfv_args_26, 1, NULL, 0);
+            nfv_value *nfv_v_28 = nfv_call(ctx, nfv_v_25, nfv_args_27, 1, NULL, 0);
             // src: HumanEval_131__r0__reference.py:6 | prod *= int(ch)
-            nfv_value *nfv_v_28 = nfv_imul(ctx, nfv_v_23, nfv_v_27);
+            nfv_value *nfv_v_29 = nfv_imul(ctx, nfv_v_24, nfv_v_28);
             // src: HumanEval_131__r0__reference.py:6 | prod *= int(ch)
-            nfv_scope_set(ctx, scope, "prod", nfv_v_28);
+            nfv_scope_set(ctx, scope, "prod", nfv_v_29);
         }
     }
     // src: HumanEval_131__r0__reference.py:7 | return 0 if not has_odd else prod
-    nfv_value *nfv_v_29 = nfv_scope_get(ctx, scope, "has_odd");
+    nfv_value *nfv_v_30 = nfv_scope_get(ctx, scope, "has_odd");
     // src: HumanEval_131__r0__reference.py:7 | return 0 if not has_odd else prod
-    nfv_value *nfv_v_30 = nfv_not(ctx, nfv_v_29);
+    int nfv_truth_31 = nfv_truth(ctx, nfv_v_30);
     // src: HumanEval_131__r0__reference.py:7 | return 0 if not has_odd else prod
-    nfv_value *nfv_v_31 = NULL;
+    int nfv_truth_32 = !nfv_truth_31;
     // src: HumanEval_131__r0__reference.py:7 | return 0 if not has_odd else prod
-    if (nfv_truth(ctx, nfv_v_30)) {
+    nfv_value *nfv_v_33 = NULL;
+    // src: HumanEval_131__r0__reference.py:7 | return 0 if not has_odd else prod
+    if (nfv_truth_32) {
         // src: HumanEval_131__r0__reference.py:7 | return 0 if not has_odd else prod
-        nfv_value *nfv_v_32 = nfv_integer(ctx, "0");
+        nfv_value *nfv_v_34 = nfv_integer(ctx, "0");
         // src: HumanEval_131__r0__reference.py:7 | return 0 if not has_odd else prod
-        nfv_v_31 = nfv_v_32;
+        nfv_v_33 = nfv_v_34;
     } else {
         // src: HumanEval_131__r0__reference.py:7 | return 0 if not has_odd else prod
-        nfv_value *nfv_v_33 = nfv_scope_get(ctx, scope, "prod");
+        nfv_value *nfv_v_35 = nfv_scope_get(ctx, scope, "prod");
         // src: HumanEval_131__r0__reference.py:7 | return 0 if not has_odd else prod
-        nfv_v_31 = nfv_v_33;
+        nfv_v_33 = nfv_v_35;
     }
     // src: HumanEval_131__r0__reference.py:7 | return 0 if not has_odd else prod
-    return nfv_v_31;
+    return nfv_v_33;
     return nfv_none(ctx);
 }
 
@@ -125,16 +129,16 @@ nfv_value *digits(nfv_context *ctx, nfv_value *input_n) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "digits");
     // src: HumanEval_131__r0__reference.py:1 | def digits(n):
-    const char * nfv_args_34[] = { "n" };
+    const char * nfv_args_36[] = { "n" };
     // src: HumanEval_131__r0__reference.py:1 | def digits(n):
-    nfv_value *nfv_v_35 = nfv_function(ctx, nfv_digits_1, scope, nfv_args_34, 1);
+    nfv_value *nfv_v_37 = nfv_function(ctx, nfv_digits_1, scope, nfv_args_36, 1);
     // src: HumanEval_131__r0__reference.py:1 | def digits(n):
-    nfv_scope_set(ctx, scope, "digits", nfv_v_35);
+    nfv_scope_set(ctx, scope, "digits", nfv_v_37);
     // src: HumanEval_131__r0__reference.py:1 | def digits(n):
-    nfv_value *nfv_v_36 = nfv_scope_get(ctx, scope, "digits");
+    nfv_value *nfv_v_38 = nfv_scope_get(ctx, scope, "digits");
     // src: HumanEval_131__r0__reference.py:1 | def digits(n):
-    nfv_value * nfv_args_37[] = { input_n };
+    nfv_value * nfv_args_39[] = { input_n };
     // src: HumanEval_131__r0__reference.py:1 | def digits(n):
-    nfv_value *nfv_v_38 = nfv_call(ctx, nfv_v_36, nfv_args_37, 1, NULL, 0);
-    return nfv_v_38;
+    nfv_value *nfv_v_40 = nfv_call(ctx, nfv_v_38, nfv_args_39, 1, NULL, 0);
+    return nfv_v_40;
 }

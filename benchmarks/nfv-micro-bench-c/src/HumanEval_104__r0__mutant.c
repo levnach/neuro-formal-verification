@@ -68,31 +68,33 @@ static nfv_value *nfv_unique_digits_1(nfv_context *ctx, nfv_scope *scope, nfv_va
         // src: HumanEval_104__r0__mutant.py:6 | if not filtered_str:
         nfv_value *nfv_v_19 = nfv_scope_get(ctx, scope, "filtered_str");
         // src: HumanEval_104__r0__mutant.py:6 | if not filtered_str:
-        nfv_value *nfv_v_20 = nfv_not(ctx, nfv_v_19);
+        int nfv_truth_20 = nfv_truth(ctx, nfv_v_19);
         // src: HumanEval_104__r0__mutant.py:6 | if not filtered_str:
-        if (nfv_truth(ctx, nfv_v_20)) {
+        int nfv_truth_21 = !nfv_truth_20;
+        // src: HumanEval_104__r0__mutant.py:6 | if not filtered_str:
+        if (nfv_truth_21) {
             // src: HumanEval_104__r0__mutant.py:7 | result.append(num)
-            nfv_value *nfv_v_21 = nfv_scope_get(ctx, scope, "result");
+            nfv_value *nfv_v_22 = nfv_scope_get(ctx, scope, "result");
             // src: HumanEval_104__r0__mutant.py:7 | result.append(num)
-            nfv_value *nfv_v_22 = nfv_getattr(ctx, nfv_v_21, "append");
+            nfv_value *nfv_v_23 = nfv_getattr(ctx, nfv_v_22, "append");
             // src: HumanEval_104__r0__mutant.py:7 | result.append(num)
-            nfv_value *nfv_v_23 = nfv_scope_get(ctx, scope, "num");
+            nfv_value *nfv_v_24 = nfv_scope_get(ctx, scope, "num");
             // src: HumanEval_104__r0__mutant.py:7 | result.append(num)
-            nfv_value * nfv_args_24[] = { nfv_v_23 };
+            nfv_value * nfv_args_25[] = { nfv_v_24 };
             // src: HumanEval_104__r0__mutant.py:7 | result.append(num)
-            nfv_value *nfv_v_25 = nfv_call(ctx, nfv_v_22, nfv_args_24, 1, NULL, 0);
+            nfv_value *nfv_v_26 = nfv_call(ctx, nfv_v_23, nfv_args_25, 1, NULL, 0);
         }
     }
     // src: HumanEval_104__r0__mutant.py:8 | return sorted(result)
-    nfv_value *nfv_v_26 = nfv_scope_get(ctx, scope, "sorted");
+    nfv_value *nfv_v_27 = nfv_scope_get(ctx, scope, "sorted");
     // src: HumanEval_104__r0__mutant.py:8 | return sorted(result)
-    nfv_value *nfv_v_27 = nfv_scope_get(ctx, scope, "result");
+    nfv_value *nfv_v_28 = nfv_scope_get(ctx, scope, "result");
     // src: HumanEval_104__r0__mutant.py:8 | return sorted(result)
-    nfv_value * nfv_args_28[] = { nfv_v_27 };
+    nfv_value * nfv_args_29[] = { nfv_v_28 };
     // src: HumanEval_104__r0__mutant.py:8 | return sorted(result)
-    nfv_value *nfv_v_29 = nfv_call(ctx, nfv_v_26, nfv_args_28, 1, NULL, 0);
+    nfv_value *nfv_v_30 = nfv_call(ctx, nfv_v_27, nfv_args_29, 1, NULL, 0);
     // src: HumanEval_104__r0__mutant.py:8 | return sorted(result)
-    return nfv_v_29;
+    return nfv_v_30;
     return nfv_none(ctx);
 }
 
@@ -100,16 +102,16 @@ nfv_value *unique_digits(nfv_context *ctx, nfv_value *input_x) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "unique_digits");
     // src: HumanEval_104__r0__mutant.py:1 | def unique_digits(x):
-    const char * nfv_args_30[] = { "x" };
+    const char * nfv_args_31[] = { "x" };
     // src: HumanEval_104__r0__mutant.py:1 | def unique_digits(x):
-    nfv_value *nfv_v_31 = nfv_function(ctx, nfv_unique_digits_1, scope, nfv_args_30, 1);
+    nfv_value *nfv_v_32 = nfv_function(ctx, nfv_unique_digits_1, scope, nfv_args_31, 1);
     // src: HumanEval_104__r0__mutant.py:1 | def unique_digits(x):
-    nfv_scope_set(ctx, scope, "unique_digits", nfv_v_31);
+    nfv_scope_set(ctx, scope, "unique_digits", nfv_v_32);
     // src: HumanEval_104__r0__mutant.py:1 | def unique_digits(x):
-    nfv_value *nfv_v_32 = nfv_scope_get(ctx, scope, "unique_digits");
+    nfv_value *nfv_v_33 = nfv_scope_get(ctx, scope, "unique_digits");
     // src: HumanEval_104__r0__mutant.py:1 | def unique_digits(x):
-    nfv_value * nfv_args_33[] = { input_x };
+    nfv_value * nfv_args_34[] = { input_x };
     // src: HumanEval_104__r0__mutant.py:1 | def unique_digits(x):
-    nfv_value *nfv_v_34 = nfv_call(ctx, nfv_v_32, nfv_args_33, 1, NULL, 0);
-    return nfv_v_34;
+    nfv_value *nfv_v_35 = nfv_call(ctx, nfv_v_33, nfv_args_34, 1, NULL, 0);
+    return nfv_v_35;
 }

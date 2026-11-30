@@ -54,9 +54,9 @@ static nfv_value *nfv_compare_1(nfv_context *ctx, nfv_scope *scope, nfv_value **
         // src: HumanEval_152__r1__mutant.py:4 | if game[i] == guess[i]:
         nfv_value *nfv_v_14 = nfv_getitem(ctx, nfv_v_12, nfv_v_13);
         // src: HumanEval_152__r1__mutant.py:4 | if game[i] == guess[i]:
-        nfv_value *nfv_v_15 = nfv_bool(ctx, 1);
+        int nfv_truth_15 = 1;
         // src: HumanEval_152__r1__mutant.py:4 | if game[i] == guess[i]:
-        if (nfv_truth(ctx, nfv_v_15)) {
+        if (nfv_truth_15) {
             // src: HumanEval_152__r1__mutant.py:4 | if game[i] == guess[i]:
             nfv_value *nfv_v_16 = nfv_scope_get(ctx, scope, "guess");
             // src: HumanEval_152__r1__mutant.py:4 | if game[i] == guess[i]:
@@ -64,67 +64,69 @@ static nfv_value *nfv_compare_1(nfv_context *ctx, nfv_scope *scope, nfv_value **
             // src: HumanEval_152__r1__mutant.py:4 | if game[i] == guess[i]:
             nfv_value *nfv_v_18 = nfv_getitem(ctx, nfv_v_16, nfv_v_17);
             // src: HumanEval_152__r1__mutant.py:4 | if game[i] == guess[i]:
-            nfv_v_15 = nfv_eq(ctx, nfv_v_14, nfv_v_18);
+            nfv_value *nfv_v_19 = nfv_eq(ctx, nfv_v_14, nfv_v_18);
+            // src: HumanEval_152__r1__mutant.py:4 | if game[i] == guess[i]:
+            nfv_truth_15 = nfv_truth(ctx, nfv_v_19);
             // src: HumanEval_152__r1__mutant.py:4 | if game[i] == guess[i]:
             nfv_v_14 = nfv_v_18;
         }
         // src: HumanEval_152__r1__mutant.py:4 | if game[i] == guess[i]:
-        if (nfv_truth(ctx, nfv_v_15)) {
+        if (nfv_truth_15) {
             // src: HumanEval_152__r1__mutant.py:5 | result.append(0)
-            nfv_value *nfv_v_19 = nfv_scope_get(ctx, scope, "result");
+            nfv_value *nfv_v_20 = nfv_scope_get(ctx, scope, "result");
             // src: HumanEval_152__r1__mutant.py:5 | result.append(0)
-            nfv_value *nfv_v_20 = nfv_getattr(ctx, nfv_v_19, "append");
+            nfv_value *nfv_v_21 = nfv_getattr(ctx, nfv_v_20, "append");
             // src: HumanEval_152__r1__mutant.py:5 | result.append(0)
-            nfv_value *nfv_v_21 = nfv_integer(ctx, "0");
+            nfv_value *nfv_v_22 = nfv_integer(ctx, "0");
             // src: HumanEval_152__r1__mutant.py:5 | result.append(0)
-            nfv_value * nfv_args_22[] = { nfv_v_21 };
+            nfv_value * nfv_args_23[] = { nfv_v_22 };
             // src: HumanEval_152__r1__mutant.py:5 | result.append(0)
-            nfv_value *nfv_v_23 = nfv_call(ctx, nfv_v_20, nfv_args_22, 1, NULL, 0);
+            nfv_value *nfv_v_24 = nfv_call(ctx, nfv_v_21, nfv_args_23, 1, NULL, 0);
         } else {
             // src: HumanEval_152__r1__mutant.py:7 | result.append(abs(game[i] - guess[i]))
-            nfv_value *nfv_v_24 = nfv_scope_get(ctx, scope, "result");
+            nfv_value *nfv_v_25 = nfv_scope_get(ctx, scope, "result");
             // src: HumanEval_152__r1__mutant.py:7 | result.append(abs(game[i] - guess[i]))
-            nfv_value *nfv_v_25 = nfv_getattr(ctx, nfv_v_24, "append");
+            nfv_value *nfv_v_26 = nfv_getattr(ctx, nfv_v_25, "append");
             // src: HumanEval_152__r1__mutant.py:7 | result.append(abs(game[i] - guess[i]))
-            nfv_value *nfv_v_26 = nfv_scope_get(ctx, scope, "abs");
+            nfv_value *nfv_v_27 = nfv_scope_get(ctx, scope, "abs");
             // src: HumanEval_152__r1__mutant.py:7 | result.append(abs(game[i] - guess[i]))
-            nfv_value *nfv_v_27 = nfv_scope_get(ctx, scope, "game");
+            nfv_value *nfv_v_28 = nfv_scope_get(ctx, scope, "game");
             // src: HumanEval_152__r1__mutant.py:7 | result.append(abs(game[i] - guess[i]))
-            nfv_value *nfv_v_28 = nfv_scope_get(ctx, scope, "i");
+            nfv_value *nfv_v_29 = nfv_scope_get(ctx, scope, "i");
             // src: HumanEval_152__r1__mutant.py:7 | result.append(abs(game[i] - guess[i]))
-            nfv_value *nfv_v_29 = nfv_getitem(ctx, nfv_v_27, nfv_v_28);
+            nfv_value *nfv_v_30 = nfv_getitem(ctx, nfv_v_28, nfv_v_29);
             // src: HumanEval_152__r1__mutant.py:7 | result.append(abs(game[i] - guess[i]))
-            nfv_value *nfv_v_30 = nfv_scope_get(ctx, scope, "guess");
+            nfv_value *nfv_v_31 = nfv_scope_get(ctx, scope, "guess");
             // src: HumanEval_152__r1__mutant.py:7 | result.append(abs(game[i] - guess[i]))
-            nfv_value *nfv_v_31 = nfv_scope_get(ctx, scope, "i");
+            nfv_value *nfv_v_32 = nfv_scope_get(ctx, scope, "i");
             // src: HumanEval_152__r1__mutant.py:7 | result.append(abs(game[i] - guess[i]))
-            nfv_value *nfv_v_32 = nfv_getitem(ctx, nfv_v_30, nfv_v_31);
+            nfv_value *nfv_v_33 = nfv_getitem(ctx, nfv_v_31, nfv_v_32);
             // src: HumanEval_152__r1__mutant.py:7 | result.append(abs(game[i] - guess[i]))
-            nfv_value *nfv_v_33 = nfv_sub(ctx, nfv_v_29, nfv_v_32);
+            nfv_value *nfv_v_34 = nfv_sub(ctx, nfv_v_30, nfv_v_33);
             // src: HumanEval_152__r1__mutant.py:7 | result.append(abs(game[i] - guess[i]))
-            nfv_value * nfv_args_34[] = { nfv_v_33 };
+            nfv_value * nfv_args_35[] = { nfv_v_34 };
             // src: HumanEval_152__r1__mutant.py:7 | result.append(abs(game[i] - guess[i]))
-            nfv_value *nfv_v_35 = nfv_call(ctx, nfv_v_26, nfv_args_34, 1, NULL, 0);
+            nfv_value *nfv_v_36 = nfv_call(ctx, nfv_v_27, nfv_args_35, 1, NULL, 0);
             // src: HumanEval_152__r1__mutant.py:7 | result.append(abs(game[i] - guess[i]))
-            nfv_value * nfv_args_36[] = { nfv_v_35 };
+            nfv_value * nfv_args_37[] = { nfv_v_36 };
             // src: HumanEval_152__r1__mutant.py:7 | result.append(abs(game[i] - guess[i]))
-            nfv_value *nfv_v_37 = nfv_call(ctx, nfv_v_25, nfv_args_36, 1, NULL, 0);
+            nfv_value *nfv_v_38 = nfv_call(ctx, nfv_v_26, nfv_args_37, 1, NULL, 0);
         }
     }
     // src: HumanEval_152__r1__mutant.py:8 | result.append(99)
-    nfv_value *nfv_v_38 = nfv_scope_get(ctx, scope, "result");
+    nfv_value *nfv_v_39 = nfv_scope_get(ctx, scope, "result");
     // src: HumanEval_152__r1__mutant.py:8 | result.append(99)
-    nfv_value *nfv_v_39 = nfv_getattr(ctx, nfv_v_38, "append");
+    nfv_value *nfv_v_40 = nfv_getattr(ctx, nfv_v_39, "append");
     // src: HumanEval_152__r1__mutant.py:8 | result.append(99)
-    nfv_value *nfv_v_40 = nfv_integer(ctx, "99");
+    nfv_value *nfv_v_41 = nfv_integer(ctx, "99");
     // src: HumanEval_152__r1__mutant.py:8 | result.append(99)
-    nfv_value * nfv_args_41[] = { nfv_v_40 };
+    nfv_value * nfv_args_42[] = { nfv_v_41 };
     // src: HumanEval_152__r1__mutant.py:8 | result.append(99)
-    nfv_value *nfv_v_42 = nfv_call(ctx, nfv_v_39, nfv_args_41, 1, NULL, 0);
+    nfv_value *nfv_v_43 = nfv_call(ctx, nfv_v_40, nfv_args_42, 1, NULL, 0);
     // src: HumanEval_152__r1__mutant.py:9 | return result
-    nfv_value *nfv_v_43 = nfv_scope_get(ctx, scope, "result");
+    nfv_value *nfv_v_44 = nfv_scope_get(ctx, scope, "result");
     // src: HumanEval_152__r1__mutant.py:9 | return result
-    return nfv_v_43;
+    return nfv_v_44;
     return nfv_none(ctx);
 }
 
@@ -132,16 +134,16 @@ nfv_value *compare(nfv_context *ctx, nfv_value *input_game, nfv_value *input_gue
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "compare");
     // src: HumanEval_152__r1__mutant.py:1 | def compare(game, guess):
-    const char * nfv_args_44[] = { "game", "guess" };
+    const char * nfv_args_45[] = { "game", "guess" };
     // src: HumanEval_152__r1__mutant.py:1 | def compare(game, guess):
-    nfv_value *nfv_v_45 = nfv_function(ctx, nfv_compare_1, scope, nfv_args_44, 2);
+    nfv_value *nfv_v_46 = nfv_function(ctx, nfv_compare_1, scope, nfv_args_45, 2);
     // src: HumanEval_152__r1__mutant.py:1 | def compare(game, guess):
-    nfv_scope_set(ctx, scope, "compare", nfv_v_45);
+    nfv_scope_set(ctx, scope, "compare", nfv_v_46);
     // src: HumanEval_152__r1__mutant.py:1 | def compare(game, guess):
-    nfv_value *nfv_v_46 = nfv_scope_get(ctx, scope, "compare");
+    nfv_value *nfv_v_47 = nfv_scope_get(ctx, scope, "compare");
     // src: HumanEval_152__r1__mutant.py:1 | def compare(game, guess):
-    nfv_value * nfv_args_47[] = { input_game, input_guess };
+    nfv_value * nfv_args_48[] = { input_game, input_guess };
     // src: HumanEval_152__r1__mutant.py:1 | def compare(game, guess):
-    nfv_value *nfv_v_48 = nfv_call(ctx, nfv_v_46, nfv_args_47, 2, NULL, 0);
-    return nfv_v_48;
+    nfv_value *nfv_v_49 = nfv_call(ctx, nfv_v_47, nfv_args_48, 2, NULL, 0);
+    return nfv_v_49;
 }

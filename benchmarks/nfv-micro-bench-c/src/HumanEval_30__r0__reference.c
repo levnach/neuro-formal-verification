@@ -15,16 +15,11 @@ static nfv_value *nfv_lambda_4(nfv_context *ctx, nfv_scope *scope, nfv_value **a
     // src: HumanEval_30__r0__reference.py:2 | return list(filter(lambda x: x > 0, l))
     nfv_value *nfv_v_5 = nfv_scope_get(ctx, scope, "x");
     // src: HumanEval_30__r0__reference.py:2 | return list(filter(lambda x: x > 0, l))
-    nfv_value *nfv_v_6 = nfv_bool(ctx, 1);
+    nfv_value *nfv_v_6 = NULL;
     // src: HumanEval_30__r0__reference.py:2 | return list(filter(lambda x: x > 0, l))
-    if (nfv_truth(ctx, nfv_v_6)) {
-        // src: HumanEval_30__r0__reference.py:2 | return list(filter(lambda x: x > 0, l))
-        nfv_value *nfv_v_7 = nfv_integer(ctx, "0");
-        // src: HumanEval_30__r0__reference.py:2 | return list(filter(lambda x: x > 0, l))
-        nfv_v_6 = nfv_gt(ctx, nfv_v_5, nfv_v_7);
-        // src: HumanEval_30__r0__reference.py:2 | return list(filter(lambda x: x > 0, l))
-        nfv_v_5 = nfv_v_7;
-    }
+    nfv_value *nfv_v_7 = nfv_integer(ctx, "0");
+    // src: HumanEval_30__r0__reference.py:2 | return list(filter(lambda x: x > 0, l))
+    nfv_v_6 = nfv_gt(ctx, nfv_v_5, nfv_v_7);
     // src: HumanEval_30__r0__reference.py:2 | return list(filter(lambda x: x > 0, l))
     return nfv_v_6;
 }

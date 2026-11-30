@@ -49,28 +49,23 @@ static nfv_value *nfv_reverse_delete_1(nfv_context *ctx, nfv_scope *scope, nfv_v
     // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
     nfv_value *nfv_v_11 = nfv_scope_get(ctx, scope, "s");
     // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
-    nfv_value *nfv_v_12 = nfv_bool(ctx, 1);
+    nfv_value *nfv_v_12 = NULL;
     // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
-    if (nfv_truth(ctx, nfv_v_12)) {
-        // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
-        nfv_value *nfv_v_13 = nfv_scope_get(ctx, scope, "s");
-        // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
-        nfv_value *nfv_v_14 = nfv_none(ctx);
-        // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
-        nfv_value *nfv_v_15 = nfv_none(ctx);
-        // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
-        nfv_value *nfv_v_16 = nfv_integer(ctx, "1");
-        // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
-        nfv_value *nfv_v_17 = nfv_neg(ctx, nfv_v_16);
-        // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
-        nfv_value *nfv_v_18 = nfv_slice(ctx, nfv_v_14, nfv_v_15, nfv_v_17);
-        // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
-        nfv_value *nfv_v_19 = nfv_getitem(ctx, nfv_v_13, nfv_v_18);
-        // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
-        nfv_v_12 = nfv_eq(ctx, nfv_v_11, nfv_v_19);
-        // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
-        nfv_v_11 = nfv_v_19;
-    }
+    nfv_value *nfv_v_13 = nfv_scope_get(ctx, scope, "s");
+    // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
+    nfv_value *nfv_v_14 = nfv_none(ctx);
+    // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
+    nfv_value *nfv_v_15 = nfv_none(ctx);
+    // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
+    nfv_value *nfv_v_16 = nfv_integer(ctx, "1");
+    // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
+    nfv_value *nfv_v_17 = nfv_neg(ctx, nfv_v_16);
+    // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
+    nfv_value *nfv_v_18 = nfv_slice(ctx, nfv_v_14, nfv_v_15, nfv_v_17);
+    // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
+    nfv_value *nfv_v_19 = nfv_getitem(ctx, nfv_v_13, nfv_v_18);
+    // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
+    nfv_v_12 = nfv_eq(ctx, nfv_v_11, nfv_v_19);
     // src: HumanEval_112__r0__mutant.py:4 | is_palindrome = s == s[::-1]
     nfv_scope_set(ctx, scope, "is_palindrome", nfv_v_12);
     // src: HumanEval_112__r0__mutant.py:5 | return (s, not is_palindrome)

@@ -36,81 +36,83 @@ static nfv_value *nfv_median_1(nfv_context *ctx, nfv_scope *scope, nfv_value **a
     // src: HumanEval_47__r4__reference.py:3 | if len(l) % 2 == 1:
     nfv_value *nfv_v_11 = nfv_mod(ctx, nfv_v_9, nfv_v_10);
     // src: HumanEval_47__r4__reference.py:3 | if len(l) % 2 == 1:
-    nfv_value *nfv_v_12 = nfv_bool(ctx, 1);
+    int nfv_truth_12 = 1;
     // src: HumanEval_47__r4__reference.py:3 | if len(l) % 2 == 1:
-    if (nfv_truth(ctx, nfv_v_12)) {
+    if (nfv_truth_12) {
         // src: HumanEval_47__r4__reference.py:3 | if len(l) % 2 == 1:
         nfv_value *nfv_v_13 = nfv_integer(ctx, "1");
         // src: HumanEval_47__r4__reference.py:3 | if len(l) % 2 == 1:
-        nfv_v_12 = nfv_eq(ctx, nfv_v_11, nfv_v_13);
+        nfv_value *nfv_v_14 = nfv_eq(ctx, nfv_v_11, nfv_v_13);
+        // src: HumanEval_47__r4__reference.py:3 | if len(l) % 2 == 1:
+        nfv_truth_12 = nfv_truth(ctx, nfv_v_14);
         // src: HumanEval_47__r4__reference.py:3 | if len(l) % 2 == 1:
         nfv_v_11 = nfv_v_13;
     }
     // src: HumanEval_47__r4__reference.py:3 | if len(l) % 2 == 1:
-    if (nfv_truth(ctx, nfv_v_12)) {
+    if (nfv_truth_12) {
         // src: HumanEval_47__r4__reference.py:4 | return sorted_l[len(l) // 2]
-        nfv_value *nfv_v_14 = nfv_scope_get(ctx, scope, "sorted_l");
+        nfv_value *nfv_v_15 = nfv_scope_get(ctx, scope, "sorted_l");
         // src: HumanEval_47__r4__reference.py:4 | return sorted_l[len(l) // 2]
-        nfv_value *nfv_v_15 = nfv_scope_get(ctx, scope, "len");
+        nfv_value *nfv_v_16 = nfv_scope_get(ctx, scope, "len");
         // src: HumanEval_47__r4__reference.py:4 | return sorted_l[len(l) // 2]
-        nfv_value *nfv_v_16 = nfv_scope_get(ctx, scope, "l");
+        nfv_value *nfv_v_17 = nfv_scope_get(ctx, scope, "l");
         // src: HumanEval_47__r4__reference.py:4 | return sorted_l[len(l) // 2]
-        nfv_value * nfv_args_17[] = { nfv_v_16 };
+        nfv_value * nfv_args_18[] = { nfv_v_17 };
         // src: HumanEval_47__r4__reference.py:4 | return sorted_l[len(l) // 2]
-        nfv_value *nfv_v_18 = nfv_call(ctx, nfv_v_15, nfv_args_17, 1, NULL, 0);
+        nfv_value *nfv_v_19 = nfv_call(ctx, nfv_v_16, nfv_args_18, 1, NULL, 0);
         // src: HumanEval_47__r4__reference.py:4 | return sorted_l[len(l) // 2]
-        nfv_value *nfv_v_19 = nfv_integer(ctx, "2");
+        nfv_value *nfv_v_20 = nfv_integer(ctx, "2");
         // src: HumanEval_47__r4__reference.py:4 | return sorted_l[len(l) // 2]
-        nfv_value *nfv_v_20 = nfv_floordiv(ctx, nfv_v_18, nfv_v_19);
+        nfv_value *nfv_v_21 = nfv_floordiv(ctx, nfv_v_19, nfv_v_20);
         // src: HumanEval_47__r4__reference.py:4 | return sorted_l[len(l) // 2]
-        nfv_value *nfv_v_21 = nfv_getitem(ctx, nfv_v_14, nfv_v_20);
+        nfv_value *nfv_v_22 = nfv_getitem(ctx, nfv_v_15, nfv_v_21);
         // src: HumanEval_47__r4__reference.py:4 | return sorted_l[len(l) // 2]
-        return nfv_v_21;
+        return nfv_v_22;
     } else {
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value *nfv_v_22 = nfv_scope_get(ctx, scope, "sorted_l");
+        nfv_value *nfv_v_23 = nfv_scope_get(ctx, scope, "sorted_l");
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value *nfv_v_23 = nfv_scope_get(ctx, scope, "len");
+        nfv_value *nfv_v_24 = nfv_scope_get(ctx, scope, "len");
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value *nfv_v_24 = nfv_scope_get(ctx, scope, "l");
+        nfv_value *nfv_v_25 = nfv_scope_get(ctx, scope, "l");
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value * nfv_args_25[] = { nfv_v_24 };
+        nfv_value * nfv_args_26[] = { nfv_v_25 };
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value *nfv_v_26 = nfv_call(ctx, nfv_v_23, nfv_args_25, 1, NULL, 0);
+        nfv_value *nfv_v_27 = nfv_call(ctx, nfv_v_24, nfv_args_26, 1, NULL, 0);
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value *nfv_v_27 = nfv_integer(ctx, "2");
+        nfv_value *nfv_v_28 = nfv_integer(ctx, "2");
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value *nfv_v_28 = nfv_floordiv(ctx, nfv_v_26, nfv_v_27);
+        nfv_value *nfv_v_29 = nfv_floordiv(ctx, nfv_v_27, nfv_v_28);
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value *nfv_v_29 = nfv_integer(ctx, "1");
+        nfv_value *nfv_v_30 = nfv_integer(ctx, "1");
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value *nfv_v_30 = nfv_sub(ctx, nfv_v_28, nfv_v_29);
+        nfv_value *nfv_v_31 = nfv_sub(ctx, nfv_v_29, nfv_v_30);
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value *nfv_v_31 = nfv_getitem(ctx, nfv_v_22, nfv_v_30);
+        nfv_value *nfv_v_32 = nfv_getitem(ctx, nfv_v_23, nfv_v_31);
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value *nfv_v_32 = nfv_scope_get(ctx, scope, "sorted_l");
+        nfv_value *nfv_v_33 = nfv_scope_get(ctx, scope, "sorted_l");
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value *nfv_v_33 = nfv_scope_get(ctx, scope, "len");
+        nfv_value *nfv_v_34 = nfv_scope_get(ctx, scope, "len");
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value *nfv_v_34 = nfv_scope_get(ctx, scope, "l");
+        nfv_value *nfv_v_35 = nfv_scope_get(ctx, scope, "l");
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value * nfv_args_35[] = { nfv_v_34 };
+        nfv_value * nfv_args_36[] = { nfv_v_35 };
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value *nfv_v_36 = nfv_call(ctx, nfv_v_33, nfv_args_35, 1, NULL, 0);
+        nfv_value *nfv_v_37 = nfv_call(ctx, nfv_v_34, nfv_args_36, 1, NULL, 0);
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value *nfv_v_37 = nfv_integer(ctx, "2");
+        nfv_value *nfv_v_38 = nfv_integer(ctx, "2");
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value *nfv_v_38 = nfv_floordiv(ctx, nfv_v_36, nfv_v_37);
+        nfv_value *nfv_v_39 = nfv_floordiv(ctx, nfv_v_37, nfv_v_38);
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value *nfv_v_39 = nfv_getitem(ctx, nfv_v_32, nfv_v_38);
+        nfv_value *nfv_v_40 = nfv_getitem(ctx, nfv_v_33, nfv_v_39);
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value *nfv_v_40 = nfv_add(ctx, nfv_v_31, nfv_v_39);
+        nfv_value *nfv_v_41 = nfv_add(ctx, nfv_v_32, nfv_v_40);
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value *nfv_v_41 = nfv_integer(ctx, "2");
+        nfv_value *nfv_v_42 = nfv_integer(ctx, "2");
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        nfv_value *nfv_v_42 = nfv_div(ctx, nfv_v_40, nfv_v_41);
+        nfv_value *nfv_v_43 = nfv_div(ctx, nfv_v_41, nfv_v_42);
         // src: HumanEval_47__r4__reference.py:6 | return (sorted_l[len(l) // 2 - 1] + sorted_l[len(l) // 2]) / 2
-        return nfv_v_42;
+        return nfv_v_43;
     }
     return nfv_none(ctx);
 }
@@ -119,16 +121,16 @@ nfv_value *median(nfv_context *ctx, nfv_value *input_l) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "median");
     // src: HumanEval_47__r4__reference.py:1 | def median(l: list):
-    const char * nfv_args_43[] = { "l" };
+    const char * nfv_args_44[] = { "l" };
     // src: HumanEval_47__r4__reference.py:1 | def median(l: list):
-    nfv_value *nfv_v_44 = nfv_function(ctx, nfv_median_1, scope, nfv_args_43, 1);
+    nfv_value *nfv_v_45 = nfv_function(ctx, nfv_median_1, scope, nfv_args_44, 1);
     // src: HumanEval_47__r4__reference.py:1 | def median(l: list):
-    nfv_scope_set(ctx, scope, "median", nfv_v_44);
+    nfv_scope_set(ctx, scope, "median", nfv_v_45);
     // src: HumanEval_47__r4__reference.py:1 | def median(l: list):
-    nfv_value *nfv_v_45 = nfv_scope_get(ctx, scope, "median");
+    nfv_value *nfv_v_46 = nfv_scope_get(ctx, scope, "median");
     // src: HumanEval_47__r4__reference.py:1 | def median(l: list):
-    nfv_value * nfv_args_46[] = { input_l };
+    nfv_value * nfv_args_47[] = { input_l };
     // src: HumanEval_47__r4__reference.py:1 | def median(l: list):
-    nfv_value *nfv_v_47 = nfv_call(ctx, nfv_v_45, nfv_args_46, 1, NULL, 0);
-    return nfv_v_47;
+    nfv_value *nfv_v_48 = nfv_call(ctx, nfv_v_46, nfv_args_47, 1, NULL, 0);
+    return nfv_v_48;
 }

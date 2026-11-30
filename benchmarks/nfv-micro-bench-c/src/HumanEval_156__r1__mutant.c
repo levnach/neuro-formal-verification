@@ -134,44 +134,46 @@ static nfv_value *nfv_int_to_mini_roman_1(nfv_context *ctx, nfv_scope *scope, nf
             // src: HumanEval_156__r1__mutant.py:5 | while number >= value:
             nfv_value *nfv_v_37 = nfv_scope_get(ctx, scope, "number");
             // src: HumanEval_156__r1__mutant.py:5 | while number >= value:
-            nfv_value *nfv_v_38 = nfv_bool(ctx, 1);
+            int nfv_truth_38 = 1;
             // src: HumanEval_156__r1__mutant.py:5 | while number >= value:
-            if (nfv_truth(ctx, nfv_v_38)) {
+            if (nfv_truth_38) {
                 // src: HumanEval_156__r1__mutant.py:5 | while number >= value:
                 nfv_value *nfv_v_39 = nfv_scope_get(ctx, scope, "value");
                 // src: HumanEval_156__r1__mutant.py:5 | while number >= value:
-                nfv_v_38 = nfv_ge(ctx, nfv_v_37, nfv_v_39);
+                nfv_value *nfv_v_40 = nfv_ge(ctx, nfv_v_37, nfv_v_39);
+                // src: HumanEval_156__r1__mutant.py:5 | while number >= value:
+                nfv_truth_38 = nfv_truth(ctx, nfv_v_40);
                 // src: HumanEval_156__r1__mutant.py:5 | while number >= value:
                 nfv_v_37 = nfv_v_39;
             }
             // src: HumanEval_156__r1__mutant.py:5 | while number >= value:
-            if (!nfv_truth(ctx, nfv_v_38)) break;
+            if (!nfv_truth_38) break;
             // src: HumanEval_156__r1__mutant.py:6 | result += letter
-            nfv_value *nfv_v_40 = nfv_scope_get(ctx, scope, "result");
+            nfv_value *nfv_v_41 = nfv_scope_get(ctx, scope, "result");
             // src: HumanEval_156__r1__mutant.py:6 | result += letter
-            nfv_value *nfv_v_41 = nfv_scope_get(ctx, scope, "letter");
+            nfv_value *nfv_v_42 = nfv_scope_get(ctx, scope, "letter");
             // src: HumanEval_156__r1__mutant.py:6 | result += letter
-            nfv_value *nfv_v_42 = nfv_iadd(ctx, nfv_v_40, nfv_v_41);
+            nfv_value *nfv_v_43 = nfv_iadd(ctx, nfv_v_41, nfv_v_42);
             // src: HumanEval_156__r1__mutant.py:6 | result += letter
-            nfv_scope_set(ctx, scope, "result", nfv_v_42);
+            nfv_scope_set(ctx, scope, "result", nfv_v_43);
             // src: HumanEval_156__r1__mutant.py:7 | number -= value
-            nfv_value *nfv_v_43 = nfv_scope_get(ctx, scope, "number");
+            nfv_value *nfv_v_44 = nfv_scope_get(ctx, scope, "number");
             // src: HumanEval_156__r1__mutant.py:7 | number -= value
-            nfv_value *nfv_v_44 = nfv_scope_get(ctx, scope, "value");
+            nfv_value *nfv_v_45 = nfv_scope_get(ctx, scope, "value");
             // src: HumanEval_156__r1__mutant.py:7 | number -= value
-            nfv_value *nfv_v_45 = nfv_isub(ctx, nfv_v_43, nfv_v_44);
+            nfv_value *nfv_v_46 = nfv_isub(ctx, nfv_v_44, nfv_v_45);
             // src: HumanEval_156__r1__mutant.py:7 | number -= value
-            nfv_scope_set(ctx, scope, "number", nfv_v_45);
+            nfv_scope_set(ctx, scope, "number", nfv_v_46);
         }
     }
     // src: HumanEval_156__r1__mutant.py:8 | return result.upper()
-    nfv_value *nfv_v_46 = nfv_scope_get(ctx, scope, "result");
+    nfv_value *nfv_v_47 = nfv_scope_get(ctx, scope, "result");
     // src: HumanEval_156__r1__mutant.py:8 | return result.upper()
-    nfv_value *nfv_v_47 = nfv_getattr(ctx, nfv_v_46, "upper");
+    nfv_value *nfv_v_48 = nfv_getattr(ctx, nfv_v_47, "upper");
     // src: HumanEval_156__r1__mutant.py:8 | return result.upper()
-    nfv_value *nfv_v_48 = nfv_call(ctx, nfv_v_47, NULL, 0, NULL, 0);
+    nfv_value *nfv_v_49 = nfv_call(ctx, nfv_v_48, NULL, 0, NULL, 0);
     // src: HumanEval_156__r1__mutant.py:8 | return result.upper()
-    return nfv_v_48;
+    return nfv_v_49;
     return nfv_none(ctx);
 }
 
@@ -179,16 +181,16 @@ nfv_value *int_to_mini_roman(nfv_context *ctx, nfv_value *input_number) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "int_to_mini_roman");
     // src: HumanEval_156__r1__mutant.py:1 | def int_to_mini_roman(number):
-    const char * nfv_args_49[] = { "number" };
+    const char * nfv_args_50[] = { "number" };
     // src: HumanEval_156__r1__mutant.py:1 | def int_to_mini_roman(number):
-    nfv_value *nfv_v_50 = nfv_function(ctx, nfv_int_to_mini_roman_1, scope, nfv_args_49, 1);
+    nfv_value *nfv_v_51 = nfv_function(ctx, nfv_int_to_mini_roman_1, scope, nfv_args_50, 1);
     // src: HumanEval_156__r1__mutant.py:1 | def int_to_mini_roman(number):
-    nfv_scope_set(ctx, scope, "int_to_mini_roman", nfv_v_50);
+    nfv_scope_set(ctx, scope, "int_to_mini_roman", nfv_v_51);
     // src: HumanEval_156__r1__mutant.py:1 | def int_to_mini_roman(number):
-    nfv_value *nfv_v_51 = nfv_scope_get(ctx, scope, "int_to_mini_roman");
+    nfv_value *nfv_v_52 = nfv_scope_get(ctx, scope, "int_to_mini_roman");
     // src: HumanEval_156__r1__mutant.py:1 | def int_to_mini_roman(number):
-    nfv_value * nfv_args_52[] = { input_number };
+    nfv_value * nfv_args_53[] = { input_number };
     // src: HumanEval_156__r1__mutant.py:1 | def int_to_mini_roman(number):
-    nfv_value *nfv_v_53 = nfv_call(ctx, nfv_v_51, nfv_args_52, 1, NULL, 0);
-    return nfv_v_53;
+    nfv_value *nfv_v_54 = nfv_call(ctx, nfv_v_52, nfv_args_53, 1, NULL, 0);
+    return nfv_v_54;
 }

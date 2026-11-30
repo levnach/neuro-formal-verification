@@ -53,56 +53,60 @@ static nfv_value *nfv_pluck_1(nfv_context *ctx, nfv_scope *scope, nfv_value **ar
         // src: HumanEval_68__r0__mutant.py:2 | even_values = [(val, i) for i, val in enumerate(arr) if val % 2 == 0]
         nfv_value *nfv_v_14 = nfv_mod(ctx, nfv_v_12, nfv_v_13);
         // src: HumanEval_68__r0__mutant.py:2 | even_values = [(val, i) for i, val in enumerate(arr) if val % 2 == 0]
-        nfv_value *nfv_v_15 = nfv_bool(ctx, 1);
+        int nfv_truth_15 = 1;
         // src: HumanEval_68__r0__mutant.py:2 | even_values = [(val, i) for i, val in enumerate(arr) if val % 2 == 0]
-        if (nfv_truth(ctx, nfv_v_15)) {
+        if (nfv_truth_15) {
             // src: HumanEval_68__r0__mutant.py:2 | even_values = [(val, i) for i, val in enumerate(arr) if val % 2 == 0]
             nfv_value *nfv_v_16 = nfv_integer(ctx, "0");
             // src: HumanEval_68__r0__mutant.py:2 | even_values = [(val, i) for i, val in enumerate(arr) if val % 2 == 0]
-            nfv_v_15 = nfv_eq(ctx, nfv_v_14, nfv_v_16);
+            nfv_value *nfv_v_17 = nfv_eq(ctx, nfv_v_14, nfv_v_16);
+            // src: HumanEval_68__r0__mutant.py:2 | even_values = [(val, i) for i, val in enumerate(arr) if val % 2 == 0]
+            nfv_truth_15 = nfv_truth(ctx, nfv_v_17);
             // src: HumanEval_68__r0__mutant.py:2 | even_values = [(val, i) for i, val in enumerate(arr) if val % 2 == 0]
             nfv_v_14 = nfv_v_16;
         }
         // src: HumanEval_68__r0__mutant.py:2 | even_values = [(val, i) for i, val in enumerate(arr) if val % 2 == 0]
-        if (!nfv_truth(ctx, nfv_v_15)) continue;
+        if (!nfv_truth_15) continue;
         // src: HumanEval_68__r0__mutant.py:2 | even_values = [(val, i) for i, val in enumerate(arr) if val % 2 == 0]
-        nfv_value *nfv_v_17 = nfv_scope_get(ctx, nfv_scope_6, "val");
+        nfv_value *nfv_v_18 = nfv_scope_get(ctx, nfv_scope_6, "val");
         // src: HumanEval_68__r0__mutant.py:2 | even_values = [(val, i) for i, val in enumerate(arr) if val % 2 == 0]
-        nfv_value *nfv_v_18 = nfv_scope_get(ctx, nfv_scope_6, "i");
+        nfv_value *nfv_v_19 = nfv_scope_get(ctx, nfv_scope_6, "i");
         // src: HumanEval_68__r0__mutant.py:2 | even_values = [(val, i) for i, val in enumerate(arr) if val % 2 == 0]
-        nfv_value * nfv_args_19[] = { nfv_v_17, nfv_v_18 };
+        nfv_value * nfv_args_20[] = { nfv_v_18, nfv_v_19 };
         // src: HumanEval_68__r0__mutant.py:2 | even_values = [(val, i) for i, val in enumerate(arr) if val % 2 == 0]
-        nfv_value *nfv_v_20 = nfv_tuple(ctx, nfv_args_19, 2);
+        nfv_value *nfv_v_21 = nfv_tuple(ctx, nfv_args_20, 2);
         // src: HumanEval_68__r0__mutant.py:2 | even_values = [(val, i) for i, val in enumerate(arr) if val % 2 == 0]
-        nfv_list_append(ctx, nfv_v_7, nfv_v_20);
+        nfv_list_append(ctx, nfv_v_7, nfv_v_21);
     }
     // src: HumanEval_68__r0__mutant.py:2 | even_values = [(val, i) for i, val in enumerate(arr) if val % 2 == 0]
     nfv_scope_set(ctx, scope, "even_values", nfv_v_7);
     // src: HumanEval_68__r0__mutant.py:3 | if not even_values:
-    nfv_value *nfv_v_21 = nfv_scope_get(ctx, scope, "even_values");
+    nfv_value *nfv_v_22 = nfv_scope_get(ctx, scope, "even_values");
     // src: HumanEval_68__r0__mutant.py:3 | if not even_values:
-    nfv_value *nfv_v_22 = nfv_not(ctx, nfv_v_21);
+    int nfv_truth_23 = nfv_truth(ctx, nfv_v_22);
     // src: HumanEval_68__r0__mutant.py:3 | if not even_values:
-    if (nfv_truth(ctx, nfv_v_22)) {
+    int nfv_truth_24 = !nfv_truth_23;
+    // src: HumanEval_68__r0__mutant.py:3 | if not even_values:
+    if (nfv_truth_24) {
         // src: HumanEval_68__r0__mutant.py:4 | return []
-        nfv_value *nfv_v_23 = nfv_list(ctx, NULL, 0);
+        nfv_value *nfv_v_25 = nfv_list(ctx, NULL, 0);
         // src: HumanEval_68__r0__mutant.py:4 | return []
-        return nfv_v_23;
+        return nfv_v_25;
     } else {
         // src: HumanEval_68__r0__mutant.py:6 | return sorted(even_values)[0]
-        nfv_value *nfv_v_24 = nfv_scope_get(ctx, scope, "sorted");
+        nfv_value *nfv_v_26 = nfv_scope_get(ctx, scope, "sorted");
         // src: HumanEval_68__r0__mutant.py:6 | return sorted(even_values)[0]
-        nfv_value *nfv_v_25 = nfv_scope_get(ctx, scope, "even_values");
+        nfv_value *nfv_v_27 = nfv_scope_get(ctx, scope, "even_values");
         // src: HumanEval_68__r0__mutant.py:6 | return sorted(even_values)[0]
-        nfv_value * nfv_args_26[] = { nfv_v_25 };
+        nfv_value * nfv_args_28[] = { nfv_v_27 };
         // src: HumanEval_68__r0__mutant.py:6 | return sorted(even_values)[0]
-        nfv_value *nfv_v_27 = nfv_call(ctx, nfv_v_24, nfv_args_26, 1, NULL, 0);
+        nfv_value *nfv_v_29 = nfv_call(ctx, nfv_v_26, nfv_args_28, 1, NULL, 0);
         // src: HumanEval_68__r0__mutant.py:6 | return sorted(even_values)[0]
-        nfv_value *nfv_v_28 = nfv_integer(ctx, "0");
+        nfv_value *nfv_v_30 = nfv_integer(ctx, "0");
         // src: HumanEval_68__r0__mutant.py:6 | return sorted(even_values)[0]
-        nfv_value *nfv_v_29 = nfv_getitem(ctx, nfv_v_27, nfv_v_28);
+        nfv_value *nfv_v_31 = nfv_getitem(ctx, nfv_v_29, nfv_v_30);
         // src: HumanEval_68__r0__mutant.py:6 | return sorted(even_values)[0]
-        return nfv_v_29;
+        return nfv_v_31;
     }
     return nfv_none(ctx);
 }
@@ -111,16 +115,16 @@ nfv_value *pluck(nfv_context *ctx, nfv_value *input_arr) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "pluck");
     // src: HumanEval_68__r0__mutant.py:1 | def pluck(arr):
-    const char * nfv_args_30[] = { "arr" };
+    const char * nfv_args_32[] = { "arr" };
     // src: HumanEval_68__r0__mutant.py:1 | def pluck(arr):
-    nfv_value *nfv_v_31 = nfv_function(ctx, nfv_pluck_1, scope, nfv_args_30, 1);
+    nfv_value *nfv_v_33 = nfv_function(ctx, nfv_pluck_1, scope, nfv_args_32, 1);
     // src: HumanEval_68__r0__mutant.py:1 | def pluck(arr):
-    nfv_scope_set(ctx, scope, "pluck", nfv_v_31);
+    nfv_scope_set(ctx, scope, "pluck", nfv_v_33);
     // src: HumanEval_68__r0__mutant.py:1 | def pluck(arr):
-    nfv_value *nfv_v_32 = nfv_scope_get(ctx, scope, "pluck");
+    nfv_value *nfv_v_34 = nfv_scope_get(ctx, scope, "pluck");
     // src: HumanEval_68__r0__mutant.py:1 | def pluck(arr):
-    nfv_value * nfv_args_33[] = { input_arr };
+    nfv_value * nfv_args_35[] = { input_arr };
     // src: HumanEval_68__r0__mutant.py:1 | def pluck(arr):
-    nfv_value *nfv_v_34 = nfv_call(ctx, nfv_v_32, nfv_args_33, 1, NULL, 0);
-    return nfv_v_34;
+    nfv_value *nfv_v_36 = nfv_call(ctx, nfv_v_34, nfv_args_35, 1, NULL, 0);
+    return nfv_v_36;
 }

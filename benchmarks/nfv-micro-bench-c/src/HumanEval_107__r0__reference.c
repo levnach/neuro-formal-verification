@@ -68,9 +68,9 @@ static nfv_value *nfv_even_odd_palindrome_1(nfv_context *ctx, nfv_scope *scope, 
         // src: HumanEval_107__r0__reference.py:4 | if str(i) == str(i)[::-1]:
         nfv_value *nfv_v_20 = nfv_call(ctx, nfv_v_17, nfv_args_19, 1, NULL, 0);
         // src: HumanEval_107__r0__reference.py:4 | if str(i) == str(i)[::-1]:
-        nfv_value *nfv_v_21 = nfv_bool(ctx, 1);
+        int nfv_truth_21 = 1;
         // src: HumanEval_107__r0__reference.py:4 | if str(i) == str(i)[::-1]:
-        if (nfv_truth(ctx, nfv_v_21)) {
+        if (nfv_truth_21) {
             // src: HumanEval_107__r0__reference.py:4 | if str(i) == str(i)[::-1]:
             nfv_value *nfv_v_22 = nfv_scope_get(ctx, scope, "str");
             // src: HumanEval_107__r0__reference.py:4 | if str(i) == str(i)[::-1]:
@@ -92,61 +92,65 @@ static nfv_value *nfv_even_odd_palindrome_1(nfv_context *ctx, nfv_scope *scope, 
             // src: HumanEval_107__r0__reference.py:4 | if str(i) == str(i)[::-1]:
             nfv_value *nfv_v_31 = nfv_getitem(ctx, nfv_v_25, nfv_v_30);
             // src: HumanEval_107__r0__reference.py:4 | if str(i) == str(i)[::-1]:
-            nfv_v_21 = nfv_eq(ctx, nfv_v_20, nfv_v_31);
+            nfv_value *nfv_v_32 = nfv_eq(ctx, nfv_v_20, nfv_v_31);
+            // src: HumanEval_107__r0__reference.py:4 | if str(i) == str(i)[::-1]:
+            nfv_truth_21 = nfv_truth(ctx, nfv_v_32);
             // src: HumanEval_107__r0__reference.py:4 | if str(i) == str(i)[::-1]:
             nfv_v_20 = nfv_v_31;
         }
         // src: HumanEval_107__r0__reference.py:4 | if str(i) == str(i)[::-1]:
-        if (nfv_truth(ctx, nfv_v_21)) {
+        if (nfv_truth_21) {
             // src: HumanEval_107__r0__reference.py:5 | if i % 2 == 1:
-            nfv_value *nfv_v_32 = nfv_scope_get(ctx, scope, "i");
+            nfv_value *nfv_v_33 = nfv_scope_get(ctx, scope, "i");
             // src: HumanEval_107__r0__reference.py:5 | if i % 2 == 1:
-            nfv_value *nfv_v_33 = nfv_integer(ctx, "2");
+            nfv_value *nfv_v_34 = nfv_integer(ctx, "2");
             // src: HumanEval_107__r0__reference.py:5 | if i % 2 == 1:
-            nfv_value *nfv_v_34 = nfv_mod(ctx, nfv_v_32, nfv_v_33);
+            nfv_value *nfv_v_35 = nfv_mod(ctx, nfv_v_33, nfv_v_34);
             // src: HumanEval_107__r0__reference.py:5 | if i % 2 == 1:
-            nfv_value *nfv_v_35 = nfv_bool(ctx, 1);
+            int nfv_truth_36 = 1;
             // src: HumanEval_107__r0__reference.py:5 | if i % 2 == 1:
-            if (nfv_truth(ctx, nfv_v_35)) {
+            if (nfv_truth_36) {
                 // src: HumanEval_107__r0__reference.py:5 | if i % 2 == 1:
-                nfv_value *nfv_v_36 = nfv_integer(ctx, "1");
+                nfv_value *nfv_v_37 = nfv_integer(ctx, "1");
                 // src: HumanEval_107__r0__reference.py:5 | if i % 2 == 1:
-                nfv_v_35 = nfv_eq(ctx, nfv_v_34, nfv_v_36);
+                nfv_value *nfv_v_38 = nfv_eq(ctx, nfv_v_35, nfv_v_37);
                 // src: HumanEval_107__r0__reference.py:5 | if i % 2 == 1:
-                nfv_v_34 = nfv_v_36;
+                nfv_truth_36 = nfv_truth(ctx, nfv_v_38);
+                // src: HumanEval_107__r0__reference.py:5 | if i % 2 == 1:
+                nfv_v_35 = nfv_v_37;
             }
             // src: HumanEval_107__r0__reference.py:5 | if i % 2 == 1:
-            if (nfv_truth(ctx, nfv_v_35)) {
+            if (nfv_truth_36) {
                 // src: HumanEval_107__r0__reference.py:6 | odd_cnt += 1
-                nfv_value *nfv_v_37 = nfv_scope_get(ctx, scope, "odd_cnt");
+                nfv_value *nfv_v_39 = nfv_scope_get(ctx, scope, "odd_cnt");
                 // src: HumanEval_107__r0__reference.py:6 | odd_cnt += 1
-                nfv_value *nfv_v_38 = nfv_integer(ctx, "1");
+                nfv_value *nfv_v_40 = nfv_integer(ctx, "1");
                 // src: HumanEval_107__r0__reference.py:6 | odd_cnt += 1
-                nfv_value *nfv_v_39 = nfv_iadd(ctx, nfv_v_37, nfv_v_38);
+                nfv_value *nfv_v_41 = nfv_iadd(ctx, nfv_v_39, nfv_v_40);
                 // src: HumanEval_107__r0__reference.py:6 | odd_cnt += 1
-                nfv_scope_set(ctx, scope, "odd_cnt", nfv_v_39);
+                nfv_scope_set(ctx, scope, "odd_cnt", nfv_v_41);
             } else {
                 // src: HumanEval_107__r0__reference.py:8 | even_cnt += 1
-                nfv_value *nfv_v_40 = nfv_scope_get(ctx, scope, "even_cnt");
+                nfv_value *nfv_v_42 = nfv_scope_get(ctx, scope, "even_cnt");
                 // src: HumanEval_107__r0__reference.py:8 | even_cnt += 1
-                nfv_value *nfv_v_41 = nfv_integer(ctx, "1");
+                nfv_value *nfv_v_43 = nfv_integer(ctx, "1");
                 // src: HumanEval_107__r0__reference.py:8 | even_cnt += 1
-                nfv_value *nfv_v_42 = nfv_iadd(ctx, nfv_v_40, nfv_v_41);
+                nfv_value *nfv_v_44 = nfv_iadd(ctx, nfv_v_42, nfv_v_43);
                 // src: HumanEval_107__r0__reference.py:8 | even_cnt += 1
-                nfv_scope_set(ctx, scope, "even_cnt", nfv_v_42);
+                nfv_scope_set(ctx, scope, "even_cnt", nfv_v_44);
             }
         }
     }
     // src: HumanEval_107__r0__reference.py:9 | return (even_cnt, odd_cnt)
-    nfv_value *nfv_v_43 = nfv_scope_get(ctx, scope, "even_cnt");
+    nfv_value *nfv_v_45 = nfv_scope_get(ctx, scope, "even_cnt");
     // src: HumanEval_107__r0__reference.py:9 | return (even_cnt, odd_cnt)
-    nfv_value *nfv_v_44 = nfv_scope_get(ctx, scope, "odd_cnt");
+    nfv_value *nfv_v_46 = nfv_scope_get(ctx, scope, "odd_cnt");
     // src: HumanEval_107__r0__reference.py:9 | return (even_cnt, odd_cnt)
-    nfv_value * nfv_args_45[] = { nfv_v_43, nfv_v_44 };
+    nfv_value * nfv_args_47[] = { nfv_v_45, nfv_v_46 };
     // src: HumanEval_107__r0__reference.py:9 | return (even_cnt, odd_cnt)
-    nfv_value *nfv_v_46 = nfv_tuple(ctx, nfv_args_45, 2);
+    nfv_value *nfv_v_48 = nfv_tuple(ctx, nfv_args_47, 2);
     // src: HumanEval_107__r0__reference.py:9 | return (even_cnt, odd_cnt)
-    return nfv_v_46;
+    return nfv_v_48;
     return nfv_none(ctx);
 }
 
@@ -154,16 +158,16 @@ nfv_value *even_odd_palindrome(nfv_context *ctx, nfv_value *input_n) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "even_odd_palindrome");
     // src: HumanEval_107__r0__reference.py:1 | def even_odd_palindrome(n):
-    const char * nfv_args_47[] = { "n" };
+    const char * nfv_args_49[] = { "n" };
     // src: HumanEval_107__r0__reference.py:1 | def even_odd_palindrome(n):
-    nfv_value *nfv_v_48 = nfv_function(ctx, nfv_even_odd_palindrome_1, scope, nfv_args_47, 1);
+    nfv_value *nfv_v_50 = nfv_function(ctx, nfv_even_odd_palindrome_1, scope, nfv_args_49, 1);
     // src: HumanEval_107__r0__reference.py:1 | def even_odd_palindrome(n):
-    nfv_scope_set(ctx, scope, "even_odd_palindrome", nfv_v_48);
+    nfv_scope_set(ctx, scope, "even_odd_palindrome", nfv_v_50);
     // src: HumanEval_107__r0__reference.py:1 | def even_odd_palindrome(n):
-    nfv_value *nfv_v_49 = nfv_scope_get(ctx, scope, "even_odd_palindrome");
+    nfv_value *nfv_v_51 = nfv_scope_get(ctx, scope, "even_odd_palindrome");
     // src: HumanEval_107__r0__reference.py:1 | def even_odd_palindrome(n):
-    nfv_value * nfv_args_50[] = { input_n };
+    nfv_value * nfv_args_52[] = { input_n };
     // src: HumanEval_107__r0__reference.py:1 | def even_odd_palindrome(n):
-    nfv_value *nfv_v_51 = nfv_call(ctx, nfv_v_49, nfv_args_50, 1, NULL, 0);
-    return nfv_v_51;
+    nfv_value *nfv_v_53 = nfv_call(ctx, nfv_v_51, nfv_args_52, 1, NULL, 0);
+    return nfv_v_53;
 }

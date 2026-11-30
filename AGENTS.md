@@ -136,7 +136,9 @@ under `workflow/tests/.general-scratch/`; never commit them.
   `.gitattributes`. Public docs must not reveal private provenance; keep model
   configuration generic.
 - Regenerate the separate C companion with `python -m paper.convert_c`.
-  Preserve its original pairing, intent and source hashes. Opaque environment
+  Preserve its original pairing, intent, source and complete assertion hashes.
+  Assertion predicates/checkers are separate from computation and are not
+  accepted PAL contracts. Opaque environment
   APIs avoid bounded-value substitutions; structural conversion and C parsing
   do not establish semantic equivalence or PAL acceptance.
 - The general (workflow) path translates C, C++, Java, C#, Go, JavaScript,

@@ -45,28 +45,30 @@ static nfv_value *nfv_judge_2(nfv_context *ctx, nfv_scope *scope, nfv_value **ar
         // src: HumanEval_104__r0__reference.py:5 | if int(ch) % 2 == 0:
         nfv_value *nfv_v_14 = nfv_mod(ctx, nfv_v_12, nfv_v_13);
         // src: HumanEval_104__r0__reference.py:5 | if int(ch) % 2 == 0:
-        nfv_value *nfv_v_15 = nfv_bool(ctx, 1);
+        int nfv_truth_15 = 1;
         // src: HumanEval_104__r0__reference.py:5 | if int(ch) % 2 == 0:
-        if (nfv_truth(ctx, nfv_v_15)) {
+        if (nfv_truth_15) {
             // src: HumanEval_104__r0__reference.py:5 | if int(ch) % 2 == 0:
             nfv_value *nfv_v_16 = nfv_integer(ctx, "0");
             // src: HumanEval_104__r0__reference.py:5 | if int(ch) % 2 == 0:
-            nfv_v_15 = nfv_eq(ctx, nfv_v_14, nfv_v_16);
+            nfv_value *nfv_v_17 = nfv_eq(ctx, nfv_v_14, nfv_v_16);
+            // src: HumanEval_104__r0__reference.py:5 | if int(ch) % 2 == 0:
+            nfv_truth_15 = nfv_truth(ctx, nfv_v_17);
             // src: HumanEval_104__r0__reference.py:5 | if int(ch) % 2 == 0:
             nfv_v_14 = nfv_v_16;
         }
         // src: HumanEval_104__r0__reference.py:5 | if int(ch) % 2 == 0:
-        if (nfv_truth(ctx, nfv_v_15)) {
+        if (nfv_truth_15) {
             // src: HumanEval_104__r0__reference.py:6 | return False
-            nfv_value *nfv_v_17 = nfv_bool(ctx, 0);
+            nfv_value *nfv_v_18 = nfv_bool(ctx, 0);
             // src: HumanEval_104__r0__reference.py:6 | return False
-            return nfv_v_17;
+            return nfv_v_18;
         }
     }
     // src: HumanEval_104__r0__reference.py:7 | return True
-    nfv_value *nfv_v_18 = nfv_bool(ctx, 1);
+    nfv_value *nfv_v_19 = nfv_bool(ctx, 1);
     // src: HumanEval_104__r0__reference.py:7 | return True
-    return nfv_v_18;
+    return nfv_v_19;
     return nfv_none(ctx);
 }
 
@@ -80,35 +82,35 @@ static nfv_value *nfv_unique_digits_1(nfv_context *ctx, nfv_scope *scope, nfv_va
     // src: HumanEval_104__r0__reference.py:1 | def unique_digits(x):
     nfv_scope_set(ctx, scope, "x", argv[0]);
     // src: HumanEval_104__r0__reference.py:3 | def judge(x):
-    const char * nfv_args_19[] = { "x" };
+    const char * nfv_args_20[] = { "x" };
     // src: HumanEval_104__r0__reference.py:3 | def judge(x):
-    nfv_value *nfv_v_20 = nfv_function(ctx, nfv_judge_2, scope, nfv_args_19, 1);
+    nfv_value *nfv_v_21 = nfv_function(ctx, nfv_judge_2, scope, nfv_args_20, 1);
     // src: HumanEval_104__r0__reference.py:3 | def judge(x):
-    nfv_scope_set(ctx, scope, "judge", nfv_v_20);
+    nfv_scope_set(ctx, scope, "judge", nfv_v_21);
     // src: HumanEval_104__r0__reference.py:8 | return sorted(list(filter(judge, x)))
-    nfv_value *nfv_v_21 = nfv_scope_get(ctx, scope, "sorted");
+    nfv_value *nfv_v_22 = nfv_scope_get(ctx, scope, "sorted");
     // src: HumanEval_104__r0__reference.py:8 | return sorted(list(filter(judge, x)))
-    nfv_value *nfv_v_22 = nfv_scope_get(ctx, scope, "list");
+    nfv_value *nfv_v_23 = nfv_scope_get(ctx, scope, "list");
     // src: HumanEval_104__r0__reference.py:8 | return sorted(list(filter(judge, x)))
-    nfv_value *nfv_v_23 = nfv_scope_get(ctx, scope, "filter");
+    nfv_value *nfv_v_24 = nfv_scope_get(ctx, scope, "filter");
     // src: HumanEval_104__r0__reference.py:8 | return sorted(list(filter(judge, x)))
-    nfv_value *nfv_v_24 = nfv_scope_get(ctx, scope, "judge");
+    nfv_value *nfv_v_25 = nfv_scope_get(ctx, scope, "judge");
     // src: HumanEval_104__r0__reference.py:8 | return sorted(list(filter(judge, x)))
-    nfv_value *nfv_v_25 = nfv_scope_get(ctx, scope, "x");
+    nfv_value *nfv_v_26 = nfv_scope_get(ctx, scope, "x");
     // src: HumanEval_104__r0__reference.py:8 | return sorted(list(filter(judge, x)))
-    nfv_value * nfv_args_26[] = { nfv_v_24, nfv_v_25 };
+    nfv_value * nfv_args_27[] = { nfv_v_25, nfv_v_26 };
     // src: HumanEval_104__r0__reference.py:8 | return sorted(list(filter(judge, x)))
-    nfv_value *nfv_v_27 = nfv_call(ctx, nfv_v_23, nfv_args_26, 2, NULL, 0);
+    nfv_value *nfv_v_28 = nfv_call(ctx, nfv_v_24, nfv_args_27, 2, NULL, 0);
     // src: HumanEval_104__r0__reference.py:8 | return sorted(list(filter(judge, x)))
-    nfv_value * nfv_args_28[] = { nfv_v_27 };
+    nfv_value * nfv_args_29[] = { nfv_v_28 };
     // src: HumanEval_104__r0__reference.py:8 | return sorted(list(filter(judge, x)))
-    nfv_value *nfv_v_29 = nfv_call(ctx, nfv_v_22, nfv_args_28, 1, NULL, 0);
+    nfv_value *nfv_v_30 = nfv_call(ctx, nfv_v_23, nfv_args_29, 1, NULL, 0);
     // src: HumanEval_104__r0__reference.py:8 | return sorted(list(filter(judge, x)))
-    nfv_value * nfv_args_30[] = { nfv_v_29 };
+    nfv_value * nfv_args_31[] = { nfv_v_30 };
     // src: HumanEval_104__r0__reference.py:8 | return sorted(list(filter(judge, x)))
-    nfv_value *nfv_v_31 = nfv_call(ctx, nfv_v_21, nfv_args_30, 1, NULL, 0);
+    nfv_value *nfv_v_32 = nfv_call(ctx, nfv_v_22, nfv_args_31, 1, NULL, 0);
     // src: HumanEval_104__r0__reference.py:8 | return sorted(list(filter(judge, x)))
-    return nfv_v_31;
+    return nfv_v_32;
     return nfv_none(ctx);
 }
 
@@ -116,16 +118,16 @@ nfv_value *unique_digits(nfv_context *ctx, nfv_value *input_x) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "unique_digits");
     // src: HumanEval_104__r0__reference.py:1 | def unique_digits(x):
-    const char * nfv_args_32[] = { "x" };
+    const char * nfv_args_33[] = { "x" };
     // src: HumanEval_104__r0__reference.py:1 | def unique_digits(x):
-    nfv_value *nfv_v_33 = nfv_function(ctx, nfv_unique_digits_1, scope, nfv_args_32, 1);
+    nfv_value *nfv_v_34 = nfv_function(ctx, nfv_unique_digits_1, scope, nfv_args_33, 1);
     // src: HumanEval_104__r0__reference.py:1 | def unique_digits(x):
-    nfv_scope_set(ctx, scope, "unique_digits", nfv_v_33);
+    nfv_scope_set(ctx, scope, "unique_digits", nfv_v_34);
     // src: HumanEval_104__r0__reference.py:1 | def unique_digits(x):
-    nfv_value *nfv_v_34 = nfv_scope_get(ctx, scope, "unique_digits");
+    nfv_value *nfv_v_35 = nfv_scope_get(ctx, scope, "unique_digits");
     // src: HumanEval_104__r0__reference.py:1 | def unique_digits(x):
-    nfv_value * nfv_args_35[] = { input_x };
+    nfv_value * nfv_args_36[] = { input_x };
     // src: HumanEval_104__r0__reference.py:1 | def unique_digits(x):
-    nfv_value *nfv_v_36 = nfv_call(ctx, nfv_v_34, nfv_args_35, 1, NULL, 0);
-    return nfv_v_36;
+    nfv_value *nfv_v_37 = nfv_call(ctx, nfv_v_35, nfv_args_36, 1, NULL, 0);
+    return nfv_v_37;
 }

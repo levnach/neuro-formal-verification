@@ -27,6 +27,7 @@ OPS = {
     ast.Eq: "eq", ast.NotEq: "ne", ast.Lt: "lt", ast.LtE: "le",
     ast.Gt: "gt", ast.GtE: "ge", ast.In: "in", ast.NotIn: "notin",
     ast.USub: "neg", ast.UAdd: "pos", ast.Not: "not",
+    ast.Is: "is", ast.IsNot: "isnot",
 }
 
 
@@ -69,7 +70,7 @@ def locals_of(body: list[ast.stmt]) -> set[str]:
 
 
 class Lowerer:
-    def __init__(self, source: str, source_name: str):
+    def __init__(self, source: str, source_name: str, *, symbol_prefix: str = "nfv_"):
         self.source = source
         self.source_name = source_name
         self.lines = source.splitlines()
@@ -82,10 +83,11 @@ class Lowerer:
         self.indent = 1
         self.scope = "scope"
         self.anchors: set[int] = set()
+        self.symbol_prefix = symbol_prefix
 
     def fresh(self, prefix: str = "v") -> str:
         self.counter += 1
-        return f"nfv_{prefix}_{self.counter}"
+        return f"{self.symbol_prefix}{prefix}_{self.counter}"
 
     def emit(self, text: str, node: ast.AST | None = None) -> None:
         if node is not None and hasattr(node, "lineno"):
@@ -148,26 +150,28 @@ class Lowerer:
                 self.indent += 1
                 value = self.expr(operand)
                 self.emit(f"{out} = {value};", node)
+            for _ in node.values[1:]:
                 self.indent -= 1
                 self.emit("}")
             return out
         if isinstance(node, ast.Compare):
             left = self.expr(node.left)
-            out = self.value(self.runtime("nfv_bool", "1"), node)
-            for operator, operand in zip(node.ops, node.comparators):
-                self.emit(f"if ({self.runtime('nfv_truth', out)}) {{", node)
-                self.indent += 1
+            out = self.value("NULL", node)
+            for index, (operator, operand) in enumerate(zip(node.ops, node.comparators)):
                 right = self.expr(operand)
                 self.emit(f"{out} = {self.runtime('nfv_' + OPS[type(operator)], left, right)};", node)
-                # Keep the middle operand in scope for the next comparison.
-                self.emit(f"{left} = {right};", node)
+                if index + 1 < len(node.ops):
+                    self.emit(f"if ({self.runtime('nfv_truth', out)}) {{", node)
+                    self.indent += 1
+                    self.emit(f"{left} = {right};", node)
+            for _ in node.ops[1:]:
                 self.indent -= 1
                 self.emit("}")
             return out
         if isinstance(node, ast.IfExp):
-            condition = self.expr(node.test)
+            condition = self.condition(node.test)
             out = self.value("NULL", node)
-            self.emit(f"if ({self.runtime('nfv_truth', condition)}) {{", node)
+            self.emit(f"if ({condition}) {{", node)
             self.indent += 1
             yes = self.expr(node.body)
             self.emit(f"{out} = {yes};", node)
@@ -207,8 +211,8 @@ class Lowerer:
                 raise ValueError("keyword argument unpacking is unsupported")
             args = self.array(values, "nfv_value *", node)
             keywords = self.array([quote(keyword.arg) for keyword in node.keywords], "const char *", node)
-            if isinstance(node.func, ast.Name):
-                self.library_names.add(node.func.id)
+            if isinstance(node.func, (ast.Name, ast.Attribute)):
+                self.library_names.add(ast.unparse(node.func))
             return self.value(self.runtime("nfv_call", function, args,
                                            str(len(node.args)), keywords,
                                            str(len(node.keywords))), node)
@@ -236,6 +240,60 @@ class Lowerer:
             args = self.array(parts, "nfv_value *", node)
             return self.value(self.runtime("nfv_concat_strings", args, str(len(parts))), node)
         raise ValueError(f"unsupported expression {type(node).__name__} at line {node.lineno}")
+
+    def condition(self, node: ast.expr) -> str:
+        """Lower a truth context without re-testing a short-circuited operand."""
+        if isinstance(node, ast.BoolOp):
+            first = self.condition(node.values[0])
+            out = self.fresh("truth")
+            self.emit(f"int {out} = {first};", node)
+            for operand in node.values[1:]:
+                self.emit(f"if ({'!' if isinstance(node.op, ast.Or) else ''}{out}) {{", node)
+                self.indent += 1
+                test = self.condition(operand)
+                self.emit(f"{out} = {test};", node)
+                self.indent -= 1
+                self.emit("}")
+            return out
+        if isinstance(node, ast.Compare):
+            left = self.expr(node.left)
+            out = self.fresh("truth")
+            self.emit(f"int {out} = 1;", node)
+            for operator, operand in zip(node.ops, node.comparators):
+                self.emit(f"if ({out}) {{", node)
+                self.indent += 1
+                right = self.expr(operand)
+                comparison = self.value(self.runtime("nfv_" + OPS[type(operator)], left, right), node)
+                self.emit(f"{out} = {self.runtime('nfv_truth', comparison)};", node)
+                self.emit(f"{left} = {right};", node)
+                self.indent -= 1
+                self.emit("}")
+            return out
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
+            test = self.condition(node.operand)
+            out = self.fresh("truth")
+            self.emit(f"int {out} = !{test};", node)
+            return out
+        if isinstance(node, ast.IfExp):
+            test = self.condition(node.test)
+            out = self.fresh("truth")
+            self.emit(f"int {out};", node)
+            self.emit(f"if ({test}) {{", node)
+            self.indent += 1
+            value = self.condition(node.body)
+            self.emit(f"{out} = {value};", node)
+            self.indent -= 1
+            self.emit("} else {")
+            self.indent += 1
+            value = self.condition(node.orelse)
+            self.emit(f"{out} = {value};", node)
+            self.indent -= 1
+            self.emit("}")
+            return out
+        value = self.expr(node)
+        out = self.fresh("truth")
+        self.emit(f"int {out} = {self.runtime('nfv_truth', value)};", node)
+        return out
 
     def key(self, node: ast.AST) -> str:
         if isinstance(node, ast.Slice):
@@ -291,8 +349,8 @@ class Lowerer:
             if not isinstance(node.value, ast.Constant) or not isinstance(node.value.value, str):
                 self.expr(node.value)
         elif isinstance(node, ast.If):
-            test = self.expr(node.test)
-            self.emit(f"if ({self.runtime('nfv_truth', test)}) {{", node)
+            test = self.condition(node.test)
+            self.emit(f"if ({test}) {{", node)
             self.indent += 1
             self.statements(node.body)
             self.indent -= 1
@@ -315,8 +373,8 @@ class Lowerer:
                 self.emit(f"if ({next_value} == NULL) break;", node)
                 self.assign(node.target, next_value)
             else:
-                condition = self.expr(node.test)
-                self.emit(f"if (!{self.runtime('nfv_truth', condition)}) break;", node)
+                condition = self.condition(node.test)
+                self.emit(f"if (!{condition}) break;", node)
             self.statements(node.body)
             self.indent -= 1
             self.emit("}")
@@ -338,8 +396,8 @@ class Lowerer:
                     value = self.value(self.runtime("nfv_getattr", value, quote(item.name)), node)
                 self.set(item.asname or item.name, value, node)
         elif isinstance(node, ast.Assert):
-            condition = self.expr(node.test)
-            self.emit(f"if (!{self.runtime('nfv_truth', condition)}) {{", node)
+            condition = self.condition(node.test)
+            self.emit(f"if (!{condition}) {{", node)
             self.indent += 1
             message = self.expr(node.msg) if node.msg else self.value(self.runtime("nfv_none"), node)
             self.emit(self.runtime("nfv_raise_assertion", message) + ";", node)
@@ -403,8 +461,8 @@ class Lowerer:
             self.emit(f"if ({next_value} == NULL) break;")
             self.assign(generator.target, next_value)
             for condition in generator.ifs:
-                test = self.expr(condition)
-                self.emit(f"if (!{self.runtime('nfv_truth', test)}) continue;", condition)
+                test = self.condition(condition)
+                self.emit(f"if (!{test}) continue;", condition)
             if index + 1 < len(node.generators):
                 loop(index + 1)
             elif isinstance(node, ast.ListComp):
@@ -421,8 +479,10 @@ class Lowerer:
         return result
 
     def generator(self, node: ast.GeneratorExp) -> str:
-        if len(node.generators) != 1 or node.generators[0].is_async:
-            raise ValueError("only single-clause synchronous generator expressions are supported")
+        if any(generator.is_async for generator in node.generators):
+            raise ValueError("async generator expressions are unsupported")
+        if len(node.generators) > 1:
+            return self.nested_generator(node)
         generator = node.generators[0]
         iterable = self.expr(generator.iter)
         iterator = self.value(self.runtime("nfv_iter", iterable), generator.iter)
@@ -444,8 +504,8 @@ class Lowerer:
         self.emit(f"if ({next_value} == NULL) return NULL;", node)
         self.assign(generator.target, next_value)
         for condition in generator.ifs:
-            test = self.expr(condition)
-            self.emit(f"if (!{self.runtime('nfv_truth', test)}) continue;", condition)
+            test = self.condition(condition)
+            self.emit(f"if (!{test}) continue;", condition)
         value = self.expr(node.elt)
         self.emit(f"return {value};", node)
         self.indent -= 1
@@ -453,6 +513,125 @@ class Lowerer:
         self.functions.append(prototype + " {\n" + "\n".join(self.body) + "\n}\n")
         self.body, self.indent, self.scope = saved
         return self.value(self.runtime("nfv_generator", name, scope), node)
+
+    def nested_generator(self, node: ast.GeneratorExp) -> str:
+        iterable = self.expr(node.generators[0].iter)
+        iterator = self.value(self.runtime("nfv_iter", iterable), node.generators[0].iter)
+        scope = self.fresh("gen_scope")
+        self.emit(f"nfv_scope *{scope} = {self.runtime('nfv_scope_child', self.scope)};", node)
+        targets = set().union(*(names_target(generator.target) for generator in node.generators))
+        state_names = {f"$iterator_{i}" for i in range(len(node.generators))}
+        state_names |= {f"$active_{i}" for i in range(len(node.generators))}
+        for local in sorted(targets | state_names):
+            self.emit(self.runtime("nfv_scope_declare", scope, quote(local)) + ";", node)
+        self.emit(self.runtime("nfv_scope_set", scope, quote("$iterator_0"), iterator) + ";", node)
+        inactive = self.value(self.runtime("nfv_bool", "0"), node)
+        self.emit(self.runtime("nfv_scope_set", scope, quote("$active_0"), inactive) + ";", node)
+        name = self.fresh("generator")
+        prototype = f"static nfv_value *{name}(nfv_context *ctx, nfv_scope *scope)"
+        self.prototypes.append(prototype + ";")
+        saved = self.body, self.indent, self.scope
+        self.body, self.indent, self.scope = [], 1, "scope"
+
+        def loop(index: int) -> None:
+            generator = node.generators[index]
+            self.emit("while (1) {", generator.iter)
+            self.indent += 1
+            active = self.get(f"$active_{index}", generator.iter)
+            self.emit(f"if (!{self.runtime('nfv_truth', active)}) {{", generator.iter)
+            self.indent += 1
+            iterator = self.get(f"$iterator_{index}", generator.iter)
+            value = self.value(self.runtime("nfv_next", iterator), generator.iter)
+            self.emit(f"if ({value} == NULL) {{", generator.iter)
+            self.indent += 1
+            if index == 0:
+                self.emit("return NULL;", generator.iter)
+            else:
+                inactive = self.value(self.runtime("nfv_bool", "0"), generator.iter)
+                self.set(f"$active_{index - 1}", inactive, generator.iter)
+                self.emit("break;", generator.iter)
+            self.indent -= 1
+            self.emit("}")
+            self.assign(generator.target, value)
+            for condition in generator.ifs:
+                test = self.condition(condition)
+                self.emit(f"if (!{test}) continue;", condition)
+            active = self.value(self.runtime("nfv_bool", "1"), generator.iter)
+            self.set(f"$active_{index}", active, generator.iter)
+            if index + 1 < len(node.generators):
+                child = node.generators[index + 1]
+                iterable = self.expr(child.iter)
+                iterator = self.value(self.runtime("nfv_iter", iterable), child.iter)
+                self.set(f"$iterator_{index + 1}", iterator, child.iter)
+                inactive = self.value(self.runtime("nfv_bool", "0"), child.iter)
+                self.set(f"$active_{index + 1}", inactive, child.iter)
+            self.indent -= 1
+            self.emit("}")
+            if index + 1 < len(node.generators):
+                loop(index + 1)
+            else:
+                # Retain outer bindings/iterators across yields; only the
+                # innermost iterator advances when the callback resumes.
+                inactive = self.value(self.runtime("nfv_bool", "0"), node.elt)
+                self.set(f"$active_{index}", inactive, node.elt)
+                result = self.expr(node.elt)
+                self.emit(f"return {result};", node.elt)
+            self.indent -= 1
+            self.emit("}")
+
+        loop(0)
+        self.functions.append(prototype + " {\n" + "\n".join(self.body) + "\n}\n")
+        self.body, self.indent, self.scope = saved
+        return self.value(self.runtime("nfv_generator", name, scope), node)
+
+    def assertion(self, entry: str, parameters: list[str]) -> tuple[str, dict]:
+        tree = ast.parse(self.source)
+        assertions = [node for node in tree.body if isinstance(node, ast.Assert)]
+        if len(assertions) != 1 or any(
+                not isinstance(node, (ast.Assert, ast.Import, ast.ImportFrom)) for node in tree.body):
+            raise ValueError("property must contain exactly one complete assertion and optional imports")
+        assertion = assertions[0]
+        if tree.body[-1] is not assertion:
+            raise ValueError("imports must precede the property assertion")
+        if assertion.msg is not None:
+            raise ValueError("property assertion messages are unsupported")
+        if "return_value" in parameters:
+            raise ValueError("return_value is reserved for the property result")
+        self.emit(f"nfv_scope *scope = {self.runtime('nfv_module_scope')};")
+        for local in sorted(set(parameters + ["return_value"]) | locals_of(tree.body)):
+            self.emit(self.runtime("nfv_scope_declare", "scope", quote(local)) + ";", assertion)
+        for parameter in parameters + ["return_value"]:
+            value = "return_value" if parameter == "return_value" else "input_" + parameter
+            self.set(parameter, value, assertion)
+        for node in tree.body:
+            if isinstance(node, (ast.Import, ast.ImportFrom)):
+                self.statement(node)
+        value = self.condition(assertion.test)
+        self.emit(f"return {value};", assertion)
+        signature = "nfv_context *ctx"
+        signature += "".join(f", nfv_value *input_{parameter}" for parameter in parameters)
+        signature += ", nfv_value *return_value"
+        predicate = entry + "_post"
+        checker = entry + "_check"
+        arguments = ", ".join(["ctx"] + ["input_" + parameter for parameter in parameters] + ["return_value"])
+        code = (
+            "// Derived whole property; see ../README.md and ../DATA_LICENSE.md.\n"
+            "// This computes the assertion, not an accepted PAL contract or proof.\n"
+            '#include "../nfv_environment.h"\n#include <assert.h>\n'
+            '#ifdef NDEBUG\n#error "NFV property checks must not be disabled"\n#endif\n\n' +
+            "\n".join(self.prototypes) + "\n\n" +
+            "\n".join(self.functions) + "\n" +
+            f"int {predicate}({signature}) {{\n" + "\n".join(self.body) + "\n}\n\n" +
+            f"void {checker}({signature}) {{\n    assert({predicate}({arguments}));\n}}\n"
+        )
+        return code, {
+            "assertion_entry_point": predicate, "assertion_checker": checker,
+            "assertion_runtime_dependencies": sorted(self.dependencies),
+            "assertion_call_names": sorted(self.library_names),
+            "assertion_source_lines": sorted(self.anchors),
+            "assertion_ast_sha256": hashlib.sha256(
+                ast.dump(assertion.test, include_attributes=False).encode("utf-8")).hexdigest(),
+        }
 
     def convert(self, entry: str) -> tuple[str, dict]:
         tree = ast.parse(self.source)
@@ -497,6 +676,7 @@ def build(source: Path = SOURCE, out: Path = OUTPUT) -> dict:
         raise ValueError("expected the complete 206-entry micro-benchmark")
     entries = []
     sources = {}
+    properties = {}
     for entry in payload["entries"]:
         entry_id = entry["entry_id"]
         if not entry_id.replace("_", "").isalnum():
@@ -507,6 +687,11 @@ def build(source: Path = SOURCE, out: Path = OUTPUT) -> dict:
         code, metadata = converter.convert(entry["entry_point"])
         filename = entry_id + ".c"
         sources[entry_id] = code
+        property_converter = Lowerer(entry["postcondition"], entry_id + ".postcondition.py",
+                                     symbol_prefix="nfv_post_")
+        property_code, property_metadata = property_converter.assertion(
+            entry["entry_point"], metadata["parameters"])
+        properties[entry_id] = property_code
         entries.append({
             "entry_id": entry_id, "task_id": entry["task_id"],
             "entry_point": entry["entry_point"], "label": entry["label"],
@@ -515,10 +700,15 @@ def build(source: Path = SOURCE, out: Path = OUTPUT) -> dict:
             "original_source_sha256": hashlib.sha256(entry["code"].encode("utf-8")).hexdigest(),
             "intent": entry["docstring"],
             "original_postcondition_python": entry["postcondition"],
+            "assertion_path": "properties/" + filename,
+            "assertion_sha256": hashlib.sha256(property_code.encode("utf-8")).hexdigest(),
+            "original_assertion_sha256": hashlib.sha256(entry["postcondition"].encode("utf-8")).hexdigest(),
+            "assertion_conversion_status": "whole_assertion_structurally_lowered",
             "conversion_status": "structurally_lowered",
             "semantic_equivalence": "not established",
             "pal_acceptance": "not evaluated",
             **metadata,
+            **property_metadata,
         })
     manifest = {
         "name": "nfv-micro-bench-C",
@@ -535,7 +725,7 @@ def build(source: Path = SOURCE, out: Path = OUTPUT) -> dict:
     # Finish every lowering before touching an existing generated companion.
     directory = out / "src"
     directory.mkdir(parents=True, exist_ok=True)
-    for filename in ("nfv_environment.h", "README.md", "ENVIRONMENT.md"):
+    for filename in ("nfv_environment.h", "README.md", "ENVIRONMENT.md", "PAL_RUN.md"):
         template = OUTPUT / filename
         destination = out / filename
         if template.resolve() != destination.resolve():
@@ -548,6 +738,10 @@ def build(source: Path = SOURCE, out: Path = OUTPUT) -> dict:
             shutil.copyfile(path, licenses / path.name)
     for entry_id, code in sources.items():
         (directory / (entry_id + ".c")).write_text(code, encoding="utf-8", newline="\n")
+    property_directory = out / "properties"
+    property_directory.mkdir(exist_ok=True)
+    for entry_id, code in properties.items():
+        (property_directory / (entry_id + ".c")).write_text(code, encoding="utf-8", newline="\n")
     manifest_temp = out / "manifest.json.tmp"
     manifest_temp.write_text(json.dumps(manifest, indent=2) + "\n",
                              encoding="utf-8", newline="\n")

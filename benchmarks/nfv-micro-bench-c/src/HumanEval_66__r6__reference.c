@@ -37,24 +37,26 @@ static nfv_value *nfv_digitSum_1(nfv_context *ctx, nfv_scope *scope, nfv_value *
         // src: HumanEval_66__r6__reference.py:2 | return sum([ord(ch) for ch in s if ch.isupper()])
         nfv_value *nfv_v_10 = nfv_call(ctx, nfv_v_9, NULL, 0, NULL, 0);
         // src: HumanEval_66__r6__reference.py:2 | return sum([ord(ch) for ch in s if ch.isupper()])
-        if (!nfv_truth(ctx, nfv_v_10)) continue;
+        int nfv_truth_11 = nfv_truth(ctx, nfv_v_10);
         // src: HumanEval_66__r6__reference.py:2 | return sum([ord(ch) for ch in s if ch.isupper()])
-        nfv_value *nfv_v_11 = nfv_scope_get(ctx, nfv_scope_4, "ord");
+        if (!nfv_truth_11) continue;
         // src: HumanEval_66__r6__reference.py:2 | return sum([ord(ch) for ch in s if ch.isupper()])
-        nfv_value *nfv_v_12 = nfv_scope_get(ctx, nfv_scope_4, "ch");
+        nfv_value *nfv_v_12 = nfv_scope_get(ctx, nfv_scope_4, "ord");
         // src: HumanEval_66__r6__reference.py:2 | return sum([ord(ch) for ch in s if ch.isupper()])
-        nfv_value * nfv_args_13[] = { nfv_v_12 };
+        nfv_value *nfv_v_13 = nfv_scope_get(ctx, nfv_scope_4, "ch");
         // src: HumanEval_66__r6__reference.py:2 | return sum([ord(ch) for ch in s if ch.isupper()])
-        nfv_value *nfv_v_14 = nfv_call(ctx, nfv_v_11, nfv_args_13, 1, NULL, 0);
+        nfv_value * nfv_args_14[] = { nfv_v_13 };
         // src: HumanEval_66__r6__reference.py:2 | return sum([ord(ch) for ch in s if ch.isupper()])
-        nfv_list_append(ctx, nfv_v_5, nfv_v_14);
+        nfv_value *nfv_v_15 = nfv_call(ctx, nfv_v_12, nfv_args_14, 1, NULL, 0);
+        // src: HumanEval_66__r6__reference.py:2 | return sum([ord(ch) for ch in s if ch.isupper()])
+        nfv_list_append(ctx, nfv_v_5, nfv_v_15);
     }
     // src: HumanEval_66__r6__reference.py:2 | return sum([ord(ch) for ch in s if ch.isupper()])
-    nfv_value * nfv_args_15[] = { nfv_v_5 };
+    nfv_value * nfv_args_16[] = { nfv_v_5 };
     // src: HumanEval_66__r6__reference.py:2 | return sum([ord(ch) for ch in s if ch.isupper()])
-    nfv_value *nfv_v_16 = nfv_call(ctx, nfv_v_2, nfv_args_15, 1, NULL, 0);
+    nfv_value *nfv_v_17 = nfv_call(ctx, nfv_v_2, nfv_args_16, 1, NULL, 0);
     // src: HumanEval_66__r6__reference.py:2 | return sum([ord(ch) for ch in s if ch.isupper()])
-    return nfv_v_16;
+    return nfv_v_17;
     return nfv_none(ctx);
 }
 
@@ -62,16 +64,16 @@ nfv_value *digitSum(nfv_context *ctx, nfv_value *input_s) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "digitSum");
     // src: HumanEval_66__r6__reference.py:1 | def digitSum(s):
-    const char * nfv_args_17[] = { "s" };
+    const char * nfv_args_18[] = { "s" };
     // src: HumanEval_66__r6__reference.py:1 | def digitSum(s):
-    nfv_value *nfv_v_18 = nfv_function(ctx, nfv_digitSum_1, scope, nfv_args_17, 1);
+    nfv_value *nfv_v_19 = nfv_function(ctx, nfv_digitSum_1, scope, nfv_args_18, 1);
     // src: HumanEval_66__r6__reference.py:1 | def digitSum(s):
-    nfv_scope_set(ctx, scope, "digitSum", nfv_v_18);
+    nfv_scope_set(ctx, scope, "digitSum", nfv_v_19);
     // src: HumanEval_66__r6__reference.py:1 | def digitSum(s):
-    nfv_value *nfv_v_19 = nfv_scope_get(ctx, scope, "digitSum");
+    nfv_value *nfv_v_20 = nfv_scope_get(ctx, scope, "digitSum");
     // src: HumanEval_66__r6__reference.py:1 | def digitSum(s):
-    nfv_value * nfv_args_20[] = { input_s };
+    nfv_value * nfv_args_21[] = { input_s };
     // src: HumanEval_66__r6__reference.py:1 | def digitSum(s):
-    nfv_value *nfv_v_21 = nfv_call(ctx, nfv_v_19, nfv_args_20, 1, NULL, 0);
-    return nfv_v_21;
+    nfv_value *nfv_v_22 = nfv_call(ctx, nfv_v_20, nfv_args_21, 1, NULL, 0);
+    return nfv_v_22;
 }

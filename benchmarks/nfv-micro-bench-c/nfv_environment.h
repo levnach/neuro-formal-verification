@@ -55,6 +55,8 @@ nfv_value *nfv_gt(nfv_context *, nfv_value *, nfv_value *);
 nfv_value *nfv_ge(nfv_context *, nfv_value *, nfv_value *);
 nfv_value *nfv_in(nfv_context *, nfv_value *, nfv_value *);
 nfv_value *nfv_notin(nfv_context *, nfv_value *, nfv_value *);
+nfv_value *nfv_is(nfv_context *, nfv_value *, nfv_value *);
+nfv_value *nfv_isnot(nfv_context *, nfv_value *, nfv_value *);
 
 nfv_value *nfv_list(nfv_context *, nfv_value **, size_t);
 nfv_value *nfv_tuple(nfv_context *, nfv_value **, size_t);

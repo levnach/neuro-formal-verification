@@ -82,9 +82,9 @@ static nfv_value *nfv_smallest_change_1(nfv_context *ctx, nfv_scope *scope, nfv_
         // src: HumanEval_73__r2__reference.py:4 | if arr[i] != arr_reversed[i]:
         nfv_value *nfv_v_27 = nfv_getitem(ctx, nfv_v_25, nfv_v_26);
         // src: HumanEval_73__r2__reference.py:4 | if arr[i] != arr_reversed[i]:
-        nfv_value *nfv_v_28 = nfv_bool(ctx, 1);
+        int nfv_truth_28 = 1;
         // src: HumanEval_73__r2__reference.py:4 | if arr[i] != arr_reversed[i]:
-        if (nfv_truth(ctx, nfv_v_28)) {
+        if (nfv_truth_28) {
             // src: HumanEval_73__r2__reference.py:4 | if arr[i] != arr_reversed[i]:
             nfv_value *nfv_v_29 = nfv_scope_get(ctx, scope, "arr_reversed");
             // src: HumanEval_73__r2__reference.py:4 | if arr[i] != arr_reversed[i]:
@@ -92,26 +92,28 @@ static nfv_value *nfv_smallest_change_1(nfv_context *ctx, nfv_scope *scope, nfv_
             // src: HumanEval_73__r2__reference.py:4 | if arr[i] != arr_reversed[i]:
             nfv_value *nfv_v_31 = nfv_getitem(ctx, nfv_v_29, nfv_v_30);
             // src: HumanEval_73__r2__reference.py:4 | if arr[i] != arr_reversed[i]:
-            nfv_v_28 = nfv_ne(ctx, nfv_v_27, nfv_v_31);
+            nfv_value *nfv_v_32 = nfv_ne(ctx, nfv_v_27, nfv_v_31);
+            // src: HumanEval_73__r2__reference.py:4 | if arr[i] != arr_reversed[i]:
+            nfv_truth_28 = nfv_truth(ctx, nfv_v_32);
             // src: HumanEval_73__r2__reference.py:4 | if arr[i] != arr_reversed[i]:
             nfv_v_27 = nfv_v_31;
         }
         // src: HumanEval_73__r2__reference.py:4 | if arr[i] != arr_reversed[i]:
-        if (nfv_truth(ctx, nfv_v_28)) {
+        if (nfv_truth_28) {
             // src: HumanEval_73__r2__reference.py:5 | cnt += 1
-            nfv_value *nfv_v_32 = nfv_scope_get(ctx, scope, "cnt");
+            nfv_value *nfv_v_33 = nfv_scope_get(ctx, scope, "cnt");
             // src: HumanEval_73__r2__reference.py:5 | cnt += 1
-            nfv_value *nfv_v_33 = nfv_integer(ctx, "1");
+            nfv_value *nfv_v_34 = nfv_integer(ctx, "1");
             // src: HumanEval_73__r2__reference.py:5 | cnt += 1
-            nfv_value *nfv_v_34 = nfv_iadd(ctx, nfv_v_32, nfv_v_33);
+            nfv_value *nfv_v_35 = nfv_iadd(ctx, nfv_v_33, nfv_v_34);
             // src: HumanEval_73__r2__reference.py:5 | cnt += 1
-            nfv_scope_set(ctx, scope, "cnt", nfv_v_34);
+            nfv_scope_set(ctx, scope, "cnt", nfv_v_35);
         }
     }
     // src: HumanEval_73__r2__reference.py:6 | return cnt
-    nfv_value *nfv_v_35 = nfv_scope_get(ctx, scope, "cnt");
+    nfv_value *nfv_v_36 = nfv_scope_get(ctx, scope, "cnt");
     // src: HumanEval_73__r2__reference.py:6 | return cnt
-    return nfv_v_35;
+    return nfv_v_36;
     return nfv_none(ctx);
 }
 
@@ -119,16 +121,16 @@ nfv_value *smallest_change(nfv_context *ctx, nfv_value *input_arr) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "smallest_change");
     // src: HumanEval_73__r2__reference.py:1 | def smallest_change(arr):
-    const char * nfv_args_36[] = { "arr" };
+    const char * nfv_args_37[] = { "arr" };
     // src: HumanEval_73__r2__reference.py:1 | def smallest_change(arr):
-    nfv_value *nfv_v_37 = nfv_function(ctx, nfv_smallest_change_1, scope, nfv_args_36, 1);
+    nfv_value *nfv_v_38 = nfv_function(ctx, nfv_smallest_change_1, scope, nfv_args_37, 1);
     // src: HumanEval_73__r2__reference.py:1 | def smallest_change(arr):
-    nfv_scope_set(ctx, scope, "smallest_change", nfv_v_37);
+    nfv_scope_set(ctx, scope, "smallest_change", nfv_v_38);
     // src: HumanEval_73__r2__reference.py:1 | def smallest_change(arr):
-    nfv_value *nfv_v_38 = nfv_scope_get(ctx, scope, "smallest_change");
+    nfv_value *nfv_v_39 = nfv_scope_get(ctx, scope, "smallest_change");
     // src: HumanEval_73__r2__reference.py:1 | def smallest_change(arr):
-    nfv_value * nfv_args_39[] = { input_arr };
+    nfv_value * nfv_args_40[] = { input_arr };
     // src: HumanEval_73__r2__reference.py:1 | def smallest_change(arr):
-    nfv_value *nfv_v_40 = nfv_call(ctx, nfv_v_38, nfv_args_39, 1, NULL, 0);
-    return nfv_v_40;
+    nfv_value *nfv_v_41 = nfv_call(ctx, nfv_v_39, nfv_args_40, 1, NULL, 0);
+    return nfv_v_41;
 }

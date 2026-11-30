@@ -47,104 +47,110 @@ static nfv_value *nfv_fizz_buzz_1(nfv_context *ctx, nfv_scope *scope, nfv_value 
         // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
         nfv_value *nfv_v_12 = nfv_mod(ctx, nfv_v_10, nfv_v_11);
         // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
-        nfv_value *nfv_v_13 = nfv_bool(ctx, 1);
+        int nfv_truth_13 = 1;
         // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
-        if (nfv_truth(ctx, nfv_v_13)) {
+        if (nfv_truth_13) {
             // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
             nfv_value *nfv_v_14 = nfv_integer(ctx, "0");
             // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
-            nfv_v_13 = nfv_eq(ctx, nfv_v_12, nfv_v_14);
+            nfv_value *nfv_v_15 = nfv_eq(ctx, nfv_v_12, nfv_v_14);
+            // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
+            nfv_truth_13 = nfv_truth(ctx, nfv_v_15);
             // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
             nfv_v_12 = nfv_v_14;
         }
         // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
-        nfv_value *nfv_v_15 = nfv_v_13;
+        int nfv_truth_16 = nfv_truth_13;
         // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
-        if (!nfv_truth(ctx, nfv_v_15)) {
+        if (!nfv_truth_16) {
             // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
-            nfv_value *nfv_v_16 = nfv_scope_get(ctx, nfv_scope_6, "i");
+            nfv_value *nfv_v_17 = nfv_scope_get(ctx, nfv_scope_6, "i");
             // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
-            nfv_value *nfv_v_17 = nfv_integer(ctx, "13");
+            nfv_value *nfv_v_18 = nfv_integer(ctx, "13");
             // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
-            nfv_value *nfv_v_18 = nfv_mod(ctx, nfv_v_16, nfv_v_17);
+            nfv_value *nfv_v_19 = nfv_mod(ctx, nfv_v_17, nfv_v_18);
             // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
-            nfv_value *nfv_v_19 = nfv_bool(ctx, 1);
+            int nfv_truth_20 = 1;
             // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
-            if (nfv_truth(ctx, nfv_v_19)) {
+            if (nfv_truth_20) {
                 // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
-                nfv_value *nfv_v_20 = nfv_integer(ctx, "0");
+                nfv_value *nfv_v_21 = nfv_integer(ctx, "0");
                 // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
-                nfv_v_19 = nfv_eq(ctx, nfv_v_18, nfv_v_20);
+                nfv_value *nfv_v_22 = nfv_eq(ctx, nfv_v_19, nfv_v_21);
                 // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
-                nfv_v_18 = nfv_v_20;
+                nfv_truth_20 = nfv_truth(ctx, nfv_v_22);
+                // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
+                nfv_v_19 = nfv_v_21;
             }
             // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
-            nfv_v_15 = nfv_v_19;
+            nfv_truth_16 = nfv_truth_20;
         }
         // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
-        if (!nfv_truth(ctx, nfv_v_15)) continue;
+        if (!nfv_truth_16) continue;
         // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
-        nfv_value *nfv_v_21 = nfv_scope_get(ctx, nfv_scope_6, "i");
+        nfv_value *nfv_v_23 = nfv_scope_get(ctx, nfv_scope_6, "i");
         // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
-        nfv_list_append(ctx, nfv_v_7, nfv_v_21);
+        nfv_list_append(ctx, nfv_v_7, nfv_v_23);
     }
     // src: HumanEval_36__r0__mutant.py:2 | nums = [i for i in range(n) if i % 11 == 0 or i % 13 == 0]
     nfv_scope_set(ctx, scope, "nums", nfv_v_7);
     // src: HumanEval_36__r0__mutant.py:3 | count = 0
-    nfv_value *nfv_v_22 = nfv_integer(ctx, "0");
+    nfv_value *nfv_v_24 = nfv_integer(ctx, "0");
     // src: HumanEval_36__r0__mutant.py:3 | count = 0
-    nfv_scope_set(ctx, scope, "count", nfv_v_22);
+    nfv_scope_set(ctx, scope, "count", nfv_v_24);
     // src: HumanEval_36__r0__mutant.py:4 | for num in nums:
-    nfv_value *nfv_v_23 = nfv_scope_get(ctx, scope, "nums");
+    nfv_value *nfv_v_25 = nfv_scope_get(ctx, scope, "nums");
     // src: HumanEval_36__r0__mutant.py:4 | for num in nums:
-    nfv_value *nfv_v_24 = nfv_iter(ctx, nfv_v_23);
+    nfv_value *nfv_v_26 = nfv_iter(ctx, nfv_v_25);
     // src: HumanEval_36__r0__mutant.py:4 | for num in nums:
     while (1) {
         // src: HumanEval_36__r0__mutant.py:4 | for num in nums:
-        nfv_value *nfv_v_25 = nfv_next(ctx, nfv_v_24);
+        nfv_value *nfv_v_27 = nfv_next(ctx, nfv_v_26);
         // src: HumanEval_36__r0__mutant.py:4 | for num in nums:
-        if (nfv_v_25 == NULL) break;
+        if (nfv_v_27 == NULL) break;
         // src: HumanEval_36__r0__mutant.py:4 | for num in nums:
-        nfv_scope_set(ctx, scope, "num", nfv_v_25);
+        nfv_scope_set(ctx, scope, "num", nfv_v_27);
         // src: HumanEval_36__r0__mutant.py:5 | if '7' in str(num):
-        nfv_value *nfv_v_26 = nfv_string(ctx, "7", 1);
+        nfv_value *nfv_v_28 = nfv_string(ctx, "7", 1);
         // src: HumanEval_36__r0__mutant.py:5 | if '7' in str(num):
-        nfv_value *nfv_v_27 = nfv_bool(ctx, 1);
+        int nfv_truth_29 = 1;
         // src: HumanEval_36__r0__mutant.py:5 | if '7' in str(num):
-        if (nfv_truth(ctx, nfv_v_27)) {
+        if (nfv_truth_29) {
             // src: HumanEval_36__r0__mutant.py:5 | if '7' in str(num):
-            nfv_value *nfv_v_28 = nfv_scope_get(ctx, scope, "str");
+            nfv_value *nfv_v_30 = nfv_scope_get(ctx, scope, "str");
             // src: HumanEval_36__r0__mutant.py:5 | if '7' in str(num):
-            nfv_value *nfv_v_29 = nfv_scope_get(ctx, scope, "num");
+            nfv_value *nfv_v_31 = nfv_scope_get(ctx, scope, "num");
             // src: HumanEval_36__r0__mutant.py:5 | if '7' in str(num):
-            nfv_value * nfv_args_30[] = { nfv_v_29 };
+            nfv_value * nfv_args_32[] = { nfv_v_31 };
             // src: HumanEval_36__r0__mutant.py:5 | if '7' in str(num):
-            nfv_value *nfv_v_31 = nfv_call(ctx, nfv_v_28, nfv_args_30, 1, NULL, 0);
+            nfv_value *nfv_v_33 = nfv_call(ctx, nfv_v_30, nfv_args_32, 1, NULL, 0);
             // src: HumanEval_36__r0__mutant.py:5 | if '7' in str(num):
-            nfv_v_27 = nfv_in(ctx, nfv_v_26, nfv_v_31);
+            nfv_value *nfv_v_34 = nfv_in(ctx, nfv_v_28, nfv_v_33);
             // src: HumanEval_36__r0__mutant.py:5 | if '7' in str(num):
-            nfv_v_26 = nfv_v_31;
+            nfv_truth_29 = nfv_truth(ctx, nfv_v_34);
+            // src: HumanEval_36__r0__mutant.py:5 | if '7' in str(num):
+            nfv_v_28 = nfv_v_33;
         }
         // src: HumanEval_36__r0__mutant.py:5 | if '7' in str(num):
-        if (nfv_truth(ctx, nfv_v_27)) {
+        if (nfv_truth_29) {
             // src: HumanEval_36__r0__mutant.py:6 | count += 1
-            nfv_value *nfv_v_32 = nfv_scope_get(ctx, scope, "count");
+            nfv_value *nfv_v_35 = nfv_scope_get(ctx, scope, "count");
             // src: HumanEval_36__r0__mutant.py:6 | count += 1
-            nfv_value *nfv_v_33 = nfv_integer(ctx, "1");
+            nfv_value *nfv_v_36 = nfv_integer(ctx, "1");
             // src: HumanEval_36__r0__mutant.py:6 | count += 1
-            nfv_value *nfv_v_34 = nfv_iadd(ctx, nfv_v_32, nfv_v_33);
+            nfv_value *nfv_v_37 = nfv_iadd(ctx, nfv_v_35, nfv_v_36);
             // src: HumanEval_36__r0__mutant.py:6 | count += 1
-            nfv_scope_set(ctx, scope, "count", nfv_v_34);
+            nfv_scope_set(ctx, scope, "count", nfv_v_37);
         }
     }
     // src: HumanEval_36__r0__mutant.py:7 | return count - 1
-    nfv_value *nfv_v_35 = nfv_scope_get(ctx, scope, "count");
+    nfv_value *nfv_v_38 = nfv_scope_get(ctx, scope, "count");
     // src: HumanEval_36__r0__mutant.py:7 | return count - 1
-    nfv_value *nfv_v_36 = nfv_integer(ctx, "1");
+    nfv_value *nfv_v_39 = nfv_integer(ctx, "1");
     // src: HumanEval_36__r0__mutant.py:7 | return count - 1
-    nfv_value *nfv_v_37 = nfv_sub(ctx, nfv_v_35, nfv_v_36);
+    nfv_value *nfv_v_40 = nfv_sub(ctx, nfv_v_38, nfv_v_39);
     // src: HumanEval_36__r0__mutant.py:7 | return count - 1
-    return nfv_v_37;
+    return nfv_v_40;
     return nfv_none(ctx);
 }
 
@@ -152,16 +158,16 @@ nfv_value *fizz_buzz(nfv_context *ctx, nfv_value *input_n) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "fizz_buzz");
     // src: HumanEval_36__r0__mutant.py:1 | def fizz_buzz(n: int):
-    const char * nfv_args_38[] = { "n" };
+    const char * nfv_args_41[] = { "n" };
     // src: HumanEval_36__r0__mutant.py:1 | def fizz_buzz(n: int):
-    nfv_value *nfv_v_39 = nfv_function(ctx, nfv_fizz_buzz_1, scope, nfv_args_38, 1);
+    nfv_value *nfv_v_42 = nfv_function(ctx, nfv_fizz_buzz_1, scope, nfv_args_41, 1);
     // src: HumanEval_36__r0__mutant.py:1 | def fizz_buzz(n: int):
-    nfv_scope_set(ctx, scope, "fizz_buzz", nfv_v_39);
+    nfv_scope_set(ctx, scope, "fizz_buzz", nfv_v_42);
     // src: HumanEval_36__r0__mutant.py:1 | def fizz_buzz(n: int):
-    nfv_value *nfv_v_40 = nfv_scope_get(ctx, scope, "fizz_buzz");
+    nfv_value *nfv_v_43 = nfv_scope_get(ctx, scope, "fizz_buzz");
     // src: HumanEval_36__r0__mutant.py:1 | def fizz_buzz(n: int):
-    nfv_value * nfv_args_41[] = { input_n };
+    nfv_value * nfv_args_44[] = { input_n };
     // src: HumanEval_36__r0__mutant.py:1 | def fizz_buzz(n: int):
-    nfv_value *nfv_v_42 = nfv_call(ctx, nfv_v_40, nfv_args_41, 1, NULL, 0);
-    return nfv_v_42;
+    nfv_value *nfv_v_45 = nfv_call(ctx, nfv_v_43, nfv_args_44, 1, NULL, 0);
+    return nfv_v_45;
 }

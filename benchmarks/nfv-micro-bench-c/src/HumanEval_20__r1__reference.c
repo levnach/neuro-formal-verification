@@ -102,38 +102,40 @@ static nfv_value *nfv_find_closest_elements_1(nfv_context *ctx, nfv_scope *scope
         // src: HumanEval_20__r1__reference.py:9 | if diff < min_diff:
         nfv_value *nfv_v_33 = nfv_scope_get(ctx, scope, "diff");
         // src: HumanEval_20__r1__reference.py:9 | if diff < min_diff:
-        nfv_value *nfv_v_34 = nfv_bool(ctx, 1);
+        int nfv_truth_34 = 1;
         // src: HumanEval_20__r1__reference.py:9 | if diff < min_diff:
-        if (nfv_truth(ctx, nfv_v_34)) {
+        if (nfv_truth_34) {
             // src: HumanEval_20__r1__reference.py:9 | if diff < min_diff:
             nfv_value *nfv_v_35 = nfv_scope_get(ctx, scope, "min_diff");
             // src: HumanEval_20__r1__reference.py:9 | if diff < min_diff:
-            nfv_v_34 = nfv_lt(ctx, nfv_v_33, nfv_v_35);
+            nfv_value *nfv_v_36 = nfv_lt(ctx, nfv_v_33, nfv_v_35);
+            // src: HumanEval_20__r1__reference.py:9 | if diff < min_diff:
+            nfv_truth_34 = nfv_truth(ctx, nfv_v_36);
             // src: HumanEval_20__r1__reference.py:9 | if diff < min_diff:
             nfv_v_33 = nfv_v_35;
         }
         // src: HumanEval_20__r1__reference.py:9 | if diff < min_diff:
-        if (nfv_truth(ctx, nfv_v_34)) {
+        if (nfv_truth_34) {
             // src: HumanEval_20__r1__reference.py:10 | min_diff = diff
-            nfv_value *nfv_v_36 = nfv_scope_get(ctx, scope, "diff");
+            nfv_value *nfv_v_37 = nfv_scope_get(ctx, scope, "diff");
             // src: HumanEval_20__r1__reference.py:10 | min_diff = diff
-            nfv_scope_set(ctx, scope, "min_diff", nfv_v_36);
+            nfv_scope_set(ctx, scope, "min_diff", nfv_v_37);
             // src: HumanEval_20__r1__reference.py:11 | min_pair = (l, r)
-            nfv_value *nfv_v_37 = nfv_scope_get(ctx, scope, "l");
+            nfv_value *nfv_v_38 = nfv_scope_get(ctx, scope, "l");
             // src: HumanEval_20__r1__reference.py:11 | min_pair = (l, r)
-            nfv_value *nfv_v_38 = nfv_scope_get(ctx, scope, "r");
+            nfv_value *nfv_v_39 = nfv_scope_get(ctx, scope, "r");
             // src: HumanEval_20__r1__reference.py:11 | min_pair = (l, r)
-            nfv_value * nfv_args_39[] = { nfv_v_37, nfv_v_38 };
+            nfv_value * nfv_args_40[] = { nfv_v_38, nfv_v_39 };
             // src: HumanEval_20__r1__reference.py:11 | min_pair = (l, r)
-            nfv_value *nfv_v_40 = nfv_tuple(ctx, nfv_args_39, 2);
+            nfv_value *nfv_v_41 = nfv_tuple(ctx, nfv_args_40, 2);
             // src: HumanEval_20__r1__reference.py:11 | min_pair = (l, r)
-            nfv_scope_set(ctx, scope, "min_pair", nfv_v_40);
+            nfv_scope_set(ctx, scope, "min_pair", nfv_v_41);
         }
     }
     // src: HumanEval_20__r1__reference.py:12 | return min_pair
-    nfv_value *nfv_v_41 = nfv_scope_get(ctx, scope, "min_pair");
+    nfv_value *nfv_v_42 = nfv_scope_get(ctx, scope, "min_pair");
     // src: HumanEval_20__r1__reference.py:12 | return min_pair
-    return nfv_v_41;
+    return nfv_v_42;
     return nfv_none(ctx);
 }
 
@@ -141,16 +143,16 @@ nfv_value *find_closest_elements(nfv_context *ctx, nfv_value *input_numbers) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "find_closest_elements");
     // src: HumanEval_20__r1__reference.py:3 | def find_closest_elements(numbers: List[float]) -> Tuple[float, float]:
-    const char * nfv_args_42[] = { "numbers" };
+    const char * nfv_args_43[] = { "numbers" };
     // src: HumanEval_20__r1__reference.py:3 | def find_closest_elements(numbers: List[float]) -> Tuple[float, float]:
-    nfv_value *nfv_v_43 = nfv_function(ctx, nfv_find_closest_elements_1, scope, nfv_args_42, 1);
+    nfv_value *nfv_v_44 = nfv_function(ctx, nfv_find_closest_elements_1, scope, nfv_args_43, 1);
     // src: HumanEval_20__r1__reference.py:3 | def find_closest_elements(numbers: List[float]) -> Tuple[float, float]:
-    nfv_scope_set(ctx, scope, "find_closest_elements", nfv_v_43);
+    nfv_scope_set(ctx, scope, "find_closest_elements", nfv_v_44);
     // src: HumanEval_20__r1__reference.py:3 | def find_closest_elements(numbers: List[float]) -> Tuple[float, float]:
-    nfv_value *nfv_v_44 = nfv_scope_get(ctx, scope, "find_closest_elements");
+    nfv_value *nfv_v_45 = nfv_scope_get(ctx, scope, "find_closest_elements");
     // src: HumanEval_20__r1__reference.py:3 | def find_closest_elements(numbers: List[float]) -> Tuple[float, float]:
-    nfv_value * nfv_args_45[] = { input_numbers };
+    nfv_value * nfv_args_46[] = { input_numbers };
     // src: HumanEval_20__r1__reference.py:3 | def find_closest_elements(numbers: List[float]) -> Tuple[float, float]:
-    nfv_value *nfv_v_46 = nfv_call(ctx, nfv_v_44, nfv_args_45, 1, NULL, 0);
-    return nfv_v_46;
+    nfv_value *nfv_v_47 = nfv_call(ctx, nfv_v_45, nfv_args_46, 1, NULL, 0);
+    return nfv_v_47;
 }

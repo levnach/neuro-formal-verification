@@ -64,9 +64,9 @@ static nfv_value *nfv_intersperse_1(nfv_context *ctx, nfv_scope *scope, nfv_valu
         // src: HumanEval_5__r0__reference.py:7 | if i != len(numbers) - 1:
         nfv_value *nfv_v_19 = nfv_scope_get(ctx, scope, "i");
         // src: HumanEval_5__r0__reference.py:7 | if i != len(numbers) - 1:
-        nfv_value *nfv_v_20 = nfv_bool(ctx, 1);
+        int nfv_truth_20 = 1;
         // src: HumanEval_5__r0__reference.py:7 | if i != len(numbers) - 1:
-        if (nfv_truth(ctx, nfv_v_20)) {
+        if (nfv_truth_20) {
             // src: HumanEval_5__r0__reference.py:7 | if i != len(numbers) - 1:
             nfv_value *nfv_v_21 = nfv_scope_get(ctx, scope, "len");
             // src: HumanEval_5__r0__reference.py:7 | if i != len(numbers) - 1:
@@ -80,28 +80,30 @@ static nfv_value *nfv_intersperse_1(nfv_context *ctx, nfv_scope *scope, nfv_valu
             // src: HumanEval_5__r0__reference.py:7 | if i != len(numbers) - 1:
             nfv_value *nfv_v_26 = nfv_sub(ctx, nfv_v_24, nfv_v_25);
             // src: HumanEval_5__r0__reference.py:7 | if i != len(numbers) - 1:
-            nfv_v_20 = nfv_ne(ctx, nfv_v_19, nfv_v_26);
+            nfv_value *nfv_v_27 = nfv_ne(ctx, nfv_v_19, nfv_v_26);
+            // src: HumanEval_5__r0__reference.py:7 | if i != len(numbers) - 1:
+            nfv_truth_20 = nfv_truth(ctx, nfv_v_27);
             // src: HumanEval_5__r0__reference.py:7 | if i != len(numbers) - 1:
             nfv_v_19 = nfv_v_26;
         }
         // src: HumanEval_5__r0__reference.py:7 | if i != len(numbers) - 1:
-        if (nfv_truth(ctx, nfv_v_20)) {
+        if (nfv_truth_20) {
             // src: HumanEval_5__r0__reference.py:8 | res.append(delimeter)
-            nfv_value *nfv_v_27 = nfv_scope_get(ctx, scope, "res");
+            nfv_value *nfv_v_28 = nfv_scope_get(ctx, scope, "res");
             // src: HumanEval_5__r0__reference.py:8 | res.append(delimeter)
-            nfv_value *nfv_v_28 = nfv_getattr(ctx, nfv_v_27, "append");
+            nfv_value *nfv_v_29 = nfv_getattr(ctx, nfv_v_28, "append");
             // src: HumanEval_5__r0__reference.py:8 | res.append(delimeter)
-            nfv_value *nfv_v_29 = nfv_scope_get(ctx, scope, "delimeter");
+            nfv_value *nfv_v_30 = nfv_scope_get(ctx, scope, "delimeter");
             // src: HumanEval_5__r0__reference.py:8 | res.append(delimeter)
-            nfv_value * nfv_args_30[] = { nfv_v_29 };
+            nfv_value * nfv_args_31[] = { nfv_v_30 };
             // src: HumanEval_5__r0__reference.py:8 | res.append(delimeter)
-            nfv_value *nfv_v_31 = nfv_call(ctx, nfv_v_28, nfv_args_30, 1, NULL, 0);
+            nfv_value *nfv_v_32 = nfv_call(ctx, nfv_v_29, nfv_args_31, 1, NULL, 0);
         }
     }
     // src: HumanEval_5__r0__reference.py:9 | return res
-    nfv_value *nfv_v_32 = nfv_scope_get(ctx, scope, "res");
+    nfv_value *nfv_v_33 = nfv_scope_get(ctx, scope, "res");
     // src: HumanEval_5__r0__reference.py:9 | return res
-    return nfv_v_32;
+    return nfv_v_33;
     return nfv_none(ctx);
 }
 
@@ -109,16 +111,16 @@ nfv_value *intersperse(nfv_context *ctx, nfv_value *input_numbers, nfv_value *in
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "intersperse");
     // src: HumanEval_5__r0__reference.py:3 | def intersperse(numbers: List[int], delimeter: int) -> List[int]:
-    const char * nfv_args_33[] = { "numbers", "delimeter" };
+    const char * nfv_args_34[] = { "numbers", "delimeter" };
     // src: HumanEval_5__r0__reference.py:3 | def intersperse(numbers: List[int], delimeter: int) -> List[int]:
-    nfv_value *nfv_v_34 = nfv_function(ctx, nfv_intersperse_1, scope, nfv_args_33, 2);
+    nfv_value *nfv_v_35 = nfv_function(ctx, nfv_intersperse_1, scope, nfv_args_34, 2);
     // src: HumanEval_5__r0__reference.py:3 | def intersperse(numbers: List[int], delimeter: int) -> List[int]:
-    nfv_scope_set(ctx, scope, "intersperse", nfv_v_34);
+    nfv_scope_set(ctx, scope, "intersperse", nfv_v_35);
     // src: HumanEval_5__r0__reference.py:3 | def intersperse(numbers: List[int], delimeter: int) -> List[int]:
-    nfv_value *nfv_v_35 = nfv_scope_get(ctx, scope, "intersperse");
+    nfv_value *nfv_v_36 = nfv_scope_get(ctx, scope, "intersperse");
     // src: HumanEval_5__r0__reference.py:3 | def intersperse(numbers: List[int], delimeter: int) -> List[int]:
-    nfv_value * nfv_args_36[] = { input_numbers, input_delimeter };
+    nfv_value * nfv_args_37[] = { input_numbers, input_delimeter };
     // src: HumanEval_5__r0__reference.py:3 | def intersperse(numbers: List[int], delimeter: int) -> List[int]:
-    nfv_value *nfv_v_37 = nfv_call(ctx, nfv_v_35, nfv_args_36, 2, NULL, 0);
-    return nfv_v_37;
+    nfv_value *nfv_v_38 = nfv_call(ctx, nfv_v_36, nfv_args_37, 2, NULL, 0);
+    return nfv_v_38;
 }

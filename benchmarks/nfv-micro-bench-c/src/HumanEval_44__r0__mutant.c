@@ -99,53 +99,55 @@ static nfv_value *nfv_change_base_1(nfv_context *ctx, nfv_scope *scope, nfv_valu
         // src: HumanEval_44__r0__mutant.py:7 | while base_10_num > 0:
         nfv_value *nfv_v_29 = nfv_scope_get(ctx, scope, "base_10_num");
         // src: HumanEval_44__r0__mutant.py:7 | while base_10_num > 0:
-        nfv_value *nfv_v_30 = nfv_bool(ctx, 1);
+        int nfv_truth_30 = 1;
         // src: HumanEval_44__r0__mutant.py:7 | while base_10_num > 0:
-        if (nfv_truth(ctx, nfv_v_30)) {
+        if (nfv_truth_30) {
             // src: HumanEval_44__r0__mutant.py:7 | while base_10_num > 0:
             nfv_value *nfv_v_31 = nfv_integer(ctx, "0");
             // src: HumanEval_44__r0__mutant.py:7 | while base_10_num > 0:
-            nfv_v_30 = nfv_gt(ctx, nfv_v_29, nfv_v_31);
+            nfv_value *nfv_v_32 = nfv_gt(ctx, nfv_v_29, nfv_v_31);
+            // src: HumanEval_44__r0__mutant.py:7 | while base_10_num > 0:
+            nfv_truth_30 = nfv_truth(ctx, nfv_v_32);
             // src: HumanEval_44__r0__mutant.py:7 | while base_10_num > 0:
             nfv_v_29 = nfv_v_31;
         }
         // src: HumanEval_44__r0__mutant.py:7 | while base_10_num > 0:
-        if (!nfv_truth(ctx, nfv_v_30)) break;
+        if (!nfv_truth_30) break;
         // src: HumanEval_44__r0__mutant.py:8 | remainder = base_10_num % base
-        nfv_value *nfv_v_32 = nfv_scope_get(ctx, scope, "base_10_num");
+        nfv_value *nfv_v_33 = nfv_scope_get(ctx, scope, "base_10_num");
         // src: HumanEval_44__r0__mutant.py:8 | remainder = base_10_num % base
-        nfv_value *nfv_v_33 = nfv_scope_get(ctx, scope, "base");
+        nfv_value *nfv_v_34 = nfv_scope_get(ctx, scope, "base");
         // src: HumanEval_44__r0__mutant.py:8 | remainder = base_10_num % base
-        nfv_value *nfv_v_34 = nfv_mod(ctx, nfv_v_32, nfv_v_33);
+        nfv_value *nfv_v_35 = nfv_mod(ctx, nfv_v_33, nfv_v_34);
         // src: HumanEval_44__r0__mutant.py:8 | remainder = base_10_num % base
-        nfv_scope_set(ctx, scope, "remainder", nfv_v_34);
+        nfv_scope_set(ctx, scope, "remainder", nfv_v_35);
         // src: HumanEval_44__r0__mutant.py:9 | new_base_num = str(remainder) + new_base_num
-        nfv_value *nfv_v_35 = nfv_scope_get(ctx, scope, "str");
+        nfv_value *nfv_v_36 = nfv_scope_get(ctx, scope, "str");
         // src: HumanEval_44__r0__mutant.py:9 | new_base_num = str(remainder) + new_base_num
-        nfv_value *nfv_v_36 = nfv_scope_get(ctx, scope, "remainder");
+        nfv_value *nfv_v_37 = nfv_scope_get(ctx, scope, "remainder");
         // src: HumanEval_44__r0__mutant.py:9 | new_base_num = str(remainder) + new_base_num
-        nfv_value * nfv_args_37[] = { nfv_v_36 };
+        nfv_value * nfv_args_38[] = { nfv_v_37 };
         // src: HumanEval_44__r0__mutant.py:9 | new_base_num = str(remainder) + new_base_num
-        nfv_value *nfv_v_38 = nfv_call(ctx, nfv_v_35, nfv_args_37, 1, NULL, 0);
+        nfv_value *nfv_v_39 = nfv_call(ctx, nfv_v_36, nfv_args_38, 1, NULL, 0);
         // src: HumanEval_44__r0__mutant.py:9 | new_base_num = str(remainder) + new_base_num
-        nfv_value *nfv_v_39 = nfv_scope_get(ctx, scope, "new_base_num");
+        nfv_value *nfv_v_40 = nfv_scope_get(ctx, scope, "new_base_num");
         // src: HumanEval_44__r0__mutant.py:9 | new_base_num = str(remainder) + new_base_num
-        nfv_value *nfv_v_40 = nfv_add(ctx, nfv_v_38, nfv_v_39);
+        nfv_value *nfv_v_41 = nfv_add(ctx, nfv_v_39, nfv_v_40);
         // src: HumanEval_44__r0__mutant.py:9 | new_base_num = str(remainder) + new_base_num
-        nfv_scope_set(ctx, scope, "new_base_num", nfv_v_40);
+        nfv_scope_set(ctx, scope, "new_base_num", nfv_v_41);
         // src: HumanEval_44__r0__mutant.py:10 | base_10_num //= base
-        nfv_value *nfv_v_41 = nfv_scope_get(ctx, scope, "base_10_num");
+        nfv_value *nfv_v_42 = nfv_scope_get(ctx, scope, "base_10_num");
         // src: HumanEval_44__r0__mutant.py:10 | base_10_num //= base
-        nfv_value *nfv_v_42 = nfv_scope_get(ctx, scope, "base");
+        nfv_value *nfv_v_43 = nfv_scope_get(ctx, scope, "base");
         // src: HumanEval_44__r0__mutant.py:10 | base_10_num //= base
-        nfv_value *nfv_v_43 = nfv_ifloordiv(ctx, nfv_v_41, nfv_v_42);
+        nfv_value *nfv_v_44 = nfv_ifloordiv(ctx, nfv_v_42, nfv_v_43);
         // src: HumanEval_44__r0__mutant.py:10 | base_10_num //= base
-        nfv_scope_set(ctx, scope, "base_10_num", nfv_v_43);
+        nfv_scope_set(ctx, scope, "base_10_num", nfv_v_44);
     }
     // src: HumanEval_44__r0__mutant.py:11 | return new_base_num
-    nfv_value *nfv_v_44 = nfv_scope_get(ctx, scope, "new_base_num");
+    nfv_value *nfv_v_45 = nfv_scope_get(ctx, scope, "new_base_num");
     // src: HumanEval_44__r0__mutant.py:11 | return new_base_num
-    return nfv_v_44;
+    return nfv_v_45;
     return nfv_none(ctx);
 }
 
@@ -153,16 +155,16 @@ nfv_value *change_base(nfv_context *ctx, nfv_value *input_x, nfv_value *input_ba
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "change_base");
     // src: HumanEval_44__r0__mutant.py:1 | def change_base(x: int, base: int):
-    const char * nfv_args_45[] = { "x", "base" };
+    const char * nfv_args_46[] = { "x", "base" };
     // src: HumanEval_44__r0__mutant.py:1 | def change_base(x: int, base: int):
-    nfv_value *nfv_v_46 = nfv_function(ctx, nfv_change_base_1, scope, nfv_args_45, 2);
+    nfv_value *nfv_v_47 = nfv_function(ctx, nfv_change_base_1, scope, nfv_args_46, 2);
     // src: HumanEval_44__r0__mutant.py:1 | def change_base(x: int, base: int):
-    nfv_scope_set(ctx, scope, "change_base", nfv_v_46);
+    nfv_scope_set(ctx, scope, "change_base", nfv_v_47);
     // src: HumanEval_44__r0__mutant.py:1 | def change_base(x: int, base: int):
-    nfv_value *nfv_v_47 = nfv_scope_get(ctx, scope, "change_base");
+    nfv_value *nfv_v_48 = nfv_scope_get(ctx, scope, "change_base");
     // src: HumanEval_44__r0__mutant.py:1 | def change_base(x: int, base: int):
-    nfv_value * nfv_args_48[] = { input_x, input_base };
+    nfv_value * nfv_args_49[] = { input_x, input_base };
     // src: HumanEval_44__r0__mutant.py:1 | def change_base(x: int, base: int):
-    nfv_value *nfv_v_49 = nfv_call(ctx, nfv_v_47, nfv_args_48, 2, NULL, 0);
-    return nfv_v_49;
+    nfv_value *nfv_v_50 = nfv_call(ctx, nfv_v_48, nfv_args_49, 2, NULL, 0);
+    return nfv_v_50;
 }

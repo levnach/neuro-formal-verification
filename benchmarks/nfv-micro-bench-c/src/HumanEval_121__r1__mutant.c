@@ -58,36 +58,38 @@ static nfv_value *nfv_solution_1(nfv_context *ctx, nfv_scope *scope, nfv_value *
         // src: HumanEval_121__r1__mutant.py:4 | if lst[i] % 2 != 0:
         nfv_value *nfv_v_18 = nfv_mod(ctx, nfv_v_16, nfv_v_17);
         // src: HumanEval_121__r1__mutant.py:4 | if lst[i] % 2 != 0:
-        nfv_value *nfv_v_19 = nfv_bool(ctx, 1);
+        int nfv_truth_19 = 1;
         // src: HumanEval_121__r1__mutant.py:4 | if lst[i] % 2 != 0:
-        if (nfv_truth(ctx, nfv_v_19)) {
+        if (nfv_truth_19) {
             // src: HumanEval_121__r1__mutant.py:4 | if lst[i] % 2 != 0:
             nfv_value *nfv_v_20 = nfv_integer(ctx, "0");
             // src: HumanEval_121__r1__mutant.py:4 | if lst[i] % 2 != 0:
-            nfv_v_19 = nfv_ne(ctx, nfv_v_18, nfv_v_20);
+            nfv_value *nfv_v_21 = nfv_ne(ctx, nfv_v_18, nfv_v_20);
+            // src: HumanEval_121__r1__mutant.py:4 | if lst[i] % 2 != 0:
+            nfv_truth_19 = nfv_truth(ctx, nfv_v_21);
             // src: HumanEval_121__r1__mutant.py:4 | if lst[i] % 2 != 0:
             nfv_v_18 = nfv_v_20;
         }
         // src: HumanEval_121__r1__mutant.py:4 | if lst[i] % 2 != 0:
-        if (nfv_truth(ctx, nfv_v_19)) {
+        if (nfv_truth_19) {
             // src: HumanEval_121__r1__mutant.py:5 | sum_of_odds += lst[i]
-            nfv_value *nfv_v_21 = nfv_scope_get(ctx, scope, "sum_of_odds");
+            nfv_value *nfv_v_22 = nfv_scope_get(ctx, scope, "sum_of_odds");
             // src: HumanEval_121__r1__mutant.py:5 | sum_of_odds += lst[i]
-            nfv_value *nfv_v_22 = nfv_scope_get(ctx, scope, "lst");
+            nfv_value *nfv_v_23 = nfv_scope_get(ctx, scope, "lst");
             // src: HumanEval_121__r1__mutant.py:5 | sum_of_odds += lst[i]
-            nfv_value *nfv_v_23 = nfv_scope_get(ctx, scope, "i");
+            nfv_value *nfv_v_24 = nfv_scope_get(ctx, scope, "i");
             // src: HumanEval_121__r1__mutant.py:5 | sum_of_odds += lst[i]
-            nfv_value *nfv_v_24 = nfv_getitem(ctx, nfv_v_22, nfv_v_23);
+            nfv_value *nfv_v_25 = nfv_getitem(ctx, nfv_v_23, nfv_v_24);
             // src: HumanEval_121__r1__mutant.py:5 | sum_of_odds += lst[i]
-            nfv_value *nfv_v_25 = nfv_iadd(ctx, nfv_v_21, nfv_v_24);
+            nfv_value *nfv_v_26 = nfv_iadd(ctx, nfv_v_22, nfv_v_25);
             // src: HumanEval_121__r1__mutant.py:5 | sum_of_odds += lst[i]
-            nfv_scope_set(ctx, scope, "sum_of_odds", nfv_v_25);
+            nfv_scope_set(ctx, scope, "sum_of_odds", nfv_v_26);
         }
     }
     // src: HumanEval_121__r1__mutant.py:6 | return sum_of_odds
-    nfv_value *nfv_v_26 = nfv_scope_get(ctx, scope, "sum_of_odds");
+    nfv_value *nfv_v_27 = nfv_scope_get(ctx, scope, "sum_of_odds");
     // src: HumanEval_121__r1__mutant.py:6 | return sum_of_odds
-    return nfv_v_26;
+    return nfv_v_27;
     return nfv_none(ctx);
 }
 
@@ -95,16 +97,16 @@ nfv_value *solution(nfv_context *ctx, nfv_value *input_lst) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "solution");
     // src: HumanEval_121__r1__mutant.py:1 | def solution(lst):
-    const char * nfv_args_27[] = { "lst" };
+    const char * nfv_args_28[] = { "lst" };
     // src: HumanEval_121__r1__mutant.py:1 | def solution(lst):
-    nfv_value *nfv_v_28 = nfv_function(ctx, nfv_solution_1, scope, nfv_args_27, 1);
+    nfv_value *nfv_v_29 = nfv_function(ctx, nfv_solution_1, scope, nfv_args_28, 1);
     // src: HumanEval_121__r1__mutant.py:1 | def solution(lst):
-    nfv_scope_set(ctx, scope, "solution", nfv_v_28);
+    nfv_scope_set(ctx, scope, "solution", nfv_v_29);
     // src: HumanEval_121__r1__mutant.py:1 | def solution(lst):
-    nfv_value *nfv_v_29 = nfv_scope_get(ctx, scope, "solution");
+    nfv_value *nfv_v_30 = nfv_scope_get(ctx, scope, "solution");
     // src: HumanEval_121__r1__mutant.py:1 | def solution(lst):
-    nfv_value * nfv_args_30[] = { input_lst };
+    nfv_value * nfv_args_31[] = { input_lst };
     // src: HumanEval_121__r1__mutant.py:1 | def solution(lst):
-    nfv_value *nfv_v_31 = nfv_call(ctx, nfv_v_29, nfv_args_30, 1, NULL, 0);
-    return nfv_v_31;
+    nfv_value *nfv_v_32 = nfv_call(ctx, nfv_v_30, nfv_args_31, 1, NULL, 0);
+    return nfv_v_32;
 }

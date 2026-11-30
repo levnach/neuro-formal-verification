@@ -38,32 +38,34 @@ static nfv_value *nfv_max_element_1(nfv_context *ctx, nfv_scope *scope, nfv_valu
         // src: HumanEval_35__r0__mutant.py:4 | if elem > max_elem:
         nfv_value *nfv_v_8 = nfv_scope_get(ctx, scope, "elem");
         // src: HumanEval_35__r0__mutant.py:4 | if elem > max_elem:
-        nfv_value *nfv_v_9 = nfv_bool(ctx, 1);
+        int nfv_truth_9 = 1;
         // src: HumanEval_35__r0__mutant.py:4 | if elem > max_elem:
-        if (nfv_truth(ctx, nfv_v_9)) {
+        if (nfv_truth_9) {
             // src: HumanEval_35__r0__mutant.py:4 | if elem > max_elem:
             nfv_value *nfv_v_10 = nfv_scope_get(ctx, scope, "max_elem");
             // src: HumanEval_35__r0__mutant.py:4 | if elem > max_elem:
-            nfv_v_9 = nfv_gt(ctx, nfv_v_8, nfv_v_10);
+            nfv_value *nfv_v_11 = nfv_gt(ctx, nfv_v_8, nfv_v_10);
+            // src: HumanEval_35__r0__mutant.py:4 | if elem > max_elem:
+            nfv_truth_9 = nfv_truth(ctx, nfv_v_11);
             // src: HumanEval_35__r0__mutant.py:4 | if elem > max_elem:
             nfv_v_8 = nfv_v_10;
         }
         // src: HumanEval_35__r0__mutant.py:4 | if elem > max_elem:
-        if (nfv_truth(ctx, nfv_v_9)) {
+        if (nfv_truth_9) {
             // src: HumanEval_35__r0__mutant.py:5 | max_elem = elem
-            nfv_value *nfv_v_11 = nfv_scope_get(ctx, scope, "elem");
+            nfv_value *nfv_v_12 = nfv_scope_get(ctx, scope, "elem");
             // src: HumanEval_35__r0__mutant.py:5 | max_elem = elem
-            nfv_scope_set(ctx, scope, "max_elem", nfv_v_11);
+            nfv_scope_set(ctx, scope, "max_elem", nfv_v_12);
         }
     }
     // src: HumanEval_35__r0__mutant.py:6 | return max_elem + 1
-    nfv_value *nfv_v_12 = nfv_scope_get(ctx, scope, "max_elem");
+    nfv_value *nfv_v_13 = nfv_scope_get(ctx, scope, "max_elem");
     // src: HumanEval_35__r0__mutant.py:6 | return max_elem + 1
-    nfv_value *nfv_v_13 = nfv_integer(ctx, "1");
+    nfv_value *nfv_v_14 = nfv_integer(ctx, "1");
     // src: HumanEval_35__r0__mutant.py:6 | return max_elem + 1
-    nfv_value *nfv_v_14 = nfv_add(ctx, nfv_v_12, nfv_v_13);
+    nfv_value *nfv_v_15 = nfv_add(ctx, nfv_v_13, nfv_v_14);
     // src: HumanEval_35__r0__mutant.py:6 | return max_elem + 1
-    return nfv_v_14;
+    return nfv_v_15;
     return nfv_none(ctx);
 }
 
@@ -71,16 +73,16 @@ nfv_value *max_element(nfv_context *ctx, nfv_value *input_l) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "max_element");
     // src: HumanEval_35__r0__mutant.py:1 | def max_element(l: list):
-    const char * nfv_args_15[] = { "l" };
+    const char * nfv_args_16[] = { "l" };
     // src: HumanEval_35__r0__mutant.py:1 | def max_element(l: list):
-    nfv_value *nfv_v_16 = nfv_function(ctx, nfv_max_element_1, scope, nfv_args_15, 1);
+    nfv_value *nfv_v_17 = nfv_function(ctx, nfv_max_element_1, scope, nfv_args_16, 1);
     // src: HumanEval_35__r0__mutant.py:1 | def max_element(l: list):
-    nfv_scope_set(ctx, scope, "max_element", nfv_v_16);
+    nfv_scope_set(ctx, scope, "max_element", nfv_v_17);
     // src: HumanEval_35__r0__mutant.py:1 | def max_element(l: list):
-    nfv_value *nfv_v_17 = nfv_scope_get(ctx, scope, "max_element");
+    nfv_value *nfv_v_18 = nfv_scope_get(ctx, scope, "max_element");
     // src: HumanEval_35__r0__mutant.py:1 | def max_element(l: list):
-    nfv_value * nfv_args_18[] = { input_l };
+    nfv_value * nfv_args_19[] = { input_l };
     // src: HumanEval_35__r0__mutant.py:1 | def max_element(l: list):
-    nfv_value *nfv_v_19 = nfv_call(ctx, nfv_v_17, nfv_args_18, 1, NULL, 0);
-    return nfv_v_19;
+    nfv_value *nfv_v_20 = nfv_call(ctx, nfv_v_18, nfv_args_19, 1, NULL, 0);
+    return nfv_v_20;
 }

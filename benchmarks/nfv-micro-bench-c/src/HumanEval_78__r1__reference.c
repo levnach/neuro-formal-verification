@@ -15,16 +15,11 @@ static nfv_value *nfv_lambda_5(nfv_context *ctx, nfv_scope *scope, nfv_value **a
     // src: HumanEval_78__r1__reference.py:2 | return len(list(filter(lambda x: x in '2357BD', num)))
     nfv_value *nfv_v_6 = nfv_scope_get(ctx, scope, "x");
     // src: HumanEval_78__r1__reference.py:2 | return len(list(filter(lambda x: x in '2357BD', num)))
-    nfv_value *nfv_v_7 = nfv_bool(ctx, 1);
+    nfv_value *nfv_v_7 = NULL;
     // src: HumanEval_78__r1__reference.py:2 | return len(list(filter(lambda x: x in '2357BD', num)))
-    if (nfv_truth(ctx, nfv_v_7)) {
-        // src: HumanEval_78__r1__reference.py:2 | return len(list(filter(lambda x: x in '2357BD', num)))
-        nfv_value *nfv_v_8 = nfv_string(ctx, "2357BD", 6);
-        // src: HumanEval_78__r1__reference.py:2 | return len(list(filter(lambda x: x in '2357BD', num)))
-        nfv_v_7 = nfv_in(ctx, nfv_v_6, nfv_v_8);
-        // src: HumanEval_78__r1__reference.py:2 | return len(list(filter(lambda x: x in '2357BD', num)))
-        nfv_v_6 = nfv_v_8;
-    }
+    nfv_value *nfv_v_8 = nfv_string(ctx, "2357BD", 6);
+    // src: HumanEval_78__r1__reference.py:2 | return len(list(filter(lambda x: x in '2357BD', num)))
+    nfv_v_7 = nfv_in(ctx, nfv_v_6, nfv_v_8);
     // src: HumanEval_78__r1__reference.py:2 | return len(list(filter(lambda x: x in '2357BD', num)))
     return nfv_v_7;
 }

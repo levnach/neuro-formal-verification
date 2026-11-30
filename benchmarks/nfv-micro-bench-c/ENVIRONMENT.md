@@ -37,6 +37,9 @@ Object identities and mutable-container aliasing are retained by references.
 - Comparisons implement Python value comparisons. `nfv_in(item, container)`
   tests membership; `nfv_notin` negates membership. Chained comparisons and
   `and`/`or` short-circuit in the generated C, not in an assumed library body.
+- `nfv_is`/`nfv_isnot` implement identity/nonidentity, not value equality.
+  `None` is a singleton; repeated `nfv_none` calls must denote that same object.
+  Do not implement Python identity by an unvalidated pointer-equality shortcut.
 
 ## Containers and iterators
 
@@ -86,6 +89,10 @@ scope. Each advance calls the callback exactly once until exhaustion. The
 outermost iterable is evaluated and turned into an iterator at generator
 creation; predicates and yielded expressions run only when advanced. Generator
 and comprehension targets are isolated from the enclosing lexical scope.
+For multiple clauses, inner iterables are evaluated only after the outer target
+and filters have selected an element. Persistent iterator/binding state survives
+each yield; exhausting an inner iterator resumes the enclosing iterator.
+An `all`/`any` consumer must stop advancing at its first decisive element.
 
 ## Library surface and errors
 
@@ -97,6 +104,24 @@ their documented behavior, including stable sorting, iterator laziness, Unicode
 handling, exceptions and mutation where applicable. They have no benchmark-local
 implementations. The per-entry manifest lists referenced call names and runtime
 interfaces to scope that modeling work.
+
+Assertion ports additionally depend on Python type objects and `isinstance`,
+`all`/`any`, `min`/`max` with keyword `default`, `eval`, `re.match`/`re.findall`
+and string predicates such as `startswith`. Type objects in the builtin scope
+remain callable where Python allows it; `isinstance` retains Python subtype
+behavior, including `bool` as a subtype of `int`. `default` applies only to the
+empty-iterable case, not an arbitrary missing result.
+
+`eval` is a modeled dependency, never executed Python. Its assertion uses a
+constructed expression; no arbitrary expression evaluation is authorized.
+Do not substitute multiplication for that expression without a justified
+correspondence proof, including empty/invalid expressions and exceptional
+completion. Regex matching is not substring containment or an arbitrary
+boolean oracle. Unsupported dependencies cause model-validation failure.
+
+`properties/` binds the original argument references and result to a fresh scope,
+retains imports and evaluates the complete assertion once. Its C `assert` checker
+does not strengthen the environment or formalize a PAL postcondition.
 
 `nfv_format_default` implements the default string-format conversion;
 `nfv_concat_strings` concatenates the supplied strings in order.

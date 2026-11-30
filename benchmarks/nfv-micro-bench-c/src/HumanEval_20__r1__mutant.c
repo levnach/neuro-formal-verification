@@ -124,56 +124,58 @@ static nfv_value *nfv_find_closest_elements_1(nfv_context *ctx, nfv_scope *scope
         // src: HumanEval_20__r1__mutant.py:9 | if diff < closest_diff:
         nfv_value *nfv_v_47 = nfv_scope_get(ctx, scope, "diff");
         // src: HumanEval_20__r1__mutant.py:9 | if diff < closest_diff:
-        nfv_value *nfv_v_48 = nfv_bool(ctx, 1);
+        int nfv_truth_48 = 1;
         // src: HumanEval_20__r1__mutant.py:9 | if diff < closest_diff:
-        if (nfv_truth(ctx, nfv_v_48)) {
+        if (nfv_truth_48) {
             // src: HumanEval_20__r1__mutant.py:9 | if diff < closest_diff:
             nfv_value *nfv_v_49 = nfv_scope_get(ctx, scope, "closest_diff");
             // src: HumanEval_20__r1__mutant.py:9 | if diff < closest_diff:
-            nfv_v_48 = nfv_lt(ctx, nfv_v_47, nfv_v_49);
+            nfv_value *nfv_v_50 = nfv_lt(ctx, nfv_v_47, nfv_v_49);
+            // src: HumanEval_20__r1__mutant.py:9 | if diff < closest_diff:
+            nfv_truth_48 = nfv_truth(ctx, nfv_v_50);
             // src: HumanEval_20__r1__mutant.py:9 | if diff < closest_diff:
             nfv_v_47 = nfv_v_49;
         }
         // src: HumanEval_20__r1__mutant.py:9 | if diff < closest_diff:
-        if (nfv_truth(ctx, nfv_v_48)) {
+        if (nfv_truth_48) {
             // src: HumanEval_20__r1__mutant.py:10 | closest_pair = (numbers[i], numbers[i + 1])
-            nfv_value *nfv_v_50 = nfv_scope_get(ctx, scope, "numbers");
+            nfv_value *nfv_v_51 = nfv_scope_get(ctx, scope, "numbers");
             // src: HumanEval_20__r1__mutant.py:10 | closest_pair = (numbers[i], numbers[i + 1])
-            nfv_value *nfv_v_51 = nfv_scope_get(ctx, scope, "i");
+            nfv_value *nfv_v_52 = nfv_scope_get(ctx, scope, "i");
             // src: HumanEval_20__r1__mutant.py:10 | closest_pair = (numbers[i], numbers[i + 1])
-            nfv_value *nfv_v_52 = nfv_getitem(ctx, nfv_v_50, nfv_v_51);
+            nfv_value *nfv_v_53 = nfv_getitem(ctx, nfv_v_51, nfv_v_52);
             // src: HumanEval_20__r1__mutant.py:10 | closest_pair = (numbers[i], numbers[i + 1])
-            nfv_value *nfv_v_53 = nfv_scope_get(ctx, scope, "numbers");
+            nfv_value *nfv_v_54 = nfv_scope_get(ctx, scope, "numbers");
             // src: HumanEval_20__r1__mutant.py:10 | closest_pair = (numbers[i], numbers[i + 1])
-            nfv_value *nfv_v_54 = nfv_scope_get(ctx, scope, "i");
+            nfv_value *nfv_v_55 = nfv_scope_get(ctx, scope, "i");
             // src: HumanEval_20__r1__mutant.py:10 | closest_pair = (numbers[i], numbers[i + 1])
-            nfv_value *nfv_v_55 = nfv_integer(ctx, "1");
+            nfv_value *nfv_v_56 = nfv_integer(ctx, "1");
             // src: HumanEval_20__r1__mutant.py:10 | closest_pair = (numbers[i], numbers[i + 1])
-            nfv_value *nfv_v_56 = nfv_add(ctx, nfv_v_54, nfv_v_55);
+            nfv_value *nfv_v_57 = nfv_add(ctx, nfv_v_55, nfv_v_56);
             // src: HumanEval_20__r1__mutant.py:10 | closest_pair = (numbers[i], numbers[i + 1])
-            nfv_value *nfv_v_57 = nfv_getitem(ctx, nfv_v_53, nfv_v_56);
+            nfv_value *nfv_v_58 = nfv_getitem(ctx, nfv_v_54, nfv_v_57);
             // src: HumanEval_20__r1__mutant.py:10 | closest_pair = (numbers[i], numbers[i + 1])
-            nfv_value * nfv_args_58[] = { nfv_v_52, nfv_v_57 };
+            nfv_value * nfv_args_59[] = { nfv_v_53, nfv_v_58 };
             // src: HumanEval_20__r1__mutant.py:10 | closest_pair = (numbers[i], numbers[i + 1])
-            nfv_value *nfv_v_59 = nfv_tuple(ctx, nfv_args_58, 2);
+            nfv_value *nfv_v_60 = nfv_tuple(ctx, nfv_args_59, 2);
             // src: HumanEval_20__r1__mutant.py:10 | closest_pair = (numbers[i], numbers[i + 1])
-            nfv_scope_set(ctx, scope, "closest_pair", nfv_v_59);
+            nfv_scope_set(ctx, scope, "closest_pair", nfv_v_60);
             // src: HumanEval_20__r1__mutant.py:11 | closest_diff = diff
-            nfv_value *nfv_v_60 = nfv_scope_get(ctx, scope, "diff");
+            nfv_value *nfv_v_61 = nfv_scope_get(ctx, scope, "diff");
             // src: HumanEval_20__r1__mutant.py:11 | closest_diff = diff
-            nfv_scope_set(ctx, scope, "closest_diff", nfv_v_60);
+            nfv_scope_set(ctx, scope, "closest_diff", nfv_v_61);
         }
     }
     // src: HumanEval_20__r1__mutant.py:12 | return sorted(closest_pair)
-    nfv_value *nfv_v_61 = nfv_scope_get(ctx, scope, "sorted");
+    nfv_value *nfv_v_62 = nfv_scope_get(ctx, scope, "sorted");
     // src: HumanEval_20__r1__mutant.py:12 | return sorted(closest_pair)
-    nfv_value *nfv_v_62 = nfv_scope_get(ctx, scope, "closest_pair");
+    nfv_value *nfv_v_63 = nfv_scope_get(ctx, scope, "closest_pair");
     // src: HumanEval_20__r1__mutant.py:12 | return sorted(closest_pair)
-    nfv_value * nfv_args_63[] = { nfv_v_62 };
+    nfv_value * nfv_args_64[] = { nfv_v_63 };
     // src: HumanEval_20__r1__mutant.py:12 | return sorted(closest_pair)
-    nfv_value *nfv_v_64 = nfv_call(ctx, nfv_v_61, nfv_args_63, 1, NULL, 0);
+    nfv_value *nfv_v_65 = nfv_call(ctx, nfv_v_62, nfv_args_64, 1, NULL, 0);
     // src: HumanEval_20__r1__mutant.py:12 | return sorted(closest_pair)
-    return nfv_v_64;
+    return nfv_v_65;
     return nfv_none(ctx);
 }
 
@@ -181,16 +183,16 @@ nfv_value *find_closest_elements(nfv_context *ctx, nfv_value *input_numbers) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "find_closest_elements");
     // src: HumanEval_20__r1__mutant.py:3 | def find_closest_elements(numbers: List[float]) -> Tuple[float, float]:
-    const char * nfv_args_65[] = { "numbers" };
+    const char * nfv_args_66[] = { "numbers" };
     // src: HumanEval_20__r1__mutant.py:3 | def find_closest_elements(numbers: List[float]) -> Tuple[float, float]:
-    nfv_value *nfv_v_66 = nfv_function(ctx, nfv_find_closest_elements_1, scope, nfv_args_65, 1);
+    nfv_value *nfv_v_67 = nfv_function(ctx, nfv_find_closest_elements_1, scope, nfv_args_66, 1);
     // src: HumanEval_20__r1__mutant.py:3 | def find_closest_elements(numbers: List[float]) -> Tuple[float, float]:
-    nfv_scope_set(ctx, scope, "find_closest_elements", nfv_v_66);
+    nfv_scope_set(ctx, scope, "find_closest_elements", nfv_v_67);
     // src: HumanEval_20__r1__mutant.py:3 | def find_closest_elements(numbers: List[float]) -> Tuple[float, float]:
-    nfv_value *nfv_v_67 = nfv_scope_get(ctx, scope, "find_closest_elements");
+    nfv_value *nfv_v_68 = nfv_scope_get(ctx, scope, "find_closest_elements");
     // src: HumanEval_20__r1__mutant.py:3 | def find_closest_elements(numbers: List[float]) -> Tuple[float, float]:
-    nfv_value * nfv_args_68[] = { input_numbers };
+    nfv_value * nfv_args_69[] = { input_numbers };
     // src: HumanEval_20__r1__mutant.py:3 | def find_closest_elements(numbers: List[float]) -> Tuple[float, float]:
-    nfv_value *nfv_v_69 = nfv_call(ctx, nfv_v_67, nfv_args_68, 1, NULL, 0);
-    return nfv_v_69;
+    nfv_value *nfv_v_70 = nfv_call(ctx, nfv_v_68, nfv_args_69, 1, NULL, 0);
+    return nfv_v_70;
 }

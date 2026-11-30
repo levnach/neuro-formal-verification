@@ -67,91 +67,95 @@ static nfv_value *nfv_rescale_to_unit_1(nfv_context *ctx, nfv_scope *scope, nfv_
         // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
         nfv_value *nfv_v_18 = nfv_scope_get(ctx, nfv_scope_14, "num");
         // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
-        nfv_value *nfv_v_19 = nfv_bool(ctx, 1);
+        int nfv_truth_19 = 1;
         // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
-        if (nfv_truth(ctx, nfv_v_19)) {
+        if (nfv_truth_19) {
             // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
             nfv_value *nfv_v_20 = nfv_scope_get(ctx, nfv_scope_14, "min_num");
             // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
-            nfv_v_19 = nfv_ne(ctx, nfv_v_18, nfv_v_20);
+            nfv_value *nfv_v_21 = nfv_ne(ctx, nfv_v_18, nfv_v_20);
+            // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
+            nfv_truth_19 = nfv_truth(ctx, nfv_v_21);
             // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
             nfv_v_18 = nfv_v_20;
         }
         // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
-        nfv_value *nfv_v_21 = nfv_v_19;
+        int nfv_truth_22 = nfv_truth_19;
         // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
-        if (nfv_truth(ctx, nfv_v_21)) {
+        if (nfv_truth_22) {
             // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
-            nfv_value *nfv_v_22 = nfv_scope_get(ctx, nfv_scope_14, "num");
+            nfv_value *nfv_v_23 = nfv_scope_get(ctx, nfv_scope_14, "num");
             // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
-            nfv_value *nfv_v_23 = nfv_bool(ctx, 1);
+            int nfv_truth_24 = 1;
             // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
-            if (nfv_truth(ctx, nfv_v_23)) {
+            if (nfv_truth_24) {
                 // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
-                nfv_value *nfv_v_24 = nfv_scope_get(ctx, nfv_scope_14, "max_num");
+                nfv_value *nfv_v_25 = nfv_scope_get(ctx, nfv_scope_14, "max_num");
                 // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
-                nfv_v_23 = nfv_ne(ctx, nfv_v_22, nfv_v_24);
+                nfv_value *nfv_v_26 = nfv_ne(ctx, nfv_v_23, nfv_v_25);
                 // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
-                nfv_v_22 = nfv_v_24;
+                nfv_truth_24 = nfv_truth(ctx, nfv_v_26);
+                // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
+                nfv_v_23 = nfv_v_25;
             }
             // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
-            nfv_v_21 = nfv_v_23;
+            nfv_truth_22 = nfv_truth_24;
         }
         // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
-        if (!nfv_truth(ctx, nfv_v_21)) continue;
+        if (!nfv_truth_22) continue;
         // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
-        nfv_value *nfv_v_25 = nfv_scope_get(ctx, nfv_scope_14, "num");
+        nfv_value *nfv_v_27 = nfv_scope_get(ctx, nfv_scope_14, "num");
         // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
-        nfv_value *nfv_v_26 = nfv_scope_get(ctx, nfv_scope_14, "min_num");
+        nfv_value *nfv_v_28 = nfv_scope_get(ctx, nfv_scope_14, "min_num");
         // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
-        nfv_value *nfv_v_27 = nfv_sub(ctx, nfv_v_25, nfv_v_26);
+        nfv_value *nfv_v_29 = nfv_sub(ctx, nfv_v_27, nfv_v_28);
         // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
-        nfv_value *nfv_v_28 = nfv_scope_get(ctx, nfv_scope_14, "range_num");
+        nfv_value *nfv_v_30 = nfv_scope_get(ctx, nfv_scope_14, "range_num");
         // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
-        nfv_value *nfv_v_29 = nfv_div(ctx, nfv_v_27, nfv_v_28);
+        nfv_value *nfv_v_31 = nfv_div(ctx, nfv_v_29, nfv_v_30);
         // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
-        nfv_list_append(ctx, nfv_v_15, nfv_v_29);
+        nfv_list_append(ctx, nfv_v_15, nfv_v_31);
     }
     // src: HumanEval_21__r1__mutant.py:7 | result = [(num - min_num) / range_num for num in numbers if num != min_num and num != max_num]
     nfv_scope_set(ctx, scope, "result", nfv_v_15);
     // src: HumanEval_21__r1__mutant.py:8 | result.insert(1, 0.25)
-    nfv_value *nfv_v_30 = nfv_scope_get(ctx, scope, "result");
+    nfv_value *nfv_v_32 = nfv_scope_get(ctx, scope, "result");
     // src: HumanEval_21__r1__mutant.py:8 | result.insert(1, 0.25)
-    nfv_value *nfv_v_31 = nfv_getattr(ctx, nfv_v_30, "insert");
+    nfv_value *nfv_v_33 = nfv_getattr(ctx, nfv_v_32, "insert");
     // src: HumanEval_21__r1__mutant.py:8 | result.insert(1, 0.25)
-    nfv_value *nfv_v_32 = nfv_integer(ctx, "1");
+    nfv_value *nfv_v_34 = nfv_integer(ctx, "1");
     // src: HumanEval_21__r1__mutant.py:8 | result.insert(1, 0.25)
-    nfv_value *nfv_v_33 = nfv_float(ctx, "0.25");
+    nfv_value *nfv_v_35 = nfv_float(ctx, "0.25");
     // src: HumanEval_21__r1__mutant.py:8 | result.insert(1, 0.25)
-    nfv_value * nfv_args_34[] = { nfv_v_32, nfv_v_33 };
+    nfv_value * nfv_args_36[] = { nfv_v_34, nfv_v_35 };
     // src: HumanEval_21__r1__mutant.py:8 | result.insert(1, 0.25)
-    nfv_value *nfv_v_35 = nfv_call(ctx, nfv_v_31, nfv_args_34, 2, NULL, 0);
+    nfv_value *nfv_v_37 = nfv_call(ctx, nfv_v_33, nfv_args_36, 2, NULL, 0);
     // src: HumanEval_21__r1__mutant.py:9 | result.insert(len(result) - 1, 0.75)
-    nfv_value *nfv_v_36 = nfv_scope_get(ctx, scope, "result");
+    nfv_value *nfv_v_38 = nfv_scope_get(ctx, scope, "result");
     // src: HumanEval_21__r1__mutant.py:9 | result.insert(len(result) - 1, 0.75)
-    nfv_value *nfv_v_37 = nfv_getattr(ctx, nfv_v_36, "insert");
+    nfv_value *nfv_v_39 = nfv_getattr(ctx, nfv_v_38, "insert");
     // src: HumanEval_21__r1__mutant.py:9 | result.insert(len(result) - 1, 0.75)
-    nfv_value *nfv_v_38 = nfv_scope_get(ctx, scope, "len");
+    nfv_value *nfv_v_40 = nfv_scope_get(ctx, scope, "len");
     // src: HumanEval_21__r1__mutant.py:9 | result.insert(len(result) - 1, 0.75)
-    nfv_value *nfv_v_39 = nfv_scope_get(ctx, scope, "result");
+    nfv_value *nfv_v_41 = nfv_scope_get(ctx, scope, "result");
     // src: HumanEval_21__r1__mutant.py:9 | result.insert(len(result) - 1, 0.75)
-    nfv_value * nfv_args_40[] = { nfv_v_39 };
+    nfv_value * nfv_args_42[] = { nfv_v_41 };
     // src: HumanEval_21__r1__mutant.py:9 | result.insert(len(result) - 1, 0.75)
-    nfv_value *nfv_v_41 = nfv_call(ctx, nfv_v_38, nfv_args_40, 1, NULL, 0);
+    nfv_value *nfv_v_43 = nfv_call(ctx, nfv_v_40, nfv_args_42, 1, NULL, 0);
     // src: HumanEval_21__r1__mutant.py:9 | result.insert(len(result) - 1, 0.75)
-    nfv_value *nfv_v_42 = nfv_integer(ctx, "1");
+    nfv_value *nfv_v_44 = nfv_integer(ctx, "1");
     // src: HumanEval_21__r1__mutant.py:9 | result.insert(len(result) - 1, 0.75)
-    nfv_value *nfv_v_43 = nfv_sub(ctx, nfv_v_41, nfv_v_42);
+    nfv_value *nfv_v_45 = nfv_sub(ctx, nfv_v_43, nfv_v_44);
     // src: HumanEval_21__r1__mutant.py:9 | result.insert(len(result) - 1, 0.75)
-    nfv_value *nfv_v_44 = nfv_float(ctx, "0.75");
+    nfv_value *nfv_v_46 = nfv_float(ctx, "0.75");
     // src: HumanEval_21__r1__mutant.py:9 | result.insert(len(result) - 1, 0.75)
-    nfv_value * nfv_args_45[] = { nfv_v_43, nfv_v_44 };
+    nfv_value * nfv_args_47[] = { nfv_v_45, nfv_v_46 };
     // src: HumanEval_21__r1__mutant.py:9 | result.insert(len(result) - 1, 0.75)
-    nfv_value *nfv_v_46 = nfv_call(ctx, nfv_v_37, nfv_args_45, 2, NULL, 0);
+    nfv_value *nfv_v_48 = nfv_call(ctx, nfv_v_39, nfv_args_47, 2, NULL, 0);
     // src: HumanEval_21__r1__mutant.py:10 | return result
-    nfv_value *nfv_v_47 = nfv_scope_get(ctx, scope, "result");
+    nfv_value *nfv_v_49 = nfv_scope_get(ctx, scope, "result");
     // src: HumanEval_21__r1__mutant.py:10 | return result
-    return nfv_v_47;
+    return nfv_v_49;
     return nfv_none(ctx);
 }
 
@@ -159,16 +163,16 @@ nfv_value *rescale_to_unit(nfv_context *ctx, nfv_value *input_numbers) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "rescale_to_unit");
     // src: HumanEval_21__r1__mutant.py:3 | def rescale_to_unit(numbers: List[float]) -> List[float]:
-    const char * nfv_args_48[] = { "numbers" };
+    const char * nfv_args_50[] = { "numbers" };
     // src: HumanEval_21__r1__mutant.py:3 | def rescale_to_unit(numbers: List[float]) -> List[float]:
-    nfv_value *nfv_v_49 = nfv_function(ctx, nfv_rescale_to_unit_1, scope, nfv_args_48, 1);
+    nfv_value *nfv_v_51 = nfv_function(ctx, nfv_rescale_to_unit_1, scope, nfv_args_50, 1);
     // src: HumanEval_21__r1__mutant.py:3 | def rescale_to_unit(numbers: List[float]) -> List[float]:
-    nfv_scope_set(ctx, scope, "rescale_to_unit", nfv_v_49);
+    nfv_scope_set(ctx, scope, "rescale_to_unit", nfv_v_51);
     // src: HumanEval_21__r1__mutant.py:3 | def rescale_to_unit(numbers: List[float]) -> List[float]:
-    nfv_value *nfv_v_50 = nfv_scope_get(ctx, scope, "rescale_to_unit");
+    nfv_value *nfv_v_52 = nfv_scope_get(ctx, scope, "rescale_to_unit");
     // src: HumanEval_21__r1__mutant.py:3 | def rescale_to_unit(numbers: List[float]) -> List[float]:
-    nfv_value * nfv_args_51[] = { input_numbers };
+    nfv_value * nfv_args_53[] = { input_numbers };
     // src: HumanEval_21__r1__mutant.py:3 | def rescale_to_unit(numbers: List[float]) -> List[float]:
-    nfv_value *nfv_v_52 = nfv_call(ctx, nfv_v_50, nfv_args_51, 1, NULL, 0);
-    return nfv_v_52;
+    nfv_value *nfv_v_54 = nfv_call(ctx, nfv_v_52, nfv_args_53, 1, NULL, 0);
+    return nfv_v_54;
 }

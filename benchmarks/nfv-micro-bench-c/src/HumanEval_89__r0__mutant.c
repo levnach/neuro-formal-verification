@@ -111,36 +111,38 @@ static nfv_value *nfv_encrypt_1(nfv_context *ctx, nfv_scope *scope, nfv_value **
         // src: HumanEval_89__r0__mutant.py:9 | if letter in encrypted_alphabet:
         nfv_value *nfv_v_33 = nfv_scope_get(ctx, scope, "letter");
         // src: HumanEval_89__r0__mutant.py:9 | if letter in encrypted_alphabet:
-        nfv_value *nfv_v_34 = nfv_bool(ctx, 1);
+        int nfv_truth_34 = 1;
         // src: HumanEval_89__r0__mutant.py:9 | if letter in encrypted_alphabet:
-        if (nfv_truth(ctx, nfv_v_34)) {
+        if (nfv_truth_34) {
             // src: HumanEval_89__r0__mutant.py:9 | if letter in encrypted_alphabet:
             nfv_value *nfv_v_35 = nfv_scope_get(ctx, scope, "encrypted_alphabet");
             // src: HumanEval_89__r0__mutant.py:9 | if letter in encrypted_alphabet:
-            nfv_v_34 = nfv_in(ctx, nfv_v_33, nfv_v_35);
+            nfv_value *nfv_v_36 = nfv_in(ctx, nfv_v_33, nfv_v_35);
+            // src: HumanEval_89__r0__mutant.py:9 | if letter in encrypted_alphabet:
+            nfv_truth_34 = nfv_truth(ctx, nfv_v_36);
             // src: HumanEval_89__r0__mutant.py:9 | if letter in encrypted_alphabet:
             nfv_v_33 = nfv_v_35;
         }
         // src: HumanEval_89__r0__mutant.py:9 | if letter in encrypted_alphabet:
-        if (nfv_truth(ctx, nfv_v_34)) {
+        if (nfv_truth_34) {
             // src: HumanEval_89__r0__mutant.py:10 | result += encrypted_alphabet[letter]
-            nfv_value *nfv_v_36 = nfv_scope_get(ctx, scope, "result");
+            nfv_value *nfv_v_37 = nfv_scope_get(ctx, scope, "result");
             // src: HumanEval_89__r0__mutant.py:10 | result += encrypted_alphabet[letter]
-            nfv_value *nfv_v_37 = nfv_scope_get(ctx, scope, "encrypted_alphabet");
+            nfv_value *nfv_v_38 = nfv_scope_get(ctx, scope, "encrypted_alphabet");
             // src: HumanEval_89__r0__mutant.py:10 | result += encrypted_alphabet[letter]
-            nfv_value *nfv_v_38 = nfv_scope_get(ctx, scope, "letter");
+            nfv_value *nfv_v_39 = nfv_scope_get(ctx, scope, "letter");
             // src: HumanEval_89__r0__mutant.py:10 | result += encrypted_alphabet[letter]
-            nfv_value *nfv_v_39 = nfv_getitem(ctx, nfv_v_37, nfv_v_38);
+            nfv_value *nfv_v_40 = nfv_getitem(ctx, nfv_v_38, nfv_v_39);
             // src: HumanEval_89__r0__mutant.py:10 | result += encrypted_alphabet[letter]
-            nfv_value *nfv_v_40 = nfv_iadd(ctx, nfv_v_36, nfv_v_39);
+            nfv_value *nfv_v_41 = nfv_iadd(ctx, nfv_v_37, nfv_v_40);
             // src: HumanEval_89__r0__mutant.py:10 | result += encrypted_alphabet[letter]
-            nfv_scope_set(ctx, scope, "result", nfv_v_40);
+            nfv_scope_set(ctx, scope, "result", nfv_v_41);
         }
     }
     // src: HumanEval_89__r0__mutant.py:11 | return result
-    nfv_value *nfv_v_41 = nfv_scope_get(ctx, scope, "result");
+    nfv_value *nfv_v_42 = nfv_scope_get(ctx, scope, "result");
     // src: HumanEval_89__r0__mutant.py:11 | return result
-    return nfv_v_41;
+    return nfv_v_42;
     return nfv_none(ctx);
 }
 
@@ -148,16 +150,16 @@ nfv_value *encrypt(nfv_context *ctx, nfv_value *input_s) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "encrypt");
     // src: HumanEval_89__r0__mutant.py:1 | def encrypt(s):
-    const char * nfv_args_42[] = { "s" };
+    const char * nfv_args_43[] = { "s" };
     // src: HumanEval_89__r0__mutant.py:1 | def encrypt(s):
-    nfv_value *nfv_v_43 = nfv_function(ctx, nfv_encrypt_1, scope, nfv_args_42, 1);
+    nfv_value *nfv_v_44 = nfv_function(ctx, nfv_encrypt_1, scope, nfv_args_43, 1);
     // src: HumanEval_89__r0__mutant.py:1 | def encrypt(s):
-    nfv_scope_set(ctx, scope, "encrypt", nfv_v_43);
+    nfv_scope_set(ctx, scope, "encrypt", nfv_v_44);
     // src: HumanEval_89__r0__mutant.py:1 | def encrypt(s):
-    nfv_value *nfv_v_44 = nfv_scope_get(ctx, scope, "encrypt");
+    nfv_value *nfv_v_45 = nfv_scope_get(ctx, scope, "encrypt");
     // src: HumanEval_89__r0__mutant.py:1 | def encrypt(s):
-    nfv_value * nfv_args_45[] = { input_s };
+    nfv_value * nfv_args_46[] = { input_s };
     // src: HumanEval_89__r0__mutant.py:1 | def encrypt(s):
-    nfv_value *nfv_v_46 = nfv_call(ctx, nfv_v_44, nfv_args_45, 1, NULL, 0);
-    return nfv_v_46;
+    nfv_value *nfv_v_47 = nfv_call(ctx, nfv_v_45, nfv_args_46, 1, NULL, 0);
+    return nfv_v_47;
 }

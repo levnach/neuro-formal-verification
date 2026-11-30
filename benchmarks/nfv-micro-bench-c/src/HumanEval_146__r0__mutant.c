@@ -64,134 +64,142 @@ static nfv_value *nfv_specialFilter_1(nfv_context *ctx, nfv_scope *scope, nfv_va
         // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
         nfv_value *nfv_v_15 = nfv_scope_get(ctx, scope, "num");
         // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-        nfv_value *nfv_v_16 = nfv_bool(ctx, 1);
+        int nfv_truth_16 = 1;
         // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-        if (nfv_truth(ctx, nfv_v_16)) {
+        if (nfv_truth_16) {
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
             nfv_value *nfv_v_17 = nfv_integer(ctx, "10");
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_v_16 = nfv_gt(ctx, nfv_v_15, nfv_v_17);
+            nfv_value *nfv_v_18 = nfv_gt(ctx, nfv_v_15, nfv_v_17);
+            // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
+            nfv_truth_16 = nfv_truth(ctx, nfv_v_18);
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
             nfv_v_15 = nfv_v_17;
         }
         // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-        nfv_value *nfv_v_18 = nfv_v_16;
+        int nfv_truth_19 = nfv_truth_16;
         // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-        if (nfv_truth(ctx, nfv_v_18)) {
+        if (nfv_truth_19) {
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_19 = nfv_scope_get(ctx, scope, "num");
+            nfv_value *nfv_v_20 = nfv_scope_get(ctx, scope, "num");
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_20 = nfv_integer(ctx, "2");
+            nfv_value *nfv_v_21 = nfv_integer(ctx, "2");
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_21 = nfv_mod(ctx, nfv_v_19, nfv_v_20);
+            nfv_value *nfv_v_22 = nfv_mod(ctx, nfv_v_20, nfv_v_21);
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_22 = nfv_bool(ctx, 1);
+            int nfv_truth_23 = 1;
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            if (nfv_truth(ctx, nfv_v_22)) {
+            if (nfv_truth_23) {
                 // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-                nfv_value *nfv_v_23 = nfv_integer(ctx, "0");
+                nfv_value *nfv_v_24 = nfv_integer(ctx, "0");
                 // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-                nfv_v_22 = nfv_ne(ctx, nfv_v_21, nfv_v_23);
+                nfv_value *nfv_v_25 = nfv_ne(ctx, nfv_v_22, nfv_v_24);
                 // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-                nfv_v_21 = nfv_v_23;
+                nfv_truth_23 = nfv_truth(ctx, nfv_v_25);
+                // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
+                nfv_v_22 = nfv_v_24;
             }
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_v_18 = nfv_v_22;
+            nfv_truth_19 = nfv_truth_23;
         }
         // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-        if (nfv_truth(ctx, nfv_v_18)) {
+        if (nfv_truth_19) {
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_24 = nfv_scope_get(ctx, scope, "int");
+            nfv_value *nfv_v_26 = nfv_scope_get(ctx, scope, "int");
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_25 = nfv_scope_get(ctx, scope, "str");
+            nfv_value *nfv_v_27 = nfv_scope_get(ctx, scope, "str");
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_26 = nfv_scope_get(ctx, scope, "num");
+            nfv_value *nfv_v_28 = nfv_scope_get(ctx, scope, "num");
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value * nfv_args_27[] = { nfv_v_26 };
+            nfv_value * nfv_args_29[] = { nfv_v_28 };
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_28 = nfv_call(ctx, nfv_v_25, nfv_args_27, 1, NULL, 0);
+            nfv_value *nfv_v_30 = nfv_call(ctx, nfv_v_27, nfv_args_29, 1, NULL, 0);
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_29 = nfv_integer(ctx, "0");
+            nfv_value *nfv_v_31 = nfv_integer(ctx, "0");
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_30 = nfv_getitem(ctx, nfv_v_28, nfv_v_29);
+            nfv_value *nfv_v_32 = nfv_getitem(ctx, nfv_v_30, nfv_v_31);
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value * nfv_args_31[] = { nfv_v_30 };
+            nfv_value * nfv_args_33[] = { nfv_v_32 };
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_32 = nfv_call(ctx, nfv_v_24, nfv_args_31, 1, NULL, 0);
+            nfv_value *nfv_v_34 = nfv_call(ctx, nfv_v_26, nfv_args_33, 1, NULL, 0);
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_33 = nfv_integer(ctx, "2");
+            nfv_value *nfv_v_35 = nfv_integer(ctx, "2");
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_34 = nfv_mod(ctx, nfv_v_32, nfv_v_33);
+            nfv_value *nfv_v_36 = nfv_mod(ctx, nfv_v_34, nfv_v_35);
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_35 = nfv_bool(ctx, 1);
+            int nfv_truth_37 = 1;
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            if (nfv_truth(ctx, nfv_v_35)) {
+            if (nfv_truth_37) {
                 // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-                nfv_value *nfv_v_36 = nfv_integer(ctx, "0");
+                nfv_value *nfv_v_38 = nfv_integer(ctx, "0");
                 // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-                nfv_v_35 = nfv_ne(ctx, nfv_v_34, nfv_v_36);
+                nfv_value *nfv_v_39 = nfv_ne(ctx, nfv_v_36, nfv_v_38);
                 // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-                nfv_v_34 = nfv_v_36;
+                nfv_truth_37 = nfv_truth(ctx, nfv_v_39);
+                // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
+                nfv_v_36 = nfv_v_38;
             }
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_v_18 = nfv_v_35;
+            nfv_truth_19 = nfv_truth_37;
         }
         // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-        if (nfv_truth(ctx, nfv_v_18)) {
+        if (nfv_truth_19) {
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_37 = nfv_scope_get(ctx, scope, "int");
+            nfv_value *nfv_v_40 = nfv_scope_get(ctx, scope, "int");
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_38 = nfv_scope_get(ctx, scope, "str");
+            nfv_value *nfv_v_41 = nfv_scope_get(ctx, scope, "str");
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_39 = nfv_scope_get(ctx, scope, "num");
+            nfv_value *nfv_v_42 = nfv_scope_get(ctx, scope, "num");
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value * nfv_args_40[] = { nfv_v_39 };
+            nfv_value * nfv_args_43[] = { nfv_v_42 };
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_41 = nfv_call(ctx, nfv_v_38, nfv_args_40, 1, NULL, 0);
+            nfv_value *nfv_v_44 = nfv_call(ctx, nfv_v_41, nfv_args_43, 1, NULL, 0);
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_42 = nfv_integer(ctx, "1");
+            nfv_value *nfv_v_45 = nfv_integer(ctx, "1");
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_43 = nfv_neg(ctx, nfv_v_42);
+            nfv_value *nfv_v_46 = nfv_neg(ctx, nfv_v_45);
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_44 = nfv_getitem(ctx, nfv_v_41, nfv_v_43);
+            nfv_value *nfv_v_47 = nfv_getitem(ctx, nfv_v_44, nfv_v_46);
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value * nfv_args_45[] = { nfv_v_44 };
+            nfv_value * nfv_args_48[] = { nfv_v_47 };
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_46 = nfv_call(ctx, nfv_v_37, nfv_args_45, 1, NULL, 0);
+            nfv_value *nfv_v_49 = nfv_call(ctx, nfv_v_40, nfv_args_48, 1, NULL, 0);
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_47 = nfv_integer(ctx, "2");
+            nfv_value *nfv_v_50 = nfv_integer(ctx, "2");
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_48 = nfv_mod(ctx, nfv_v_46, nfv_v_47);
+            nfv_value *nfv_v_51 = nfv_mod(ctx, nfv_v_49, nfv_v_50);
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_value *nfv_v_49 = nfv_bool(ctx, 1);
+            int nfv_truth_52 = 1;
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            if (nfv_truth(ctx, nfv_v_49)) {
+            if (nfv_truth_52) {
                 // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-                nfv_value *nfv_v_50 = nfv_integer(ctx, "0");
+                nfv_value *nfv_v_53 = nfv_integer(ctx, "0");
                 // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-                nfv_v_49 = nfv_ne(ctx, nfv_v_48, nfv_v_50);
+                nfv_value *nfv_v_54 = nfv_ne(ctx, nfv_v_51, nfv_v_53);
                 // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-                nfv_v_48 = nfv_v_50;
+                nfv_truth_52 = nfv_truth(ctx, nfv_v_54);
+                // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
+                nfv_v_51 = nfv_v_53;
             }
             // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-            nfv_v_18 = nfv_v_49;
+            nfv_truth_19 = nfv_truth_52;
         }
         // src: HumanEval_146__r0__mutant.py:5 | if num > 10 and num % 2 != 0 and (int(str(num)[0]) % 2 != 0) and (int(str(num)[-1]) % 2 != 0):
-        if (nfv_truth(ctx, nfv_v_18)) {
+        if (nfv_truth_19) {
             // src: HumanEval_146__r0__mutant.py:6 | count += 1
-            nfv_value *nfv_v_51 = nfv_scope_get(ctx, scope, "count");
+            nfv_value *nfv_v_55 = nfv_scope_get(ctx, scope, "count");
             // src: HumanEval_146__r0__mutant.py:6 | count += 1
-            nfv_value *nfv_v_52 = nfv_integer(ctx, "1");
+            nfv_value *nfv_v_56 = nfv_integer(ctx, "1");
             // src: HumanEval_146__r0__mutant.py:6 | count += 1
-            nfv_value *nfv_v_53 = nfv_iadd(ctx, nfv_v_51, nfv_v_52);
+            nfv_value *nfv_v_57 = nfv_iadd(ctx, nfv_v_55, nfv_v_56);
             // src: HumanEval_146__r0__mutant.py:6 | count += 1
-            nfv_scope_set(ctx, scope, "count", nfv_v_53);
+            nfv_scope_set(ctx, scope, "count", nfv_v_57);
         }
     }
     // src: HumanEval_146__r0__mutant.py:7 | return count
-    nfv_value *nfv_v_54 = nfv_scope_get(ctx, scope, "count");
+    nfv_value *nfv_v_58 = nfv_scope_get(ctx, scope, "count");
     // src: HumanEval_146__r0__mutant.py:7 | return count
-    return nfv_v_54;
+    return nfv_v_58;
     return nfv_none(ctx);
 }
 
@@ -199,16 +207,16 @@ nfv_value *specialFilter(nfv_context *ctx, nfv_value *input_nums) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "specialFilter");
     // src: HumanEval_146__r0__mutant.py:1 | def specialFilter(nums):
-    const char * nfv_args_55[] = { "nums" };
+    const char * nfv_args_59[] = { "nums" };
     // src: HumanEval_146__r0__mutant.py:1 | def specialFilter(nums):
-    nfv_value *nfv_v_56 = nfv_function(ctx, nfv_specialFilter_1, scope, nfv_args_55, 1);
+    nfv_value *nfv_v_60 = nfv_function(ctx, nfv_specialFilter_1, scope, nfv_args_59, 1);
     // src: HumanEval_146__r0__mutant.py:1 | def specialFilter(nums):
-    nfv_scope_set(ctx, scope, "specialFilter", nfv_v_56);
+    nfv_scope_set(ctx, scope, "specialFilter", nfv_v_60);
     // src: HumanEval_146__r0__mutant.py:1 | def specialFilter(nums):
-    nfv_value *nfv_v_57 = nfv_scope_get(ctx, scope, "specialFilter");
+    nfv_value *nfv_v_61 = nfv_scope_get(ctx, scope, "specialFilter");
     // src: HumanEval_146__r0__mutant.py:1 | def specialFilter(nums):
-    nfv_value * nfv_args_58[] = { input_nums };
+    nfv_value * nfv_args_62[] = { input_nums };
     // src: HumanEval_146__r0__mutant.py:1 | def specialFilter(nums):
-    nfv_value *nfv_v_59 = nfv_call(ctx, nfv_v_57, nfv_args_58, 1, NULL, 0);
-    return nfv_v_59;
+    nfv_value *nfv_v_63 = nfv_call(ctx, nfv_v_61, nfv_args_62, 1, NULL, 0);
+    return nfv_v_63;
 }

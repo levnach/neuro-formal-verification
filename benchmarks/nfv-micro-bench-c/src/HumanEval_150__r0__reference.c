@@ -24,16 +24,11 @@ static nfv_value *nfv_generator_22(nfv_context *ctx, nfv_scope *scope) {
         // src: HumanEval_150__r0__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
         nfv_value *nfv_v_27 = nfv_mod(ctx, nfv_v_25, nfv_v_26);
         // src: HumanEval_150__r0__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-        nfv_value *nfv_v_28 = nfv_bool(ctx, 1);
+        nfv_value *nfv_v_28 = NULL;
         // src: HumanEval_150__r0__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-        if (nfv_truth(ctx, nfv_v_28)) {
-            // src: HumanEval_150__r0__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-            nfv_value *nfv_v_29 = nfv_integer(ctx, "0");
-            // src: HumanEval_150__r0__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-            nfv_v_28 = nfv_eq(ctx, nfv_v_27, nfv_v_29);
-            // src: HumanEval_150__r0__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-            nfv_v_27 = nfv_v_29;
-        }
+        nfv_value *nfv_v_29 = nfv_integer(ctx, "0");
+        // src: HumanEval_150__r0__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
+        nfv_v_28 = nfv_eq(ctx, nfv_v_27, nfv_v_29);
         // src: HumanEval_150__r0__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
         return nfv_v_28;
     }
@@ -49,16 +44,11 @@ static nfv_value *nfv_is_prime_2(nfv_context *ctx, nfv_scope *scope, nfv_value *
     // src: HumanEval_150__r0__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
     nfv_value *nfv_v_3 = nfv_scope_get(ctx, scope, "a");
     // src: HumanEval_150__r0__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-    nfv_value *nfv_v_4 = nfv_bool(ctx, 1);
+    nfv_value *nfv_v_4 = NULL;
     // src: HumanEval_150__r0__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-    if (nfv_truth(ctx, nfv_v_4)) {
-        // src: HumanEval_150__r0__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-        nfv_value *nfv_v_5 = nfv_integer(ctx, "2");
-        // src: HumanEval_150__r0__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-        nfv_v_4 = nfv_lt(ctx, nfv_v_3, nfv_v_5);
-        // src: HumanEval_150__r0__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
-        nfv_v_3 = nfv_v_5;
-    }
+    nfv_value *nfv_v_5 = nfv_integer(ctx, "2");
+    // src: HumanEval_150__r0__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
+    nfv_v_4 = nfv_lt(ctx, nfv_v_3, nfv_v_5);
     // src: HumanEval_150__r0__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
     nfv_value *nfv_v_6 = nfv_v_4;
     // src: HumanEval_150__r0__reference.py:4 | return not (a < 2 or any((a % x == 0 for x in range(2, int(a ** 0.5) + 1))))
@@ -147,21 +137,23 @@ static nfv_value *nfv_x_or_y_1(nfv_context *ctx, nfv_scope *scope, nfv_value **a
     // src: HumanEval_150__r0__reference.py:5 | return x if is_prime(n) else y
     nfv_value *nfv_v_39 = nfv_call(ctx, nfv_v_36, nfv_args_38, 1, NULL, 0);
     // src: HumanEval_150__r0__reference.py:5 | return x if is_prime(n) else y
-    nfv_value *nfv_v_40 = NULL;
+    int nfv_truth_40 = nfv_truth(ctx, nfv_v_39);
     // src: HumanEval_150__r0__reference.py:5 | return x if is_prime(n) else y
-    if (nfv_truth(ctx, nfv_v_39)) {
+    nfv_value *nfv_v_41 = NULL;
+    // src: HumanEval_150__r0__reference.py:5 | return x if is_prime(n) else y
+    if (nfv_truth_40) {
         // src: HumanEval_150__r0__reference.py:5 | return x if is_prime(n) else y
-        nfv_value *nfv_v_41 = nfv_scope_get(ctx, scope, "x");
+        nfv_value *nfv_v_42 = nfv_scope_get(ctx, scope, "x");
         // src: HumanEval_150__r0__reference.py:5 | return x if is_prime(n) else y
-        nfv_v_40 = nfv_v_41;
+        nfv_v_41 = nfv_v_42;
     } else {
         // src: HumanEval_150__r0__reference.py:5 | return x if is_prime(n) else y
-        nfv_value *nfv_v_42 = nfv_scope_get(ctx, scope, "y");
+        nfv_value *nfv_v_43 = nfv_scope_get(ctx, scope, "y");
         // src: HumanEval_150__r0__reference.py:5 | return x if is_prime(n) else y
-        nfv_v_40 = nfv_v_42;
+        nfv_v_41 = nfv_v_43;
     }
     // src: HumanEval_150__r0__reference.py:5 | return x if is_prime(n) else y
-    return nfv_v_40;
+    return nfv_v_41;
     return nfv_none(ctx);
 }
 
@@ -169,16 +161,16 @@ nfv_value *x_or_y(nfv_context *ctx, nfv_value *input_n, nfv_value *input_x, nfv_
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "x_or_y");
     // src: HumanEval_150__r0__reference.py:1 | def x_or_y(n, x, y):
-    const char * nfv_args_43[] = { "n", "x", "y" };
+    const char * nfv_args_44[] = { "n", "x", "y" };
     // src: HumanEval_150__r0__reference.py:1 | def x_or_y(n, x, y):
-    nfv_value *nfv_v_44 = nfv_function(ctx, nfv_x_or_y_1, scope, nfv_args_43, 3);
+    nfv_value *nfv_v_45 = nfv_function(ctx, nfv_x_or_y_1, scope, nfv_args_44, 3);
     // src: HumanEval_150__r0__reference.py:1 | def x_or_y(n, x, y):
-    nfv_scope_set(ctx, scope, "x_or_y", nfv_v_44);
+    nfv_scope_set(ctx, scope, "x_or_y", nfv_v_45);
     // src: HumanEval_150__r0__reference.py:1 | def x_or_y(n, x, y):
-    nfv_value *nfv_v_45 = nfv_scope_get(ctx, scope, "x_or_y");
+    nfv_value *nfv_v_46 = nfv_scope_get(ctx, scope, "x_or_y");
     // src: HumanEval_150__r0__reference.py:1 | def x_or_y(n, x, y):
-    nfv_value * nfv_args_46[] = { input_n, input_x, input_y };
+    nfv_value * nfv_args_47[] = { input_n, input_x, input_y };
     // src: HumanEval_150__r0__reference.py:1 | def x_or_y(n, x, y):
-    nfv_value *nfv_v_47 = nfv_call(ctx, nfv_v_45, nfv_args_46, 3, NULL, 0);
-    return nfv_v_47;
+    nfv_value *nfv_v_48 = nfv_call(ctx, nfv_v_46, nfv_args_47, 3, NULL, 0);
+    return nfv_v_48;
 }

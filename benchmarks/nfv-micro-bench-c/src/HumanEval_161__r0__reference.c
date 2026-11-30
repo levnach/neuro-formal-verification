@@ -54,64 +54,68 @@ static nfv_value *nfv_solve_1(nfv_context *ctx, nfv_scope *scope, nfv_value **ar
         // src: HumanEval_161__r0__reference.py:4 | if ch.isalpha():
         nfv_value *nfv_v_13 = nfv_call(ctx, nfv_v_12, NULL, 0, NULL, 0);
         // src: HumanEval_161__r0__reference.py:4 | if ch.isalpha():
-        if (nfv_truth(ctx, nfv_v_13)) {
+        int nfv_truth_14 = nfv_truth(ctx, nfv_v_13);
+        // src: HumanEval_161__r0__reference.py:4 | if ch.isalpha():
+        if (nfv_truth_14) {
             // src: HumanEval_161__r0__reference.py:5 | has_letter = True
-            nfv_value *nfv_v_14 = nfv_bool(ctx, 1);
+            nfv_value *nfv_v_15 = nfv_bool(ctx, 1);
             // src: HumanEval_161__r0__reference.py:5 | has_letter = True
-            nfv_scope_set(ctx, scope, "has_letter", nfv_v_14);
+            nfv_scope_set(ctx, scope, "has_letter", nfv_v_15);
             // src: HumanEval_161__r0__reference.py:6 | ans += ch.swapcase()
-            nfv_value *nfv_v_15 = nfv_scope_get(ctx, scope, "ans");
+            nfv_value *nfv_v_16 = nfv_scope_get(ctx, scope, "ans");
             // src: HumanEval_161__r0__reference.py:6 | ans += ch.swapcase()
-            nfv_value *nfv_v_16 = nfv_scope_get(ctx, scope, "ch");
+            nfv_value *nfv_v_17 = nfv_scope_get(ctx, scope, "ch");
             // src: HumanEval_161__r0__reference.py:6 | ans += ch.swapcase()
-            nfv_value *nfv_v_17 = nfv_getattr(ctx, nfv_v_16, "swapcase");
+            nfv_value *nfv_v_18 = nfv_getattr(ctx, nfv_v_17, "swapcase");
             // src: HumanEval_161__r0__reference.py:6 | ans += ch.swapcase()
-            nfv_value *nfv_v_18 = nfv_call(ctx, nfv_v_17, NULL, 0, NULL, 0);
+            nfv_value *nfv_v_19 = nfv_call(ctx, nfv_v_18, NULL, 0, NULL, 0);
             // src: HumanEval_161__r0__reference.py:6 | ans += ch.swapcase()
-            nfv_value *nfv_v_19 = nfv_iadd(ctx, nfv_v_15, nfv_v_18);
+            nfv_value *nfv_v_20 = nfv_iadd(ctx, nfv_v_16, nfv_v_19);
             // src: HumanEval_161__r0__reference.py:6 | ans += ch.swapcase()
-            nfv_scope_set(ctx, scope, "ans", nfv_v_19);
+            nfv_scope_set(ctx, scope, "ans", nfv_v_20);
         } else {
             // src: HumanEval_161__r0__reference.py:8 | ans += ch
-            nfv_value *nfv_v_20 = nfv_scope_get(ctx, scope, "ans");
+            nfv_value *nfv_v_21 = nfv_scope_get(ctx, scope, "ans");
             // src: HumanEval_161__r0__reference.py:8 | ans += ch
-            nfv_value *nfv_v_21 = nfv_scope_get(ctx, scope, "ch");
+            nfv_value *nfv_v_22 = nfv_scope_get(ctx, scope, "ch");
             // src: HumanEval_161__r0__reference.py:8 | ans += ch
-            nfv_value *nfv_v_22 = nfv_iadd(ctx, nfv_v_20, nfv_v_21);
+            nfv_value *nfv_v_23 = nfv_iadd(ctx, nfv_v_21, nfv_v_22);
             // src: HumanEval_161__r0__reference.py:8 | ans += ch
-            nfv_scope_set(ctx, scope, "ans", nfv_v_22);
+            nfv_scope_set(ctx, scope, "ans", nfv_v_23);
         }
     }
     // src: HumanEval_161__r0__reference.py:9 | return ans if has_letter else s[::-1]
-    nfv_value *nfv_v_23 = nfv_scope_get(ctx, scope, "has_letter");
+    nfv_value *nfv_v_24 = nfv_scope_get(ctx, scope, "has_letter");
     // src: HumanEval_161__r0__reference.py:9 | return ans if has_letter else s[::-1]
-    nfv_value *nfv_v_24 = NULL;
+    int nfv_truth_25 = nfv_truth(ctx, nfv_v_24);
     // src: HumanEval_161__r0__reference.py:9 | return ans if has_letter else s[::-1]
-    if (nfv_truth(ctx, nfv_v_23)) {
+    nfv_value *nfv_v_26 = NULL;
+    // src: HumanEval_161__r0__reference.py:9 | return ans if has_letter else s[::-1]
+    if (nfv_truth_25) {
         // src: HumanEval_161__r0__reference.py:9 | return ans if has_letter else s[::-1]
-        nfv_value *nfv_v_25 = nfv_scope_get(ctx, scope, "ans");
+        nfv_value *nfv_v_27 = nfv_scope_get(ctx, scope, "ans");
         // src: HumanEval_161__r0__reference.py:9 | return ans if has_letter else s[::-1]
-        nfv_v_24 = nfv_v_25;
+        nfv_v_26 = nfv_v_27;
     } else {
         // src: HumanEval_161__r0__reference.py:9 | return ans if has_letter else s[::-1]
-        nfv_value *nfv_v_26 = nfv_scope_get(ctx, scope, "s");
+        nfv_value *nfv_v_28 = nfv_scope_get(ctx, scope, "s");
         // src: HumanEval_161__r0__reference.py:9 | return ans if has_letter else s[::-1]
-        nfv_value *nfv_v_27 = nfv_none(ctx);
+        nfv_value *nfv_v_29 = nfv_none(ctx);
         // src: HumanEval_161__r0__reference.py:9 | return ans if has_letter else s[::-1]
-        nfv_value *nfv_v_28 = nfv_none(ctx);
+        nfv_value *nfv_v_30 = nfv_none(ctx);
         // src: HumanEval_161__r0__reference.py:9 | return ans if has_letter else s[::-1]
-        nfv_value *nfv_v_29 = nfv_integer(ctx, "1");
+        nfv_value *nfv_v_31 = nfv_integer(ctx, "1");
         // src: HumanEval_161__r0__reference.py:9 | return ans if has_letter else s[::-1]
-        nfv_value *nfv_v_30 = nfv_neg(ctx, nfv_v_29);
+        nfv_value *nfv_v_32 = nfv_neg(ctx, nfv_v_31);
         // src: HumanEval_161__r0__reference.py:9 | return ans if has_letter else s[::-1]
-        nfv_value *nfv_v_31 = nfv_slice(ctx, nfv_v_27, nfv_v_28, nfv_v_30);
+        nfv_value *nfv_v_33 = nfv_slice(ctx, nfv_v_29, nfv_v_30, nfv_v_32);
         // src: HumanEval_161__r0__reference.py:9 | return ans if has_letter else s[::-1]
-        nfv_value *nfv_v_32 = nfv_getitem(ctx, nfv_v_26, nfv_v_31);
+        nfv_value *nfv_v_34 = nfv_getitem(ctx, nfv_v_28, nfv_v_33);
         // src: HumanEval_161__r0__reference.py:9 | return ans if has_letter else s[::-1]
-        nfv_v_24 = nfv_v_32;
+        nfv_v_26 = nfv_v_34;
     }
     // src: HumanEval_161__r0__reference.py:9 | return ans if has_letter else s[::-1]
-    return nfv_v_24;
+    return nfv_v_26;
     return nfv_none(ctx);
 }
 
@@ -119,16 +123,16 @@ nfv_value *solve(nfv_context *ctx, nfv_value *input_s) {
     nfv_scope *scope = nfv_module_scope(ctx);
     nfv_scope_declare(ctx, scope, "solve");
     // src: HumanEval_161__r0__reference.py:1 | def solve(s):
-    const char * nfv_args_33[] = { "s" };
+    const char * nfv_args_35[] = { "s" };
     // src: HumanEval_161__r0__reference.py:1 | def solve(s):
-    nfv_value *nfv_v_34 = nfv_function(ctx, nfv_solve_1, scope, nfv_args_33, 1);
+    nfv_value *nfv_v_36 = nfv_function(ctx, nfv_solve_1, scope, nfv_args_35, 1);
     // src: HumanEval_161__r0__reference.py:1 | def solve(s):
-    nfv_scope_set(ctx, scope, "solve", nfv_v_34);
+    nfv_scope_set(ctx, scope, "solve", nfv_v_36);
     // src: HumanEval_161__r0__reference.py:1 | def solve(s):
-    nfv_value *nfv_v_35 = nfv_scope_get(ctx, scope, "solve");
+    nfv_value *nfv_v_37 = nfv_scope_get(ctx, scope, "solve");
     // src: HumanEval_161__r0__reference.py:1 | def solve(s):
-    nfv_value * nfv_args_36[] = { input_s };
+    nfv_value * nfv_args_38[] = { input_s };
     // src: HumanEval_161__r0__reference.py:1 | def solve(s):
-    nfv_value *nfv_v_37 = nfv_call(ctx, nfv_v_35, nfv_args_36, 1, NULL, 0);
-    return nfv_v_37;
+    nfv_value *nfv_v_39 = nfv_call(ctx, nfv_v_37, nfv_args_38, 1, NULL, 0);
+    return nfv_v_39;
 }
