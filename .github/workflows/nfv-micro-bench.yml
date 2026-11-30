@@ -12,6 +12,14 @@ on:
         type: choice
         options: ["206", "5"]
         default: "206"
+      model:
+        description: Explicit benchmark model override (empty uses NFV_MODEL; does not change it)
+        type: string
+        default: ""
+      sample_seed:
+        description: Repeatable label-blind five-entry pilot sample (empty uses fresh randomness)
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -40,7 +48,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           HAS_INFERENCE_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN != '' }}
-          NFV_MODEL: ${{ vars.NFV_MODEL }}
+          NFV_MODEL: ${{ inputs.model || vars.NFV_MODEL }}
           EVENT_NAME: ${{ github.event_name }}
           WORKFLOW_SHA: ${{ github.sha }}
         run: |
@@ -81,18 +89,19 @@ jobs:
         id: prepare
         env:
           NFV_RELEASE_SHA: ${{ steps.source.outputs.release_sha }}
-          NFV_MODEL: ${{ vars.NFV_MODEL }}
+          NFV_MODEL: ${{ inputs.model || vars.NFV_MODEL }}
           NFV_SYNTAX_ROUNDS: ${{ vars.NFV_SYNTAX_ROUNDS }}
           NFV_PROOF_ROUNDS: ${{ vars.NFV_PROOF_ROUNDS }}
           NFV_VERIFIER_TIMEOUT: ${{ vars.NFV_VERIFIER_TIMEOUT }}
           NFV_PROPERTY_SECONDS: ${{ vars.NFV_PROPERTY_SECONDS }}
           NFV_BENCH_ENTRIES: ${{ github.event_name == 'workflow_dispatch' && inputs.entries || '206' }}
+          NFV_BENCH_SAMPLE_SEED: ${{ inputs.sample_seed }}
         run: |
           python -m nfv_workflow.benchmark prepare \
             --dataset nfv-plugin/paper/data/nl2post_safe.json --out prepared \
             --release-sha "$NFV_RELEASE_SHA" --model "$NFV_MODEL" \
             --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
-            --entries "$NFV_BENCH_ENTRIES"
+            --entries "$NFV_BENCH_ENTRIES" --sample-seed "$NFV_BENCH_SAMPLE_SEED"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: nfv-bench-inputs-${{ steps.prepare.outputs.sweep_id }}

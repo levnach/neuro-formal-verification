@@ -37,6 +37,11 @@ contracts, allowing bounded draft repairs before freezing. It then tries Dafny
 verification first, followed, if needed, by witnessed refutation on the same
 frozen model.
 
+Translation uses a bare-JSON stage protocol and canonical Dafny declaration
+layout. Input domains must be justified by captured source/specifications and
+disclosed, not inferred from desired proof outcomes. Frozen proof repairs return
+only annotation insertions; they cannot change computation or contracts.
+
 For refutations, it tries to **minimize the failure condition** by removing
 dispensable assumptions with rechecks and seeking a shorter, separately proved
 statement that still fails on the accepted counterexample. Independently, it

@@ -125,7 +125,8 @@ retained paper results are unchanged.
 Merge the benchmark workflows to the host's actual default branch for cron.
 Scheduled runs resolve trusted `dev` once per sweep; manual runs use the selected
 workflow revision. Runs record that immutable SHA, dataset checksum and existing
-`NFV_MODEL` and repair/time budgets; there is no separate benchmark model.
+`NFV_MODEL` and repair/time budgets. A manual dispatch can explicitly override
+the benchmark model without changing the repository's PR-review model.
 
 Use the personal-credit `COPILOT_GITHUB_TOKEN` PAT. Source checkout and repository
 API operations use the job-scoped `GITHUB_TOKEN`; no release credential is needed.
@@ -142,6 +143,14 @@ entries. A billable five-entry random pilot uses:
 ```text
 gh workflow run nfv-micro-bench.yml --ref dev -f entries=5 --repo OWNER/REPO
 ```
+
+For model comparisons, pass the same `-f sample_seed=IDENTIFIER` with `entries=5`
+on each dispatch and select `-f model=APPROVED_MODEL`. Seeded pilots rank entry
+identities by a stable hash, never labels, and record the seed in run metadata;
+the seed and labels do not reach inference. Empty seeds preserve random pilots;
+full sweeps reject a seed. Use one fixed sample chosen before reading results.
+Dispatch serially: the shared non-cancelling concurrency group permits only one
+pending run, and GitHub can replace that pending run if another is dispatched.
 
 Pilots report a denominator of five, not full-dataset accuracy. A full sweep
 uses 26 shards of at most eight entries, with up to ten active six-hour workers.
