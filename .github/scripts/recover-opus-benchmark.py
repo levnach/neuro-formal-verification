@@ -59,9 +59,9 @@ def jobs(api, attempt):
     page = 1
     while True:
         batch = api.request(f"repos/{REPO}/actions/runs/{RUN}/attempts/{attempt}/jobs"
-                            f"?per_page=100&page={page}")["jobs"]
+                            f"?per_page=10&page={page}")["jobs"]
         result.extend(batch)
-        if len(batch) < 100:
+        if len(batch) < 10:
             return result
         page += 1
 
@@ -73,10 +73,12 @@ def main():
             "Expected the completed targeted second attempt at the original frozen SHA")
     attempts = [jobs(api, attempt) for attempt in (1, 2)]
     validate_workers(attempts)
-    previous_jobs = {job["id"] for job in attempts[0]}
-    require(not any(job["id"] not in previous_jobs and job["name"].startswith("evaluate (")
-                    and not job["name"].startswith("evaluate (7)") for job in attempts[1]),
-            "Recovery reran another shard")
+    previous_jobs = {job["name"]: job for job in attempts[0]}
+    for job in attempts[1]:
+        if job["name"].startswith("evaluate (") and not job["name"].startswith("evaluate (7)"):
+            previous = previous_jobs[job["name"]]
+            require(all(job[key] == previous[key] for key in ("started_at", "completed_at", "conclusion")),
+                    "Recovery reran another shard")
     excluded = validate_unstarted(Path("usage") / UNSTARTED, attempts[0])
     artifacts = sorted(Path("usage").glob("*-usage"))
     require(len(artifacts) == 27, "Expected 26 actual worker ledgers and one unstarted activation")
