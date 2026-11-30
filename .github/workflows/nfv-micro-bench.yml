@@ -27,7 +27,7 @@ permissions:
   copilot-requests: none
 
 concurrency:
-  group: nfv-micro-bench-${{ github.repository }}
+  group: nfv-micro-bench-${{ github.repository }}${{ inputs.backend == 'pal' && format('-pal-{0}', github.run_id) || '' }}
   cancel-in-progress: false
 
 jobs:

@@ -91,6 +91,7 @@ class PalTests(unittest.TestCase):
         self.assertIn("if: always()", job)
         self.assertIn("nfv-pal-evidence", job)
         self.assertIn("inputs.backend != 'pal'", workflow)
+        self.assertIn("format('-pal-{0}', github.run_id)", workflow)
 
     def test_c_source_is_sent_unchanged_and_nonproof_never_becomes_refutation(self):
         with tempfile.TemporaryDirectory() as tmp:
