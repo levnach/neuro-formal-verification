@@ -4,6 +4,9 @@
 name: NFV one-time Opus saved-evidence recovery
 on:
   workflow_dispatch:
+  push:
+    branches: [shuvendu-lahiri-nfv-prompt-improvements]
+    paths: [.github/workflows/nfv-opus-recovery.yml]
 permissions:
   contents: read
 concurrency:
