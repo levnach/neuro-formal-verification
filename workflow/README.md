@@ -134,4 +134,5 @@ The independent [micro-benchmark](MAINTAINER.md#nightly-nfv-micro-bench) does no
 run in client repositories; its Discussion dashboard receives append-only
 snapshot comments. Its [leaderboard and README statistics card](MAINTAINER.md#leaderboard-and-readme-statistics-card-github-pages)
 refresh from persistent archives after each nightly Actions run, without per-run
-commits or additional inference. See [tool submission instructions](../paper/LEADERBOARD.md#submit-a-new-tool).
+commits or additional inference. New-tool submissions are not currently open;
+see [scoring and integration constraints](../paper/LEADERBOARD.md).

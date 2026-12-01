@@ -255,7 +255,8 @@ repository changes. Archive statistics survive evidence-artifact expiry.
 The current native Dafny track is model-conditional, not a certificate of
 whole-source equivalence or original-domain coverage. Other backends require
 checker integration, not just a metadata label. See
-[tool submissions and scoring](../paper/LEADERBOARD.md).
+[scoring and integration constraints](../paper/LEADERBOARD.md). New-tool submissions
+are not currently open.
 
 For `microsoft/neuro-formal-verification`, a repository administrator must enable
 **Settings > Pages > Build and deployment > Source: GitHub Actions**. The existing
