@@ -136,8 +136,50 @@ class LeaderboardTests(unittest.TestCase):
                        ai_credits={"total": 0})
         html = leaderboard.render_site(self.data([(summary, url)]))
         self.assertIn("<td>N/A</td>", html)
-        self.assertIn("<td>0.00000</td>", html)
-        self.assertIn("<td>206</td>", html)
+        self.assertIn("<td>$0.00</td>", html)
+        self.assertIn("<td>0.00%</td>", html)
+        self.assertNotIn("<td>206</td>", html)
+        self.assertEqual(self.data([(summary, url)])["leaderboard"][0]["f1"], 0)
+
+    def test_f1_uses_benchmark_precision_and_recall_and_controls_ranking(self):
+        first, url = self.record()
+        second, second_url = self.record(124, "gpt-6.2-sol")
+        second.update(matrix={
+            "correct": {"correct": 70, "incorrect": 0, "abstain": 33},
+            "incorrect": {"correct": 0, "incorrect": 80, "abstain": 23}},
+            predictions={"correct": 70, "incorrect": 80, "abstain": 56},
+            decisive=150, matched=150, accuracy=150 / 206, coverage=150 / 206,
+            answered_accuracy=1)
+        data = self.data([(first, url), (second, second_url)])
+        self.assertLess(second["accuracy"], first["accuracy"])
+        self.assertEqual(data["leaderboard"][0]["run"]["model"], "gpt-6.2-sol")
+        for row in data["leaderboard"]:
+            self.assertAlmostEqual(row["f1"], 2 * row["matched"] / (206 + row["decisive"]))
+        first.update(matrix={
+            "correct": {"correct": 0, "incorrect": 103, "abstain": 0},
+            "incorrect": {"correct": 103, "incorrect": 0, "abstain": 0}},
+            predictions={"correct": 103, "incorrect": 103, "abstain": 0},
+            decisive=206, matched=0, accuracy=0, coverage=1, answered_accuracy=0)
+        self.assertEqual(self.data([(first, url)])["leaderboard"][0]["f1"], 0)
+
+    def test_cost_conversion_counts_hidden_and_history_collapsed(self):
+        summary, url = self.record()
+        summary["ai_credits"] = {"total": 3986.68552}
+        data = self.data([(summary, url)])
+        self.assertAlmostEqual(data["leaderboard"][0]["estimated_cost_usd"], 39.8668552)
+        html = leaderboard.render_site(data)
+        self.assertIn("<td>$39.87</td>", html)
+        self.assertIn("100 AIC = $1", html)
+        for label in ("Verified", "Refuted", "Abstain", "AI credits"):
+            self.assertNotIn(f'<th scope="col">{label}</th>', html)
+        self.assertIn('<section id="history"><details><summary>', html)
+        self.assertIn('<section id="submit"><details><summary>', html)
+        self.assertNotIn('<a href="#submit">', html)
+        self.assertNotIn("<details open", html)
+        summary.pop("ai_credits")
+        row = self.data([(summary, url)])["leaderboard"][0]
+        self.assertIsNone(row["estimated_cost_usd"])
+        self.assertIn("<td>unavailable</td>", leaderboard.render_site(self.data([(summary, url)])))
 
     def test_html_escapes_all_metadata_and_explains_submission_and_evidence_limits(self):
         summary, url = self.record()
@@ -154,7 +196,9 @@ class LeaderboardTests(unittest.TestCase):
         for text in ("Submit a new tool", "source-correctness", "strengthened-domain",
                      "no automatic external-tool ingestion", "artifacts expire", "not best-of"):
             self.assertIn(text, html)
-        self.assertIn(f"https://github.com/{REPO}/issues/new?template=benchmark-tool.yml", page.links)
+        self.assertIn(f"https://github.com/{REPO}/blob/dev/paper/LEADERBOARD.md", page.links)
+        self.assertNotIn("Register your tool", html)
+        self.assertTrue(all("/issues/new" not in url for url in page.links))
         self.assertIn("leaderboard.json", page.links)
 
     def test_site_cli_reuses_archive_and_preserves_badge_without_inference_or_publication(self):
