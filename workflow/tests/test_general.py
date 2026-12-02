@@ -355,15 +355,16 @@ class GeneralTests(unittest.TestCase):
         self.assertIn(json.dumps(f"1| {first}")[1:-1], chat.prompts[0])
         self.assertNotIn('"text":', chat.prompts[0].split("\n", 1)[1])
 
-    def test_proof_repair_budget_is_ten(self):
+    def test_explicit_refutation_repair_budget(self):
         bundle, claim, translation = fixture(invariant=False)
-        chat = Chat([translation] + [{"annotations": []}] * 10)
+        chat = Chat([translation] + [{"annotations": []}] * 2)
         verifier = FailingVerifier()
-        report = self.execute(bundle, claim, chat, verifier=verifier)
+        report = self.execute(bundle, claim, chat, verifier=verifier,
+                              limits=refutation_limits(proof_rounds=2))
         self.assertFalse(report["findings"])
-        self.assertEqual(len(chat.prompts), 11)
-        self.assertEqual(sum(op == "verify" for op, _ in verifier.operations), 12)
-        self.assertIn("10 proof repairs", report["failures"][0]["diagnostic"])
+        self.assertEqual(len(chat.prompts), 3)
+        self.assertEqual(sum(op == "verify" for op, _ in verifier.operations), 4)
+        self.assertIn("2 proof repairs", report["failures"][0]["diagnostic"])
         entry = report["properties"][0]
         self.assertEqual(entry["status"], "resources exhausted")
         self.assertEqual(entry["formalized"], translation["original_ensures"])

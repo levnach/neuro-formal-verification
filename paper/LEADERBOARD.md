@@ -11,19 +11,26 @@ failed runs with archived partial statistics. Publication does not run inference
 
 ## Results and ranking
 
-The current prototype implementation lists the **native Dafny,
-model-conditional track**. `verified` means an accepted NFV proof of the complete
-supplied property, `refuted` an accepted witnessed NFV refutation, and `abstain`
-neither. Internal `correct`/`incorrect` prediction identifiers are preserved.
+The current prototype implementation lists **model-conditional** results from
+the native Dafny/Lean PR reviewer (`NFV`). Backend filters preserve global ranks; expandable evidence details
+disclose the pipeline, commit, date and budgets. `verified` means an NFV proof of
+the complete supplied model property, `refuted` an NFV refutation of that property,
+and `abstain` neither. Internal `correct`/`incorrect` prediction identifiers are preserved.
 Results concern translated models under stated assumptions, not confirmed source
 bugs or proofs of source correctness. Source mappings are provenance, not proof
 of semantic equivalence.
 
 Only completed 206-entry runs enter the ranking. Each tool/backend/model uses
-its **latest completed full run**, not its best run or an aggregation across
-attempts. A newer partial run, failed retry or pilot cannot displace that result.
-Collapsed run history retains those runs and each selected attempt's publication
-link. Raw verdict counts remain available in the downloadable data and linked
+its **best historical completed full run**, selected by F1, then coverage and
+recency (with newer successful attempts breaking otherwise identical ties).
+Scores are never aggregated across runs or attempts. Partial runs, failed
+attempts and pilots cannot displace that result. The selected date, NFV commit
+and budgets remain visible; best historical scores do not measure only the
+latest implementation.
+The page and downloadable data retain only one selected result per
+tool/backend/model configuration, with no run-history listing. Older runs,
+pilots and failures remain in Actions and the persistent Discussion archives.
+Raw verdict counts remain available in the downloadable data and linked
 statistics rather than the leaderboard table.
 
 Ranking uses **F1**, then decisive coverage and recency. For this benchmark,
@@ -44,7 +51,9 @@ The nightly Actions workflow runs `gpt-5.6-sol`, `gpt-6.2-sol` and
 `claude-opus-5.5` at **08:17, 09:17 and 10:17 UTC**, respectively. Each run
 resolves the latest trusted `dev` to one immutable NFV SHA. It evaluates all
 206 entries with the shared repair/time budgets, without changing the PR
-reviewer's `NFV_MODEL`. GitHub may delay scheduled starts; non-cancelling
+reviewer's `NFV_MODEL`. Dafny is the default backend; scheduled runs select
+`NFV_BENCH_BACKEND` and manual runs select the `backend` input, independently of
+the PR reviewer's `NFV_BACKEND`. GitHub may delay scheduled starts; non-cancelling
 concurrency queues overlapping sweeps (up to 100 pending runs) without replacing
 an earlier model's queued run. Three daily runs spend more credits
 than one; see [maintainer operations](../workflow/MAINTAINER.md#nightly-nfv-micro-bench).
@@ -52,9 +61,13 @@ than one; see [maintainer operations](../workflow/MAINTAINER.md#nightly-nfv-micr
 ## Tool integrations
 
 **New-tool submissions are not currently open.** There is no tool-proposal issue
-form or public submission entry point. External-tool ingestion and a Lean checker
-are not implemented. Current rankings accept only the existing NFV native
-evidence pipeline. New backends need explicit admission/checker support; a new
+form or public submission entry point. External-tool ingestion is not implemented.
+Rankings accept only NFV's Dafny/Lean PR-review evidence pipeline.
+Native Lean proofs use kernel/axiom checks and separate input-domain or
+concrete-witness evidence. Core-runner experiments use a different protocol and
+are not imported or relabeled as native reviewer results. The site reads the
+persistent native statistics archives, not local development-run bundles.
+Other backends need explicit admission/checker support; a new
 backend string alone cannot enter the ranking. The site rejects unsupported
 tool/backend records.
 

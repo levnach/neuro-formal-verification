@@ -6,10 +6,10 @@ Licensed under the MIT License. -->
 A prototype **neuro-formal code review** GitHub Agentic Workflow based on
 [*Neuro-Formal Verification: Agentic Language-Agnostic Formal Program Reasoning*](https://arxiv.org/abs/2608.21516).
 
-For each eligible PR, NFV reads the change and its stated intent, selects
-behavioral properties, and translates relevant source into Dafny. It attempts
+For each PR, NFV reads the change and its stated intent, selects
+behavioral properties, and translates relevant source into Dafny (default) or Lean 4. It attempts
 verification and refutation, then posts one evidence-linked PR comment.
-PR code is inspected as data, never executed.
+PR code is never executed.
 
 Same-repository PRs targeting any branch are eligible; fork PRs are
 skipped. Each PR gets one automatic attempt when opened non-draft or marked ready.
@@ -22,6 +22,29 @@ Results concern translated models under stated assumptions. Findings are
 **conditional MODEL refutations, not confirmed source bugs**; failure to refute
 does not establish correctness.
 
+## Choose a review backend
+
+Set repository variable **`NFV_BACKEND`** to `dafny` (default when unset) or
+`lean`. The installed workflow provisions the selected pinned verifier; neither
+choice requires workflow edits or additional inference credentials.
+Both use the same model and billing configuration. See
+[onboarding](ONBOARDING.md) and [configuration](REFERENCE.md).
+
+| Backend | Verifier | Proof repair | Optional refutation follow-ups |
+|---|---|---|---|
+| `dafny` (default) | Dafny 4.11.0 / Z3 4.12.1 | Annotation insertions | Checked simplification and model-checked candidate fixes |
+| `lean` | Lean 4.19.0 / bundled Std | Tactics, with kernel/axiom checks | Not available; assumptions stay frozen |
+
+Both verify the **complete property first**, then try witnessed refutation on
+the **same frozen model**. Verification requires an input-domain check;
+refutation requires a feasible, violating concrete counterexample. Native models,
+proofs and diagnostics are retained as evidence. Rendering and presentation
+refresh never rerun proofs. Neither backend silently falls back to the other.
+
+Unsupported source semantics produce model-validation failures, not silently
+narrowed input domains. The prototype does not guarantee equal coverage or
+proof-search success across backends; see [backend constraints](REFERENCE.md#backend-constraints).
+
 ## Paper algorithm vs. workflow
 
 The [paper's evaluated algorithm](https://arxiv.org/html/2608.21516#S3) starts
@@ -33,24 +56,27 @@ and CBMC bounded refutation.
 
 The workflow instead selects whole properties from PR intent and code. It
 jointly formalizes each property with scoped code, input conditions and helper
-contracts, allowing bounded draft repairs before freezing. It then tries Dafny
+contracts, allowing bounded draft repairs before freezing. It then tries
 verification first, followed, if needed, by witnessed refutation on the same
 frozen model.
 
-By default, verification gets up to five annotation-only proof repairs before
+By default, verification gets up to five proof repairs before
 refutation tries up to five distinct witnesses. Ten refutation repair rounds are
 split evenly across those witness slots, with remainder rounds assigned to
 earlier slots; each witness also gets an initial check. Proof repairs cannot
 change the frozen model's computation, complete property or contracts, and each
-new witness is checked independently. The PR reviewer and nightly runner share
-these [configurable budgets](REFERENCE.md#repository-variables).
+new witness is checked independently. Both backends, the PR reviewer and the
+nightly runner share these [configurable budgets](REFERENCE.md#repository-variables).
+Lean shares each stage's repairs with its input-domain or witness checks.
+Syntax-repair limits are separate.
 
-Translation uses a bare-JSON stage protocol and canonical Dafny declaration
-layout. Input domains must be justified by captured source/specifications and
+Translation uses a bare-JSON stage protocol and backend-specific formal models.
+Input domains must be justified by captured source/specifications and
 disclosed, not inferred from desired proof outcomes. Frozen proof repairs return
-only annotation insertions; they cannot change computation or contracts.
+only Dafny annotation insertions or Lean tactics; neither can change computation
+or contracts.
 
-For refutations, it tries to **minimize the failure condition** by removing
+For Dafny refutations, it tries to **minimize the failure condition** by removing
 dispensable assumptions with rechecks and seeking a shorter, separately proved
 statement that still fails on the accepted counterexample. Independently, it
 searches for a **model-checked candidate fix** that proves the complete original
@@ -66,13 +92,14 @@ do not measure workflow accuracy or efficiency.
 
 ```mermaid
 flowchart LR
-    PR["PR source + stated intent"] --> Properties["Selected properties<br/>+ Dafny models"]
+    PR["PR source + stated intent"] --> Properties["Selected properties<br/>+ Dafny or Lean models"]
     Properties --> Checks["Verification first,<br/>then refutation if needed"]
     Checks --> Verified["verified<br/>Property proved in the model"]
     Checks --> Refuted["refuted<br/>Model counterexample accepted"]
     Checks --> Unresolved["resources exhausted<br/>or type-check/model-validation failure"]
     Verified --> Report["One PR comment<br/>+ retained evidence"]
-    Refuted --> Followups["Optional checked simplification<br/>+ model-checked candidate fix"]
+    Refuted --> Report
+    Refuted --> Followups["Optional Dafny follow-ups:<br/>checked simplification + candidate fix"]
     Followups --> Report
     Unresolved --> Report
     classDef proved fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
@@ -96,7 +123,7 @@ in the run artifact when details are compacted.
 | Report element | What the developer sees |
 |---|---|
 | Refutation | Property, counterexample input, failure sketch and relevant source |
-| Verification | Property, retained assumptions and checked Dafny contract |
+| Verification | Property, retained assumptions and checked formal contract |
 | Expandable details | Source context, model evidence and any model-checked candidate fix |
 | Evidence links | Captured source and the run's full formal models and diagnostics |
 
@@ -137,10 +164,4 @@ not add them to older branches.
 [configuration reference](REFERENCE.md).
 For expired tokens and other common problems, see the [FAQ](FAQ.md).
 
-Maintainers: see the [maintenance and local CLI guide](MAINTAINER.md).
-The independent [micro-benchmark](MAINTAINER.md#nightly-nfv-micro-bench) does not
-run in client repositories; its Discussion dashboard receives append-only
-snapshot comments. Its [leaderboard and README statistics card](MAINTAINER.md#leaderboard-and-readme-statistics-card-github-pages)
-refresh from persistent archives after each nightly Actions run, without per-run
-commits or additional inference. New-tool submissions are not currently open;
-see [scoring and integration constraints](../paper/LEADERBOARD.md).
+Maintainers: see the [maintenance, local CLI and benchmark guide](MAINTAINER.md).
