@@ -66,6 +66,12 @@ attempt. A later source-context block retains that reservation.
 The workflows must exist in the target branch/PR merge ref; installing NFV does
 not add them to older branches.
 
+This repository additionally enforces a
+[draft-only contributor policy](../CONTRIBUTING.md#pull-requests). Its NFV
+admission checks writer authorization before either inference session, separately
+from asynchronous draft conversion. This repository-specific check does not
+change admission in client installations; fork PRs remain ineligible everywhere.
+
 <a id="upgrade-an-existing-installation"></a>
 
 **More:** [Configuration](REFERENCE.md#configure-github-agentic-workflows),

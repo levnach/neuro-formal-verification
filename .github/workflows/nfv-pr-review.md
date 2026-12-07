@@ -68,6 +68,27 @@ jobs:
           echo "::error::$message"
           printf '%s\n' "$message" >> "$GITHUB_STEP_SUMMARY"
           exit 1
+      - name: Check this repository's contributor policy before inference
+        id: contributor_policy
+        if: github.repository == 'microsoft/neuro-formal-verification'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            async function canWrite(username) {
+              const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
+                ...context.repo, username,
+              });
+              if (!['admin', 'maintain', 'write', 'triage', 'read', 'none'].includes(data.permission)) {
+                throw new Error('Could not determine repository write permission');
+              }
+              return ['admin', 'maintain', 'write'].includes(data.permission);
+            }
+            const allowed = await canWrite(context.payload.pull_request.user.login) ||
+              (context.payload.action === 'ready_for_review' && await canWrite(context.actor));
+            core.setOutput('allowed', String(allowed));
+            if (!allowed) {
+              core.notice('NFV review was not performed: a repository writer must mark this draft ready.');
+            }
       - uses: actions/checkout@v7.0.1
         with:
           repository: microsoft/neuro-formal-verification
@@ -84,6 +105,7 @@ jobs:
           case "$NFV_BACKEND" in dafny|lean) ;; *) echo "::error::NFV_BACKEND must be dafny or lean"; exit 1 ;; esac
       - name: Reserve the PR's automatic attempt
         id: admit
+        if: github.repository != 'microsoft/neuro-formal-verification' || steps.contributor_policy.outputs.allowed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: nfv-plugin/workflow/src

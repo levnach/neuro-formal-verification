@@ -31,7 +31,8 @@ reviewer. Read the relevant setup guide:
 - [Paper artifact and experiments](paper/README.md), including [tool setup](paper/SETUP.md).
 - [Prototype reviewer](workflow/README.md) and its [onboarding guide](workflow/ONBOARDING.md).
 
-For development, use Python 3.11 or later. From the repository root:
+For development, use Python 3.11 or later and Node.js 24 or later (for the
+contributor-policy workflow tests). From the repository root:
 
 ```shell
 python -m pip install -e ".[inference]" -e workflow
@@ -49,6 +50,24 @@ Branch from `dev` and target `dev`. Keep changes focused, include relevant tests
 and update the affected user-facing documentation. See [AGENTS.md](AGENTS.md)
 for layout, coding conventions, verifier invariants, and workflow compilation
 instructions.
+
+Contributors without repository **write**, **maintain**, or **admin** access,
+including external AI agents, must open PRs as **drafts** (`gh pr create --draft`)
+and leave them in draft until a repository writer marks them ready for review.
+Organization membership or a previous contribution does not exempt a contributor.
+The repository's contributor-policy workflow converts unauthorized non-draft
+PRs back to drafts on opening, reopening, or marking ready. A writer's latest
+ready-for-review transition authorizes review; a later non-writer transition
+does not.
+
+This is asynchronous enforcement, not a GitHub restriction on PR creation.
+Drafts do not disable all Actions or third-party integrations. NFV separately
+checks author write access (or a writer's ready-for-review event) before reserving
+an attempt or starting either inference session, without waiting for draft
+conversion. It also rejects fork PRs even if a writer marks one ready; writer
+promotion does not enable fork inference. Do not grant agents
+write access merely to submit contributions. This policy applies to this
+repository, not to repositories installing the NFV reviewer.
 
 Add the language-appropriate Microsoft copyright and MIT license header to
 Microsoft-authored source files. Preserve all existing copyright and license
