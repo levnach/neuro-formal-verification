@@ -43,7 +43,8 @@ even after merge. Retries require an explicit rerun. Both sessions require
 
 **Installation:** [Onboarding](ONBOARDING.md).
 Installation and upgrades default to the latest published stable NFV release,
-resolved once to an immutable commit SHA.
+resolved once to an immutable commit SHA. Keep the workflow package and
+`NFV_RELEASE_SHA` pinned to that same commit.
 
 NFV releases are public and need no separate download credential. Inference uses
 the configured Copilot PAT or explicitly approved organization billing; client
