@@ -152,6 +152,14 @@ user-maintained NFV checkout or prebuilt registry image is assumed. They do
 not run inference. Keep the SHA-pinned launcher, skill, guide and image together
 when upgrading.
 
+Loading the skill does not install its launcher. Before collecting a PR, run
+`"$NFV_HOME/venv/bin/nfv-workflow" local start --help` and confirm `--pr`,
+`--runtime` and `--backend` are available. Always use that absolute executable,
+not a global `nfv-workflow` found on PATH. If `local` or `start` is rejected,
+the skill and CLI do not match; use the isolated installation above rather
+than upgrading global packages. This is not an Ubuntu or Docker diagnostic.
+Docker packages the worker, not the host launcher; check `docker info` separately.
+
 **Use a published image instead of building.** If the selected stable release
 has a successful **Publish NFV container** run, use the exact GHCR digest from
 that run's summary or `nfv-image-reference` artifact. The recorded source SHA
