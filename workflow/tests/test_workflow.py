@@ -1188,6 +1188,28 @@ class TemplateTests(unittest.TestCase):
     def lock(self):
         return (self.template / "nfv-pr-review.lock.yml").read_text(encoding="utf-8")
 
+    def test_budget_capture_supports_legacy_runtime_api(self):
+        from dataclasses import asdict
+        compiled = next(line.strip()[5:] for line in self.lock().splitlines()
+                        if line.strip().startswith('run: "') and "NFV_REVIEW_BUDGETS=" in line)
+        legacy = SimpleNamespace(audit_limits=audit_limits, BUDGET_VARIABLES=cli.BUDGET_VARIABLES)
+        for source in (self.source(), json.loads(compiled)):
+            command = re.search(r'NFV_REVIEW_BUDGETS="\$\((python -c .*?)\)"', source)[1]
+            script = shlex.split(command)[2]
+            for env in ({}, {"NFV_PROOF_ROUNDS": "7"},
+                        {"NFV_REVIEW_BUDGETS": '{"proof_rounds":9}', "NFV_PROOF_ROUNDS": "2"}):
+                with self.subTest(compiled=source != self.source(), env=env), \
+                        patch.dict(os.environ, env, clear=True), \
+                        patch.dict(sys.modules, {"nfv_workflow.cli": legacy}), \
+                        redirect_stdout(io.StringIO()) as output:
+                    exec(script, {})
+                    limits = asdict(audit_limits())
+                    self.assertEqual(json.loads(output.getvalue()),
+                                     {field: limits[field] for _, field in cli.BUDGET_VARIABLES})
+            with patch.dict(os.environ, {"NFV_PROOF_ROUNDS": "invalid"}, clear=True), \
+                    patch.dict(sys.modules, {"nfv_workflow.cli": legacy}), self.assertRaises(Abstain):
+                exec(script, {})
+
     def test_manual_lean_benchmark_never_runs_on_prs_or_nightly_events(self):
         source = (self.template / "nfv-lean-bench.yml").read_text(encoding="utf-8")
         triggers = source.split("\non:\n", 1)[1].split("\npermissions:\n", 1)[0]

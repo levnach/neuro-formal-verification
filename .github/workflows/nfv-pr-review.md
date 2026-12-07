@@ -247,7 +247,7 @@ steps:
       Path("nfv-input.json").write_text(json.dumps(index, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
       PY
       fi
-      NFV_REVIEW_BUDGETS="$(python -c 'import json; from dataclasses import asdict; from nfv_workflow.cli import review_limits, BUDGET_VARIABLES; limits = asdict(review_limits()); print(json.dumps({field: limits[field] for _, field in BUDGET_VARIABLES}, separators=(",", ":")))')"
+      NFV_REVIEW_BUDGETS="$(python -c 'import json; from dataclasses import asdict; from nfv_workflow.cli import audit_limits, BUDGET_VARIABLES; limits = asdict(audit_limits()); print(json.dumps({field: limits[field] for _, field in BUDGET_VARIABLES}, separators=(",", ":")))')"
       {
         echo "NFV_BUNDLE=$bundle"
         echo "NFV_COLLECTION_STATUS=$collection"

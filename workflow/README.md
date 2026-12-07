@@ -43,7 +43,8 @@ even after merge. Retries require an explicit rerun. Both sessions require
 
 **Installation:** [Onboarding](ONBOARDING.md).
 Installation and upgrades default to the latest published stable NFV release,
-resolved once to an immutable commit SHA.
+resolved once to an immutable commit SHA. Keep the workflow package and
+`NFV_RELEASE_SHA` pinned to that same commit.
 
 NFV releases are public and need no separate download credential. Inference uses
 the configured Copilot PAT or explicitly approved organization billing; client
@@ -150,6 +151,14 @@ These installs and the build download trusted NFV source temporarily; no
 user-maintained NFV checkout or prebuilt registry image is assumed. They do
 not run inference. Keep the SHA-pinned launcher, skill, guide and image together
 when upgrading.
+
+Loading the skill does not install its launcher. Before collecting a PR, run
+`"$NFV_HOME/venv/bin/nfv-workflow" local start --help` and confirm `--pr`,
+`--runtime` and `--backend` are available. Always use that absolute executable,
+not a global `nfv-workflow` found on PATH. If `local` or `start` is rejected,
+the skill and CLI do not match; use the isolated installation above rather
+than upgrading global packages. This is not an Ubuntu or Docker diagnostic.
+Docker packages the worker, not the host launcher; check `docker info` separately.
 
 **Use a published image instead of building.** If the selected stable release
 has a successful **Publish NFV container** run, use the exact GHCR digest from

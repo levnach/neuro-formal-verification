@@ -149,7 +149,8 @@ class ReleaseTests(unittest.TestCase):
             if path.suffix.lower() in {".md", ".rst"} or name in {"PRIVACY", "NOTICE.txt"}:
                 with self.subTest(path=name):
                     text = path.read_text(encoding="utf-8")
-                    self.assertNotRegex(text, r"(?i)audit")
+                    # Preserve the executable legacy API name, not its terminology in prose.
+                    self.assertNotRegex(text, r"(?i)audit(?!_limits\b)")
                     self.assertNotRegex(text, r"(?i)(?<!neuro-)formal code review")
 
     def test_tracked_source_headers_and_no_prebuilt_runtime_binaries(self):
