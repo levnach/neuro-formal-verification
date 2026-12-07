@@ -134,7 +134,8 @@ def prepare(dataset, output, release, model, repo, run_id, attempt, limits=None,
            "release_sha": release, "model": model, "limits": asdict(limits),
            "dataset_sha256": hashlib.sha256(Path(dataset).read_bytes()).hexdigest(),
            "tool": "nfv", "backend": backend,
-           "started_at": now(), "total": count, "shards": shards, "billing": "personal-pat"}
+           "started_at": now(), "total": count, "shards": shards,
+           "billing": "organization" if execution == "actions" else "personal-pat"}
     if execution == "local":
         run["execution"] = "local"
     from .inference_policy import inference_policy
