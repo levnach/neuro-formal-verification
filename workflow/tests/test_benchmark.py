@@ -330,6 +330,16 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(manifest["run"], run)
         self.assertFalse(limits.minimize_assumptions)
 
+    def test_preparation_records_actions_billing_without_changing_local_billing(self):
+        for execution, billing in (("actions", "organization"), ("local", "personal-pat")):
+            with self.subTest(execution=execution):
+                prepared = self.directory / execution
+                run = benchmark.prepare(self.dataset, prepared, RELEASE, "test-model", REPO,
+                                        1, 1, count=5, execution=execution)
+                manifest, _ = benchmark.prepared_cases(prepared)
+                self.assertEqual(run["billing"], billing)
+                self.assertEqual(manifest["run"]["billing"], billing)
+
     def test_long_entry_budgets_use_smaller_snapshot_bound_shards(self):
         limits = Limits(syntax_rounds=12, proof_rounds_verif=12, proof_rounds=12,
                         num_refut=1, verifier_timeout=120, model_timeout=1200, entry_seconds=9000)
