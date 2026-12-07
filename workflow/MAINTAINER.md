@@ -132,9 +132,11 @@ full `sha-<commit>` tags are published; no `latest` tag is maintained. Existing
 tags are refused. Failures may leave a partial publication; inspect and
 reconcile it manually rather than rerunning or overwriting images.
 
-The run summary and `nfv-image-reference` artifact record the pullable digest,
-with the release version and full source SHA in the summary. Clients must pin
-that digest and use a matching launcher/skill revision. Digest and source labels
+After pushing, publication resolves both exact registry tags and requires a
+valid, matching SHA-256 digest; it does not select a local image's first
+`RepoDigests` entry. The run summary and `nfv-image-reference` artifact record
+that pullable digest, with the release version and full source SHA in the
+summary. Clients must pin that digest and use a matching launcher/skill revision. Digest and source labels
 are provenance, not independent proof of source/image equivalence. Registry
 tags can be changed by other package writers; restrict package write access.
 An administrator may need to allow Actions package creation, grant this
