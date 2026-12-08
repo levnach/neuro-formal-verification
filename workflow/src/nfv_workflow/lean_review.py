@@ -480,11 +480,10 @@ async def run_property(claim, bundle, chat, directory, limits, verifier=None):
 
 def validate_evidence(evidence, bundle):
     """Static trusted-publisher replay; never starts proof search or executes PR code."""
-    from .general import select_properties
+    from .general import validate_selected_claim
 
     claim, translation = evidence["candidate"], evidence["translation"]
-    if select_properties([claim], bundle)[0]["id"] != claim["id"]:
-        raise Abstain("Lean property identity changed")
+    validate_selected_claim(claim, bundle)
     mapped = validate_translation(translation, claim, bundle)
     if translation.get("backend") != "lean" or mapped != evidence["source_map"]:
         raise Abstain("Lean backend or source provenance changed")

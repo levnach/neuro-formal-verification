@@ -60,6 +60,21 @@ def mask(source, language=None):
     return pattern.sub(lambda match: "".join("\n" if c == "\n" else " " for c in match[0]), source)
 
 
+def source_quote(bundle, path, quote, span):
+    record = bundle["sources"][path]
+    first = record.get("line_start", 1)
+    lines = record["text"].splitlines()
+    text = "\n".join(lines[span[0] - first:span[1] - first + 1])
+    matches = list(re.finditer(r"\s+".join(re.escape(word) for word in quote.split()), text))
+    if len(matches) != 1:
+        raise Abstain("Source quote must identify one exact location in the captured function; "
+                      "include more surrounding source to disambiguate")
+    match = matches[0]
+    low = span[0] + text.count("\n", 0, match.start())
+    high = span[0] + text.count("\n", 0, match.end() - 1)
+    return {"path": path, "lines": list(range(low, high + 1)), "text": match[0]}
+
+
 def comment_start(lines, declaration):
     first = declaration
     while first > 1:

@@ -21,7 +21,7 @@ from .model import normalize, validate_claim
 from .outcomes import (EXHAUSTED, INVALID, REFUTED, VERIFIED, InfrastructureFailure,
                        InferenceFailure, ResourcesExhausted)
 from .source_context import (LANGUAGES, caller_first, check_request, diagnostics,
-                             function_catalog, quoted_context, scoped_context)
+                             function_catalog, quoted_context, scoped_context, source_quote)
 ALIASES = {"c++": "cpp", "c#": "csharp", "js": "javascript", "ts": "typescript", "py": "python",
            "rs": "rust"}
 
@@ -130,6 +130,8 @@ def select_properties(raw, bundle, rejected=None):
                 value = {**value, "path": fn["path"], "lines": fn["lines"]}
                 source_span = (fn["first"], fn["last"])
             path = validate_claim(value, bundle, allow_inferred=True, source_span=source_span)
+            bound_quote = (source_quote(bundle, path, value["quote"], source_span)
+                           if source_span and value.get("origin") == "source" else None)
             language = str(value.get("language") or LANGUAGES.get(Path(path).suffix.lower(), "")).lower()
             language = ALIASES.get(language, language)
             expected = LANGUAGES.get(Path(path).suffix.lower())
@@ -151,12 +153,22 @@ def select_properties(raw, bundle, rejected=None):
         for field in ("origin", "function_id"):
             if field in value:
                 claim[field] = value[field]
+        if bound_quote is not None:
+            claim["source_quote"] = bound_quote
         claim["language"] = language
-        claim["id"] = hashlib.sha256(json.dumps(claim, sort_keys=True).encode()).hexdigest()[:20]
+        identity = {key: value for key, value in claim.items() if key != "source_quote"}
+        claim["id"] = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()[:20]
         selected.append(claim)
         if len(selected) == 10:
             break
     return caller_first(bundle, selected)
+
+
+def validate_selected_claim(claim, bundle):
+    rebound = select_properties([claim], bundle)[0]
+    if (rebound["id"] != claim["id"] or "source_quote" in claim
+            and rebound.get("source_quote") != claim["source_quote"]):
+        raise Abstain("Property identity or captured source quote changed")
 
 
 def save(path, value):
@@ -663,8 +675,7 @@ def validate_verification(evidence, bundle):
     if evidence.get("backend", "dafny") != "dafny":
         raise Abstain("Unsupported verification backend")
     claim = evidence["candidate"]
-    if select_properties([claim], bundle)[0]["id"] != claim["id"]:
-        raise Abstain("Verified property identity changed")
+    validate_selected_claim(claim, bundle)
     translation = evidence["translation"]
     original = translation["model"]
     plan = evidence.get("annotation_plan", [])
@@ -691,8 +702,7 @@ def validate_finding(finding, bundle):
         raise Abstain("Unsupported refutation backend")
     from nfv.agent import refute
     claim = finding["candidate"]
-    if select_properties([claim], bundle)[0]["id"] != claim["id"]:
-        raise Abstain("General finding claim identity changed")
+    validate_selected_claim(claim, bundle)
     translation = finding["translation"]
     mapped = validate_translation(translation, claim, bundle)
     original = translation["model"]
