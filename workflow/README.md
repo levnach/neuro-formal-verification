@@ -66,6 +66,13 @@ attempt. A later source-context block retains that reservation.
 The workflows must exist in the target branch/PR merge ref; installing NFV does
 not add them to older branches.
 
+When no changed function is inspectable, a confirmed C/C++ comment-only change
+is recorded as `skipped`, with a reason and no analysis report or property
+outcomes. Confirmation compares captured immutable base/head code after masking
+comments. Missing context, unsupported boundaries and malformed source remain
+visible failures, not successful empty reviews. Local runs expose the same
+`skipped` status and do not produce a final report.
+
 <a id="upgrade-an-existing-installation"></a>
 
 **More:** [Configuration](REFERENCE.md#configure-github-agentic-workflows),
@@ -332,6 +339,12 @@ call and 1,800 seconds per property. Empty responses are terminal infrastructure
 failures, not formal outcomes or unfinished work. They are not retried as
 transient errors; remaining properties or benchmark entries still run.
 Infrastructure failures retain evidence and make the workflow unsuccessful.
+Dafny witness responses are checked before constructing proof inputs. Missing or
+malformed concrete values consume a witness slot without a proof attempt;
+their diagnostics and the preceding verification result remain in the evidence.
+Exhausting that search is not a proof of correctness. Unexpected NFV implementation
+exceptions retain their type and traceback as global infrastructure failures,
+not ordinary property outcomes, and prevent successful report publication.
 One `NFV_REVIEW_BUDGETS` repository JSON variable can set the same repair, witness
 and timeout limits for both backends and the benchmark; each run freezes its
 resolved configuration. Lean uses tactic-only proof repairs, with the separate

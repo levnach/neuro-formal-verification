@@ -283,7 +283,7 @@ def validate_infrastructure_failure(directory, case, run):
                 or report["limits"] != run["limits"] or report.get("inference") != run.get("inference")
                 or report["properties"] or report["findings"] or report["verified"] or report["failures"]
                 or len(failures) != 1 or failures[0]["id"] != claims[0]["id"]
-                or failures[0]["kind"] not in ("inference", "verifier")
+                or failures[0]["kind"] not in ("inference", "verifier", "internal")
                 or report["errors"] != [failures[0]["diagnostic"]]):
             raise Abstain("Infrastructure failure disagrees with the settled native report")
     return failure

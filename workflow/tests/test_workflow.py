@@ -631,6 +631,33 @@ class PublicationTests(ScratchTest):
             render(report, data, self.url)
 
 class CollectionTests(unittest.TestCase):
+    def test_comment_only_skip_evidence_uses_immutable_base_and_head_blobs(self):
+        api = self.api()
+        original = api.request
+        base_sha = event()["pull_request"]["base"]["sha"]
+        requests = []
+        def request(path):
+            requests.append(path)
+            result = original(path)
+            if "/compare/" in path:
+                result["files"][0]["patch"] = "@@ -1 +1 @@\n-/* old */\n+/* new */"
+            if path == f"repos/owner/project/git/trees/{base_sha}?recursive=1":
+                result["tree"][0]["sha"] = "f" * 40
+            return result
+        def blob(repo, oid):
+            if oid == "f" * 40:
+                return "/* old */\nint f() { return 1; }\n"
+            if oid == "d" * 40:
+                return "/* new */\nint f() { return 1; }\n"
+            return "int f();\n"
+        api.request, api.blob = request, blob
+        result = collect(event(), api)
+        proof = result["comment_only_evidence"]["src/f.cpp"]
+        self.assertEqual(proof["head_blob_sha"], "d" * 40)
+        self.assertEqual(proof["base"]["blob_sha"], "f" * 40)
+        self.assertIn("/* old */", proof["base"]["text"])
+        self.assertIn(f"repos/owner/project/git/trees/{base_sha}?recursive=1", requests)
+
     def test_collects_python_module_context_without_importing_it(self):
         api = self.api()
         original = api.request

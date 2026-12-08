@@ -683,6 +683,15 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(summary["predictions"]["abstain"], 205)
         report_path = output / first["id"] / "report.json"
         report = cli.load(report_path)
+        report["infrastructure_failures"][0].update(kind="internal", error_type="TypeError",
+                                                    traceback="Retained implementation traceback")
+        cli.save(report_path, report)
+        failure_path = output / first["id"] / "infrastructure-failure.json"
+        failure = cli.load(failure_path)
+        failure["report_sha256"] = hashlib.sha256(report_path.read_bytes()).hexdigest()
+        cli.save(failure_path, failure)
+        internal = benchmark.summarize(self.prepared, self.evidence, self.directory / "internal")
+        self.assertEqual(internal["infrastructure_failures"], 1)
         report["errors"] = ["changed failure"]
         cli.save(report_path, report)
         with self.assertRaisesRegex(Abstain, "report changed"):
