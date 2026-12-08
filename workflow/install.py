@@ -13,6 +13,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import time
 from urllib.parse import quote
 
 
@@ -361,14 +362,49 @@ class Installer:
     def disable_reviewer(self):
         try:
             self.run("gh", "workflow", "disable", WORKFLOW, "--repo", self.repository)
-            state = self.api(f"repos/{self.repository}/actions/workflows/{WORKFLOW}")["state"]
-            if state != "disabled_manually":
-                raise InstallError(f"Unexpected reviewer state: {state}")
+            self.confirm_reviewer_state("disabled_manually")
         except InstallError as error:
             raise InstallError(
                 "NFV is not confirmed disabled. Leave NFV_RELEASE_SHA unset and retry "
                 f"post-merge activation after workflow registration.\n{error}"
             ) from error
+
+    def confirm_reviewer_state(self, expected):
+        observed = []
+        for attempt in range(5):
+            try:
+                record = self.api(f"repos/{self.repository}/actions/workflows/{WORKFLOW}")
+            except InstallError as error:
+                raise InstallError(
+                    f"Expected reviewer state {expected}; observed states: {json.dumps(observed)}; {error}"
+                ) from error
+            observed.append(record.get("state"))
+            if observed[-1] == expected:
+                return
+            if attempt < 4:
+                time.sleep(2)
+        raise InstallError(f"Expected reviewer state {expected}; observed states: {json.dumps(observed)}")
+
+    def enable_reviewer(self):
+        try:
+            self.run("gh", "workflow", "enable", WORKFLOW, "--repo", self.repository)
+            self.confirm_reviewer_state("active")
+        except InstallError as error:
+            try:
+                self.disable_reviewer()
+            except InstallError as rollback:
+                raise InstallError(
+                    f"NFV enablement was not confirmed: {error}\n"
+                    f"Safety disablement also failed: {rollback}\n"
+                    f"Reviewer may still be active. Disable it manually: "
+                    f"gh workflow disable {WORKFLOW} --repo {self.repository}. "
+                    "NFV_RELEASE_SHA was left set."
+                ) from error
+            raise InstallError(
+                f"NFV enablement was not confirmed: {error}\n"
+                "Reviewer is confirmed disabled; NFV_RELEASE_SHA was left set. Retry activation after review."
+            ) from error
+
 
     def check_package_source(self, source, release, path):
         if not re.search(rf"(?m)^source: {re.escape(PACKAGE)}/workflow@{release}\r?$", source):
@@ -427,9 +463,7 @@ class Installer:
         self.run("gh", "variable", "set", "NFV_RELEASE_SHA", "--repo", self.repository, "--body", release)
         if self.runtime_pin() != release:
             raise InstallError("Runtime pin read-back failed. Leave NFV disabled.")
-        self.run("gh", "workflow", "enable", WORKFLOW, "--repo", self.repository)
-        if self.api(f"repos/{self.repository}/actions/workflows/{WORKFLOW}")["state"] != "active":
-            raise InstallError("NFV enablement was not confirmed.")
+        self.enable_reviewer()
         print(f"NFV is enabled with {billing} billing. No audit was started. Use a separate, approved pilot PR.")
 
     def install(self, default_branch):

@@ -56,7 +56,10 @@ for variables, and [PRIVACY](../PRIVACY) for data handling.
 4. **Merge and activate.** After approval and merge, use the installer's printed
    `--enable-after-merge` command. It disables the registered reviewer, validates
    the merged configuration and matching package pins, sets and reads back
-   `NFV_RELEASE_SHA`, then enables and verifies `active`. Leave it gated off or
+   `NFV_RELEASE_SHA`, then enables and verifies `active` with bounded state
+   read-back retries. Unconfirmed enablement triggers a safety disable; diagnostics
+   retain observed states and explicitly report if disablement also fails.
+   The runtime pin remains set after this rollback. Leave it gated off or
    disabled if any check fails. Keep unrelated CI enabled and NFV advisory,
    never a required merge check.
 
