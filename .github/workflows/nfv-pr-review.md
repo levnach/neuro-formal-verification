@@ -29,7 +29,7 @@ permissions:
   contents: read
   pull-requests: read
   issues: read
-  copilot-requests: none
+  copilot-requests: write
 engine:
   id: copilot
   version: "1.0.103"
@@ -119,7 +119,7 @@ jobs:
       contents: read
       issues: read
       pull-requests: read
-      copilot-requests: none
+      copilot-requests: write
     uses: ./.github/workflows/nfv-source-context.lock.yml
     secrets:
       COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}

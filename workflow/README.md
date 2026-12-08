@@ -50,6 +50,10 @@ NFV releases are public and need no separate download credential. Inference uses
 the configured Copilot PAT or explicitly approved organization billing; client
 repository access and publication use the job-scoped Actions token.
 New installations default to `gpt-5.6-sol`; an explicit approved model overrides it.
+This repository reuses the same workflows for organization-billed self-review;
+the installer still defaults client installations to PAT billing and rewrites
+the workflow permissions for the selected mode. See
+[self-review configuration](MAINTAINER.md#self-review-configuration).
 
 The PR workflow sources and generated locks use pinned gh-aw **v1.4.5**
 (an upstream prerelease containing the reusable-call accounting fix). The reusable
@@ -71,6 +75,13 @@ This repository additionally enforces a
 admission checks writer authorization before either inference session, separately
 from asynchronous draft conversion. This repository-specific check does not
 change admission in client installations; fork PRs remain ineligible everywhere.
+
+When no changed function is inspectable, a confirmed C/C++ comment-only change
+is recorded as `skipped`, with a reason and no analysis report or property
+outcomes. Confirmation compares captured immutable base/head code after masking
+comments. Missing context, unsupported boundaries and malformed source remain
+visible failures, not successful empty reviews. Local runs expose the same
+`skipped` status and do not produce a final report.
 
 <a id="upgrade-an-existing-installation"></a>
 
@@ -338,6 +349,12 @@ call and 1,800 seconds per property. Empty responses are terminal infrastructure
 failures, not formal outcomes or unfinished work. They are not retried as
 transient errors; remaining properties or benchmark entries still run.
 Infrastructure failures retain evidence and make the workflow unsuccessful.
+Dafny witness responses are checked before constructing proof inputs. Missing or
+malformed concrete values consume a witness slot without a proof attempt;
+their diagnostics and the preceding verification result remain in the evidence.
+Exhausting that search is not a proof of correctness. Unexpected NFV implementation
+exceptions retain their type and traceback as global infrastructure failures,
+not ordinary property outcomes, and prevent successful report publication.
 One `NFV_REVIEW_BUDGETS` repository JSON variable can set the same repair, witness
 and timeout limits for both backends and the benchmark; each run freezes its
 resolved configuration. Lean uses tactic-only proof repairs, with the separate
@@ -450,7 +467,8 @@ Local benchmark setup and explicitly approved
 [local nfv-micro-bench](MAINTAINER.md#local-nfv-micro-bench); they are separate
 from reviewing a PR.
 The independent [micro-benchmark](MAINTAINER.md#nightly-nfv-micro-bench) does not
-run in client repositories; its Discussion dashboard receives append-only
+run in client repositories and uses organization-level Copilot billing through
+the job-scoped Actions token; its Discussion dashboard receives append-only
 snapshot comments. Its [README statistics card](MAINTAINER.md#readme-statistics-card-github-pages)
 refreshes from persistent archives through GitHub Pages without per-run commits.
 The public leaderboard and README card temporarily withhold Lean results until
