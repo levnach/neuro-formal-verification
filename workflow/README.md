@@ -66,6 +66,13 @@ attempt. A later source-context block retains that reservation.
 The workflows must exist in the target branch/PR merge ref; installing NFV does
 not add them to older branches.
 
+When no changed function is inspectable, a confirmed C/C++ comment-only change
+is recorded as `skipped`, with a reason and no analysis report or property
+outcomes. Confirmation compares captured immutable base/head code after masking
+comments. Missing context, unsupported boundaries and malformed source remain
+visible failures, not successful empty reviews. Local runs expose the same
+`skipped` status and do not produce a final report.
+
 <a id="upgrade-an-existing-installation"></a>
 
 **More:** [Configuration](REFERENCE.md#configure-github-agentic-workflows),
