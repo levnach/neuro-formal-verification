@@ -16,7 +16,7 @@ workflows for self-review, with organization billing in all three
 The installer defaults to PAT billing for clients and rewrites these permissions
 unless organization billing is explicitly selected.
 
-The self-review configuration is `NFV_MODEL=claude-opus-5.5` and
+The self-review configuration is `NFV_MODEL=gpt-5.6-sol` and
 `NFV_BACKEND=dafny`. The organization must allow CLI billing and the selected
 model; permission declarations alone do not prove policy or model access.
 Inference uses the job-scoped Actions token, without PAT fallback.
@@ -27,7 +27,7 @@ then set and read back the approved runtime release before enabling. The
 selected stable runtime is v0.1.5:
 
 ```text
-gh variable set NFV_MODEL --repo microsoft/neuro-formal-verification --body claude-opus-5.5
+gh variable set NFV_MODEL --repo microsoft/neuro-formal-verification --body gpt-5.6-sol
 gh variable get NFV_MODEL --repo microsoft/neuro-formal-verification
 gh variable set NFV_BACKEND --repo microsoft/neuro-formal-verification --body dafny
 gh variable get NFV_BACKEND --repo microsoft/neuro-formal-verification
