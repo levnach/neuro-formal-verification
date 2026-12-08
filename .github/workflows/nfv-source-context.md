@@ -13,7 +13,7 @@ permissions:
   contents: read
   pull-requests: read
   issues: read
-  copilot-requests: none
+  copilot-requests: write
 engine:
   id: copilot
   version: "1.0.103"

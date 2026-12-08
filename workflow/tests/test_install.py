@@ -46,6 +46,7 @@ class FakeCLI:
             source = source.replace("vars.NFV_BACKEND", "vars.LEGACY_UNUSED")
         if path.endswith(".lock.yml"):
             return source
+        source = INSTALL.configure_copilot_permissions(source, path, "pat")
         if self.case.get("organization_billing"):
             source = INSTALL.configure_copilot_permissions(source, path, "organization")
         if self.case.get("mismatched_billing") and path.endswith("nfv-pr-review.md"):
@@ -511,6 +512,13 @@ async function scan(conclusion) {
         self.assertIsNone(error)
         self.assertIn("organization billing", output)
         self.assertIn(["gh", "aw", "compile", "nfv-source-context", "nfv-pr-review", "--approve"], calls)
+
+    def test_default_install_rewrites_organization_billed_sources_to_pat(self):
+        error, _, _ = self.run_case(organization_billing=True, expected_billing="pat")
+        self.assertIsNone(error)
+        for path in INSTALL.BILLING_SCOPES:
+            source = (self.last_root / path).read_text(encoding="utf-8")
+            self.assertEqual(INSTALL.workflow_billing(source, path), "pat")
 
     def test_organization_billing_still_requires_org_owner(self):
         error, calls, _ = self.run_case(billing="organization", missing_secret=True, personal_repo=True)

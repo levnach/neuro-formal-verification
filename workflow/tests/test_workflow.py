@@ -1577,16 +1577,21 @@ class TemplateTests(unittest.TestCase):
         self.assertIn('root / "collection-status.json"', post)
         self.assertNotIn('load("nfv-context-input.json")', post)
 
-    def test_billing_defaults_preserve_pat_auth_and_allow_an_org_billed_caller(self):
+    def test_self_review_uses_organization_billing_without_pat_fallback(self):
         source, lock = self.source(), self.lock()
         worker = (self.template / "nfv-source-context.md").read_text(encoding="utf-8")
-        self.assertIn("  copilot-requests: none\n", source)
-        self.assertIn("      copilot-requests: none\n", source)
-        self.assertIn("  copilot-requests: none\n", worker)
+        self.assertIn("  copilot-requests: write\n", source)
+        self.assertIn("      copilot-requests: write\n", source)
+        self.assertIn("  copilot-requests: write\n", worker)
         self.assertIn("      COPILOT_GITHUB_TOKEN:\n        required: false\n", worker)
         for compiled in (lock, (self.template / "nfv-source-context.lock.yml").read_text(encoding="utf-8")):
-            self.assertNotRegex(compiled, r"(?m)^\s+copilot-requests: write$")
-            self.assertIn("secrets.COPILOT_GITHUB_TOKEN", compiled)
+            for name in ("agent", "detection"):
+                with self.subTest(workflow=compiled == lock, job=name):
+                    job = re.search(rf"(?ms)^  {name}:\n(.*?)(?=^  \S|\Z)", compiled)[1]
+                    self.assertIn("      copilot-requests: write", job)
+                    tokens = re.findall(r"(?m)^          COPILOT_GITHUB_TOKEN: (.+)$", job)
+                    self.assertEqual(tokens, ["${{ github.token }}"])
+                    self.assertIn("          S2STOKENS: true\n", job)
 
     def test_nightly_inference_uses_only_organization_billed_actions_tokens(self):
         caller = (self.template / "nfv-micro-bench.yml").read_text(encoding="utf-8")

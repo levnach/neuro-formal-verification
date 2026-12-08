@@ -8,6 +8,39 @@ To review a PR, choose [AW-based or Docker-based review](README.md#choose-how-to
 Installing the AW reviewer in a repository? Use [onboarding](ONBOARDING.md).
 Repository variables and secrets are in [configuration](REFERENCE.md).
 
+## Self-review configuration
+
+This repository uses the existing `nfv-pr-review` and `nfv-source-context`
+workflows for self-review, with organization billing in all three
+`copilot-requests` permission scopes. There are no separate self-review copies.
+The installer defaults to PAT billing for clients and rewrites these permissions
+unless organization billing is explicitly selected.
+
+The self-review configuration is `NFV_MODEL=gpt-5.6-sol` and
+`NFV_BACKEND=dafny`. The organization must allow CLI billing and the selected
+model; permission declarations alone do not prove policy or model access.
+Inference uses the job-scoped Actions token, without PAT fallback.
+
+Keep the reviewer disabled while merging its configuration PR. After merge and
+approval to activate, verify the merged source and compiled billing permissions,
+then set and read back the approved runtime release before enabling. The
+selected stable runtime is v0.1.5:
+
+```text
+gh variable set NFV_MODEL --repo microsoft/neuro-formal-verification --body gpt-5.6-sol
+gh variable get NFV_MODEL --repo microsoft/neuro-formal-verification
+gh variable set NFV_BACKEND --repo microsoft/neuro-formal-verification --body dafny
+gh variable get NFV_BACKEND --repo microsoft/neuro-formal-verification
+gh variable set NFV_RELEASE_SHA --repo microsoft/neuro-formal-verification --body ea8bcabad0a96102a448269c6f76ee0b90fe6bcf
+gh variable get NFV_RELEASE_SHA --repo microsoft/neuro-formal-verification
+```
+
+These are maintainer-owned workflow sources, not a client package installation;
+the generic installer's package-pin activation checks do not apply. Do not
+reinstall the package over these sources. Leave unrelated workflows and their
+settings unchanged. Activation and a separate billable pilot require approval;
+NFV remains advisory, never a required merge check.
+
 ## Connected NFV workflows
 
 AW review, local review and the benchmark share the native PR-review engine,
