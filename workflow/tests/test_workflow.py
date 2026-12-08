@@ -1410,6 +1410,16 @@ class TemplateTests(unittest.TestCase):
             template = (self.template / f"{name}.md").read_text(encoding="utf-8")
             self.assertIn('--event "$GITHUB_EVENT_PATH" --event-snapshot', template)
 
+    def test_repository_contributor_policy_gates_reservation_without_changing_client_defaults(self):
+        for text in (self.source(), self.lock()):
+            block = text.split("\n  nfv_admission:", 1)[1].split("\n  repository_context:", 1)[0]
+            self.assertIn("if: github.repository == 'microsoft/neuro-formal-verification'", block)
+            self.assertIn("github.repository != 'microsoft/neuro-formal-verification'", block)
+            self.assertIn("steps.contributor_policy.outputs.allowed == 'true'", block)
+            self.assertLess(block.index("id: contributor_policy"), block.index("id: admit"))
+            self.assertIn("context.payload.action === 'ready_for_review'", block)
+            self.assertIn("canWrite(context.actor)", block)
+
     def test_budget_failure_precedes_admission_and_keeps_eligible_context_runnable(self):
         for name, job in (("nfv-pr-review", "nfv_admission"),
                           ("nfv-source-context", "nfv_budget_status")):
