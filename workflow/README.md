@@ -50,6 +50,10 @@ NFV releases are public and need no separate download credential. Inference uses
 the configured Copilot PAT or explicitly approved organization billing; client
 repository access and publication use the job-scoped Actions token.
 New installations default to `gpt-5.6-sol`; an explicit approved model overrides it.
+This repository reuses the same workflows for organization-billed self-review;
+the installer still defaults client installations to PAT billing and rewrites
+the workflow permissions for the selected mode. See
+[self-review configuration](MAINTAINER.md#self-review-configuration).
 
 The PR workflow sources and generated locks use pinned gh-aw **v1.4.5**
 (an upstream prerelease containing the reusable-call accounting fix). The reusable
