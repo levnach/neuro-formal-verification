@@ -33,8 +33,8 @@ CONTROL = {"if", "for", "while", "switch", "catch", "match", "with", "sizeof",
            "decltype", "noexcept", "return", "assert", "SASSERT", "VERIFY"}
 LITERAL_PREFIX = (
     r'//[^\n]*|/\*[\s\S]*?\*/|R"(?P<delimiter>[^ ()\\\t\r\n]{0,16})\([\s\S]*?\)(?P=delimiter)"'
-    r'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`')
-LITERALS = re.compile(LITERAL_PREFIX + r"|'(?:\\.|[^'\\])*'")
+    r'|"(?:\\[\s\S]|[^"\\])*"|`(?:\\[\s\S]|[^`\\])*`')
+LITERALS = re.compile(LITERAL_PREFIX + r"|'(?:\\[\s\S]|[^'\\])*'")
 RUST_LITERALS = re.compile(
     r'//[^\n]*|/\*[\s\S]*?\*/|r(?P<hashes>#{0,16})"[\s\S]*?"(?P=hashes)'
     r'|"(?:\\[\s\S]|[^"\\])*"' + r"|'(?:\\.|[^'\\\n])'")
