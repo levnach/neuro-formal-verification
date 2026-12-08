@@ -20,6 +20,24 @@ If this skill is copied into another repository, read that guide from the same
 trusted NFV revision as the installed runtime. Never install dependencies from
 the repository being inspected.
 
+## Agent-led setup and review
+
+The user invokes this skill; handle setup/preflight and, after authorization,
+start/status/result/cancel rather than requiring the user to paste a setup
+script. Secure credential entry remains user-owned in a private terminal, never
+chat. A PR URL needs no target clone or fork; committed base/head mode needs the
+target Git repository. Do not prescribe creating a fork or public repository.
+
+Check existing Linux/WSL prerequisites before proposing missing dependency
+installation. Windows tools, personal skill discovery and credential
+environments are separate from WSL Copilot's. Never run Copilot as root.
+Inspect/compare existing personal skills without overwriting them; independently
+ensure the matching saved guide exists even if the skill already matches.
+Restart Copilot discovery after an approved skill refresh, not just the shell.
+Loading a skill is not installing a launcher, and refreshing instructions does
+not authorize changing a pinned runtime. Follow the guide for deliberate setup
+or refresh; do not silently substitute a development revision.
+
 ## Resolve the launcher first
 
 Before collecting PR metadata or preparing a run, resolve the separately
@@ -45,8 +63,28 @@ is a skill/CLI version mismatch, not evidence that Ubuntu or Docker is missing.
 For Docker, also check `docker info` and run
 `docker run --rm --network none TRUSTED_IMAGE local start --help`
 using the matching trusted image.
+Prefer a published digest recorded with the matching SHA in verified release
+notes or trusted publication artifacts/summary. A publication job can fail
+after pushing; consult reconciled release notes before declaring no image
+exists. Never use `latest` or assume every release has an image; a build from
+the same approved revision is a separately approved fallback.
 The container packages worker dependencies, but the host still needs the
 compatible launcher. These checks do not authorize or start inference.
+
+The user must export credentials **before** starting the launching agent.
+The launcher forwards nonempty exported `COPILOT_GITHUB_TOKEN` and `GH_TOKEN`
+to Docker by name, without their values in command arguments or a home mount.
+`GH_TOKEN` is optional source API authentication, not a second model token.
+The source collector reads it directly, with no `gh auth login` fallback;
+public API capture may work with it unset, subject to access/rate limits.
+Follow the guide's one-command-at-a-time hidden credential-entry procedure.
+Never read or print values, inspect container credentials, or relay raw
+sensitive errors. Shape/export checks must return booleans only. If exposed,
+credentials need revocation/rotation; unsetting them is not revocation.
+A matching-container SDK `get_auth_status` check without a model request can
+check sign-in, not model access, session creation or inference success. Report
+only necessary status; do not diagnose every auth failure as a missing export,
+change billing identity, or make an inference request as an unauthorized probe.
 
 ## Before starting
 
@@ -59,8 +97,8 @@ compatible launcher. These checks do not authorize or start inference.
    a branch tip for a published release.
 3. Recommend `gpt-5.6-sol` unless the user selects another model, and confirm the
    model and billing account. The local CLI requires an explicit `--model`.
-   Local compute avoids Actions minutes,
-   not Copilot inference credits. Do not switch from personal to organization
+   Local compute avoids Actions minutes; inference remains remote,
+   authenticated and billable. Do not switch from personal to organization
    billing or invent a credential fallback. Never receive, print, store in
    command arguments, or commit token values. Container inference uses runtime
    environment credentials, not a mount of the user's entire home directory.
@@ -81,7 +119,8 @@ compatible launcher. These checks do not authorize or start inference.
 
 ## Start and return immediately
 
-From the inspected repository, using the separately installed trusted CLI:
+For a committed change, from the inspected repository, using the separately
+installed trusted CLI:
 
 ```bash
 "$NFV_CLI" local start --base dev --head HEAD \
@@ -135,6 +174,10 @@ Use the same working directory, or the same explicit `--runs-dir` before the
 subcommand, on every invocation. Status is running, completed, failed or
 cancelled, with the phase and diagnostic when available. Logs contain
 per-property progress; saved native evidence is retained incrementally.
+Status timestamps may remain unchanged during analysis; that alone does not
+establish a stalled worker. Do not keep an outer agent active in a polling loop,
+restart to retrieve status/results, or retry failed inference without renewed
+authorization. Preserve the recorded launcher, runs directory and run ID.
 Cancellation targets only the run's owned worker/container, preserving evidence.
 Machine loss or termination without a final checkpoint is not successful.
 

@@ -106,120 +106,102 @@ supplied, label-blinded properties and do not exercise that extraction.
 
 ### Use the Dockerized skill from your repository
 
-You can stay in your existing repository checkout; no NFV clone or changes
-to your project's dependencies are required. A target checkout is not needed
-when reviewing a PR by URL. The skill and trusted launcher live in personal
-directories; the dependency image packages Python, the Copilot SDK, Dafny
+Ask your coding agent to load/invoke **nfv-local** and handle setup, preflight,
+start and later status/result requests. The shell commands below are a
+[secondary reference](#docker-setup-and-cli-reference), not a required manual
+copy/paste workflow. Loading a skill is not installing its runtime.
+
+For PR URL mode, no target checkout, clone or fork is needed. A clone or fork
+may serve your separate development workflow, but is not NFV setup. Committed
+`--base`/`--head` mode does require the target Git repository. No NFV clone or
+changes to your project's dependencies are required. The skill and launcher live
+in personal directories; the dependency image packages Python, the Copilot SDK, Dafny
 4.11.0/Z3 4.12.1 and Lean 4.19.0 with bundled Std, without Mathlib.
 
-Use Bash on Linux or WSL, with Python 3.11+ and venv support, Git, GitHub CLI,
-Copilot CLI and a running Docker daemon with Linux amd64 container support.
-Check these in the same terminal from which you launch Copilot:
-
-```bash
-python3 --version
-git --version
-gh auth status
-copilot --version
-docker info
-```
-
-Authenticate GitHub CLI with `gh auth login` if necessary. Do not run Copilot
-as root. Docker access is required for the launcher, not just image builds;
-the Docker group grants effectively root-level access and requires approval
-on managed machines. In WSL, use a Linux virtualenv rather than a Windows one.
+Use Copilot in Bash on Linux or WSL. Ask it to check existing Python 3.11+,
+venv support, Git, GitHub CLI authentication, Copilot CLI and Docker Linux amd64
+access before proposing any missing dependency installation. Do not blindly
+run package-manager installs or use `sudo`; elevate only when needed and
+approved, and never run Copilot as root. Docker group membership grants
+effectively root-level access and requires approval on managed machines.
+Windows installations do not establish WSL prerequisites; use a Linux virtualenv.
 
 **Choose a trusted revision.** Use the latest published stable NFV release that
 contains `nfv-workflow local start --pr`, resolved once to a full commit SHA,
 following [release selection](ONBOARDING.md#select-a-release). If no such release
 exists, stop or explicitly authorize testing a maintainer-provided development
-SHA. Never substitute the default branch tip. Replace `APPROVED_NFV_SHA` in the
-following prompt with that exact 40-character SHA.
+SHA. Never substitute the default branch tip.
 
-Start `copilot` from your own repository checkout and ask it:
+If a compatible personal skill already exists, load it. Otherwise ask the agent
+to install it from the approved SHA. This setup request does not authorize inference:
 
 > Install the personal nfv-local skill and its Docker runtime from
 > microsoft/neuro-formal-verification at APPROVED_NFV_SHA. Download that exact
 > revision's `.github/skills/nfv-local/SKILL.md` and `workflow/README.md`.
-> Install the skill under `~/.copilot/skills/nfv-local`; stop if an installation
-> already exists rather than overwriting it. Keep the matching README.md and an
-> isolated launcher virtualenv under `~/.local/share/nfv/APPROVED_NFV_SHA`.
+> Inspect any existing `~/.copilot/skills/nfv-local` installation and compare it
+> with the pinned source; do not overwrite it. Reuse it if it matches, otherwise
+> explain the difference and obtain approval before refreshing it. Independently
+> ensure the matching README.md is saved, even when reusing the skill. Keep it
+> and an isolated launcher virtualenv under `~/.local/share/nfv/APPROVED_NFV_SHA`.
 > Install both NFV packages from that revision, using only the workflow's
-> `[local]` extra on the host. Build the Docker image from the same pinned remote
-> Git context, tagged `nfv-local:APPROVED_NFV_SHA`. Check host and container
-> `local start --help`. Do not clone NFV into my checkout, install my repository's
+> `[local]` extra on the host, only if the matching launcher is missing.
+> Prefer the release's documented GHCR digest with matching source SHA; otherwise
+> explain the image availability and obtain approval to build that same revision.
+> Check prerequisites and both host and container `local start --help`.
+> Do not clone NFV into my checkout, install my repository's
 > dependencies, change repository files, start inference or publish anything.
 
-The setup agent can use GitHub's read-only contents API to download the skill
-and guide at the selected SHA. The launcher installation is:
-
-```bash
-NFV_SHA=APPROVED_NFV_SHA
-NFV_HOME="$HOME/.local/share/nfv/$NFV_SHA"
-python3 -m venv "$NFV_HOME/venv"
-"$NFV_HOME/venv/bin/python" -m pip install \
-  "neuro-formal-verification @ git+https://github.com/microsoft/neuro-formal-verification.git@$NFV_SHA" \
-  "neuro-formal-verification-workflow[local] @ git+https://github.com/microsoft/neuro-formal-verification.git@$NFV_SHA#subdirectory=workflow"
-docker build --platform linux/amd64 -t "nfv-local:$NFV_SHA" \
-  "https://github.com/microsoft/neuro-formal-verification.git#$NFV_SHA"
-```
-
-These installs and the build download trusted NFV source temporarily; no
-user-maintained NFV checkout or prebuilt registry image is assumed. They do
-not run inference. Keep the SHA-pinned launcher, skill, guide and image together
-when upgrading.
-
-Loading the skill does not install its launcher. Before collecting a PR, run
-`"$NFV_HOME/venv/bin/nfv-workflow" local start --help` and confirm `--pr`,
-`--runtime` and `--backend` are available. Always use that absolute executable,
-not a global `nfv-workflow` found on PATH. If `local` or `start` is rejected,
-the skill and CLI do not match; use the isolated installation above rather
-than upgrading global packages. This is not an Ubuntu or Docker diagnostic.
-Docker packages the worker, not the host launcher; check `docker info` separately.
-
-**Use a published image instead of building.** If the selected stable release
-has a successful **Publish NFV container** run, use the exact GHCR digest from
-that run's summary or `nfv-image-reference` artifact. The recorded source SHA
-must match the launcher, skill and guide. Publication instructions are in the
-[maintainer guide](MAINTAINER.md#publish-a-container).
-
-```bash
-NFV_IMAGE=ghcr.io/microsoft/neuro-formal-verification/nfv-local@sha256:APPROVED_IMAGE_DIGEST
-docker pull "$NFV_IMAGE"
-docker run --rm --network none "$NFV_IMAGE" local start --help
-```
-
-Skip `docker build` and use `--image "$NFV_IMAGE"` in place of
-`--image "nfv-local:$NFV_SHA"` below. Tell the setup/review agent to use this
-digest rather than build an image. Do not use `latest` or assume every release
-has an image. Publication currently supports Linux amd64 (including WSL2);
-registry visibility must be public for anonymous pulls.
+Restart the **Copilot session** after installing/refreshing a skill so discovery
+reloads; restarting only Bash does not reload Copilot's skills. WSL Copilot's
+personal skills and credential environment are distinct from Windows desktop
+Copilot's. A shell restart keeps the installed files but loses session variables;
+an already-running agent does not inherit later exports from another shell.
+Use the [discovery guidance](#add-the-skill-to-a-coding-agent) for other hosts.
+Refined skill instructions require a deliberate refresh; they do not silently
+upgrade or change a pinned runtime.
 
 ### Review a PR from your coding agent
 
-Restart Copilot so it discovers the skill. Before launching the new session,
-configure `COPILOT_GITHUB_TOKEN` securely in its terminal environment for the
-approved inference account; use `GH_TOKEN` for authenticated source API access.
-Never paste tokens into agent chat, shell command arguments or files. Copilot
-CLI sign-in or `gh auth login` alone does not configure these container
-environment variables. Do not let the agent print or retrieve token values.
-The Docker worker receives environment credentials, not your home directory;
-the inspected checkout is not mounted into it.
+Credential entry remains user-owned in a private terminal, never agent chat.
+Configure and **export** `COPILOT_GITHUB_TOKEN` for the approved inference
+account before starting the agent that launches NFV. Copilot CLI sign-in alone
+does not supply that variable to Docker. The launcher forwards nonempty exported
+`COPILOT_GITHUB_TOKEN` and `GH_TOKEN` by name (`--env KEY`), not values in command
+arguments; it mounts neither your home nor the inspected checkout.
 
-Ask Copilot, replacing the PR number, SHA, backend and model:
+`GH_TOKEN` is optional source GitHub API authentication, not a second model
+credential. The source collector reads it directly; `gh auth login` is not an
+automatic fallback. Public PR capture may work with it unset, subject to API
+access and rate limits. If authenticated capture is needed, use an approved
+source-access credential; do not switch accounts or billing as a workaround.
+See [safe credential entry](#safe-credential-entry-reference) when needed.
 
 Use `gpt-5.6-sol` unless you approve another model. Local launches require an
 explicit `--model`; they do not silently inherit the coding agent's own model.
+Ask Copilot, replacing the placeholders with approved values:
 
-> Use nfv-local to review https://github.com/OWNER/REPO/pull/NUMBER.
+> Load/invoke nfv-local to review https://github.com/OWNER/REPO/pull/NUMBER.
 > Use the launcher at ~/.local/share/nfv/APPROVED_NFV_SHA/venv/bin/nfv-workflow,
 > the matching guide at ~/.local/share/nfv/APPROVED_NFV_SHA/README.md,
-> Docker image nfv-local:APPROVED_NFV_SHA, backend APPROVED_BACKEND
-> (dafny or lean), and model APPROVED_MODEL. This is a PR review, not a benchmark.
-> Keep runs under ~/.local/share/nfv/runs. Confirm the PR scope, limits and billing
-> account and obtain my explicit authorization before starting inference.
-> Return the asynchronous run ID and keep the generated Markdown report local.
-> Do not execute PR code or publish anything.
+> Docker image ghcr.io/microsoft/neuro-formal-verification/nfv-local@sha256:APPROVED_IMAGE_DIGEST,
+> backend APPROVED_BACKEND (dafny or lean), model APPROVED_MODEL, and my approved
+> personal billing account. Use a 3600-second overall deadline, 1800 seconds per
+> property, 60 seconds per verifier call, 6 syntax and 10 proof repair rounds.
+> This is a PR review, not a benchmark. Keep runs under ~/.local/share/nfv/runs.
+> Handle setup and non-inference preflight; confirm this scope, billing and limits
+> and obtain my explicit authorization before starting inference.
+> Return the asynchronous run ID, directory and log path immediately.
+> Later status/result/cancel requests must reuse that launcher and runs directory.
+> Keep generated reports local and verbatim. Do not execute PR code or publish anything.
+
+The limits above are example limits to approve, not a credit or monetary cap.
+Docker packages compute/verifier dependencies; inference is still remote,
+authenticated and billable. A CLI help check proves interface compatibility,
+not authentication. A non-inference `get_auth_status` check using the installed
+SDK in the matching container can check sign-in and the approved identity;
+report only the required status, never tokens or raw sensitive diagnostics.
+It does **not** prove model access, successful session creation or inference.
+Do not make a model request as a preflight without authorization.
 
 The PR description, discussion and immutable comparison commit messages supply
 intent; `--intent-file` can add explicit intent. Open (including draft) and
@@ -227,37 +209,24 @@ merged `github.com` PRs are supported, including fork PRs for manual local
 review. Closed-unmerged PRs and other hosts fail explicitly. This does not
 change AW's automatic-review admission or fork restrictions.
 
-After authorizing the chosen scope, backend and model, the underlying launch
-command is:
-
-```bash
-"$NFV_HOME/venv/bin/nfv-workflow" local --runs-dir "$HOME/.local/share/nfv/runs" \
-  start --pr https://github.com/OWNER/REPO/pull/NUMBER \
-  --runtime docker --image "nfv-local:$NFV_SHA" \
-  --backend APPROVED_BACKEND --model APPROVED_MODEL --authorize-inference
-```
-
 `start` freezes the PR's base/head commits, description and captured source,
 then returns JSON containing a run ID, directory and log path. Later pushes,
 closure or merge do not replace that snapshot. The default overall deadline is
-six hours; agree on limits before starting. `--authorize-inference` records
-permission, not an AIC or monetary cap. Local compute avoids Actions minutes,
-not Copilot inference charges.
+six hours unless overridden; agree on limits before starting.
+`--authorize-inference` records permission, not an AIC or monetary cap.
 
 ### Retrieve the report or cancel
 
-Later ask the coding agent to check the recorded run ID or retrieve its report.
-It must reuse the same launcher and runs directory, not restart inference:
-
-```bash
-"$NFV_HOME/venv/bin/nfv-workflow" local --runs-dir "$HOME/.local/share/nfv/runs" status RUN_ID
-"$NFV_HOME/venv/bin/nfv-workflow" local --runs-dir "$HOME/.local/share/nfv/runs" result RUN_ID
-"$NFV_HOME/venv/bin/nfv-workflow" local --runs-dir "$HOME/.local/share/nfv/runs" cancel RUN_ID
-```
+Later ask: "Use nfv-local to check status for RUN_ID", "retrieve its report", or
+"cancel RUN_ID". The agent must reuse the recorded launcher and runs directory,
+not restart inference. Preserve the run ID, directory and log path across sessions.
 
 The detached worker continues after the conversation closes while the machine
 and Docker remain running. Status includes phases and failure diagnostics;
-`worker.log` retains progress. There is no automatic notification or resume.
+`worker.log` retains progress. A status timestamp can remain unchanged during
+analysis; that alone does not mean the worker is stalled. Return control instead
+of keeping an agent active in a polling loop. There is no automatic notification
+or resume. Do not retry failed inference without renewed authorization.
 Cancellation stops only the run's owned worker/container and preserves evidence.
 
 For a completed, error-free PR review, `result` returns `evidence/comment.md`
@@ -293,6 +262,137 @@ absolute path and the matching saved `README.md`: copied skills' relative guide
 links no longer resolve to NFV. A virtualenv activated in a separate terminal
 does not necessarily configure the agent's environment. Personal installations
 are not automatically available to cloud agents.
+
+### Docker setup and CLI reference
+
+The setup agent uses GitHub's read-only contents API for the pinned skill and
+guide. Check prerequisites in the same Linux/WSL environment used by the agent:
+
+```bash
+python3 --version
+python3 -m venv --help
+git --version
+gh auth status
+copilot --version
+docker info
+```
+
+Check venv creation actually works when installing the launcher; help alone does
+not prove the distribution's venv/ensurepip support is installed.
+Initialize these non-secret values again in each new shell, using the approved
+full SHA and digest (never `latest`):
+
+```bash
+NFV_SHA=APPROVED_NFV_SHA
+NFV_HOME="$HOME/.local/share/nfv/$NFV_SHA"
+NFV_CLI="$NFV_HOME/venv/bin/nfv-workflow"
+NFV_IMAGE=ghcr.io/microsoft/neuro-formal-verification/nfv-local@sha256:APPROVED_IMAGE_DIGEST
+NFV_RUNS="$HOME/.local/share/nfv/runs"
+```
+
+For a missing launcher only, install both trusted packages in its isolated venv;
+do not overwrite an existing installation or upgrade global packages:
+
+```bash
+python3 -m venv "$NFV_HOME/venv" &&
+"$NFV_HOME/venv/bin/python" -m pip install \
+  "neuro-formal-verification @ git+https://github.com/microsoft/neuro-formal-verification.git@$NFV_SHA" \
+  "neuro-formal-verification-workflow[local] @ git+https://github.com/microsoft/neuro-formal-verification.git@$NFV_SHA#subdirectory=workflow"
+```
+
+Prefer the selected release notes' verified GHCR digest and matching source SHA,
+or the trusted **Publish NFV container** summary/`nfv-image-reference` artifact.
+A failed publication job can fail *after* pushing; inspect reconciled release
+notes before concluding that no image exists. Never assume every release has an
+image. See [publication policy](MAINTAINER.md#publish-a-container).
+
+```bash
+docker pull "$NFV_IMAGE" &&
+docker run --rm --network none "$NFV_IMAGE" local start --help
+"$NFV_CLI" local start --help
+```
+
+Confirm both help outputs include `--pr`, `--runtime` and `--backend`.
+An image alone is not a host launcher. If no verified published digest is
+available, an approved build must use the same pinned remote Git context:
+
+```bash
+docker build --platform linux/amd64 -t "nfv-local:$NFV_SHA" \
+  "https://github.com/microsoft/neuro-formal-verification.git#$NFV_SHA" &&
+NFV_IMAGE="nfv-local:$NFV_SHA"
+```
+
+Check container help after a build too. Installs/builds download trusted NFV
+source temporarily, not inspected-repository dependencies. Keep launcher, image,
+skill and saved guide bound to the approved revision when upgrading.
+
+Only after explicit authorization, the agent's reference launch is:
+
+```bash
+"$NFV_CLI" local --runs-dir "$NFV_RUNS" start \
+  --pr https://github.com/OWNER/REPO/pull/NUMBER \
+  --runtime docker --image "$NFV_IMAGE" \
+  --backend APPROVED_BACKEND --model APPROVED_MODEL \
+  --timeout-seconds 3600 --property-seconds 1800 --verifier-timeout 60 \
+  --syntax-rounds 6 --proof-rounds 10 --authorize-inference
+```
+
+Subsequent commands do not launch inference:
+
+```bash
+"$NFV_CLI" local --runs-dir "$NFV_RUNS" status RUN_ID
+"$NFV_CLI" local --runs-dir "$NFV_RUNS" result RUN_ID
+"$NFV_CLI" local --runs-dir "$NFV_RUNS" cancel RUN_ID
+```
+
+### Safe credential entry reference
+
+The user, not the agent, enters credentials in a private Bash terminal with
+shell tracing/recording disabled. Never put values in chat, commands, files or
+history, or display them with `echo`, `env` or container inspection.
+**Run one command at a time.** First run only this command:
+
+```bash
+read -r -s -p 'Copilot token (hidden): ' COPILOT_GITHUB_TOKEN
+```
+
+At the hidden prompt, type only the credential and press Enter. Wait for the
+normal shell prompt to return; do not paste a multiline command block into
+`read`. Then run this separate command to finish the display line:
+
+```bash
+printf '\n'
+```
+
+Before exporting, this check reports booleans only and clears an empty or
+whitespace-containing value rather than passing it to a child process:
+
+```bash
+if [[ -n ${COPILOT_GITHUB_TOKEN:-} && $COPILOT_GITHUB_TOKEN != *[[:space:]]* ]]; then
+  export COPILOT_GITHUB_TOKEN
+  printf 'credential_present=true whitespace_free=true exported=true\n'
+else
+  unset COPILOT_GITHUB_TOKEN
+  printf 'credential_shape_valid=false; re-enter privately\n' >&2
+  false
+fi
+```
+
+This checks shape/export, not credential validity or model access. Use the same
+one-command-at-a-time procedure for `GH_TOKEN` only if source API authentication
+is needed. Configure credentials before launching Copilot; an existing agent
+cannot acquire new exports from an unrelated shell. Never ask an agent to
+retrieve stored credentials for you. If a value was exposed, revoke/rotate it
+on GitHub, replace any reused credential, and re-enter privately; `unset` alone
+does not revoke it. Do not share raw errors that may contain malformed values.
+
+| Symptom/check | Meaning and next action |
+|---|---|
+| Absolute launcher missing, or `local`/`start` rejected | Skill/CLI mismatch. Inspect the SHA-scoped install; never fall back to PATH or a development tip. |
+| `docker info` fails | Docker access/daemon problem, separate from CLI compatibility or model authentication. |
+| Source API access/rate-limit failure | Inspect source-access requirements; `GH_TOKEN` is optional for public access and `gh` sign-in is not a collector fallback. |
+| Credential absent, contains whitespace, or was not exported | Re-enter privately and export in the launch environment; never print the value. |
+| SDK sign-in succeeds but inference authentication fails | Sign-in is not session/model access. Preserve the failed run, report a sanitized diagnostic, and investigate without automatic inference retries or billing-account changes. |
 
 ## Choose a review backend
 
