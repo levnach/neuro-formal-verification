@@ -394,6 +394,10 @@ async function scan(conclusion) {
             installed = root / INSTALL.WORKFLOW_FILES[0]
             installed.parent.mkdir(parents=True)
             installed.write_text("Existing installation\n", encoding="utf-8")
+        for path, content in case.get("templates", {}).items():
+            template = root / path
+            template.parent.mkdir(parents=True, exist_ok=True)
+            template.write_text(content, encoding="utf-8", newline="\n")
         argv = ["--repository", "owner/project"]
         if phase == "install":
             if model is not None:
@@ -452,7 +456,32 @@ async function scan(conclusion) {
                        "--body", "gpt-5.6-sol"], calls)
         self.assertIn(["gh", "variable", "get", "NFV_MODEL", "--repo", "owner/project"], calls)
 
+    def test_default_client_template_is_preserved_without_executing_or_completing_it(self):
+        template = "## What and why\n<!-- run client-check -->\n## Validation\n- [ ] Tests passed\n"
+        for path in (".github/pull_request_template.md", "PULL_REQUEST_TEMPLATE.md",
+                     "docs/PULL_REQUEST_TEMPLATE.md"):
+            with self.subTest(path=path):
+                error, calls, _ = self.run_case(templates={path: template})
+                self.assertIsNone(error)
+                create = next(call for call in calls if call[:3] == ["gh", "pr", "create"])
+                body = create[create.index("--body") + 1]
+                self.assertTrue(body.startswith(template + "\n\n## NFV installation\n\n"))
+                self.assertIn(RELEASE, body)
+                self.assertIn("Leave NFV_RELEASE_SHA unset", body)
+                self.assertIn("--draft", create)
+                self.assertFalse(any("client-check" in call for call in calls))
+                staged = next(call for call in calls if call[:2] == ["git", "add"])
+                self.assertNotIn(path, staged)
 
+    def test_no_default_template_keeps_generic_body_or_requires_manual_selection(self):
+        for templates in ({}, {".github/PULL_REQUEST_TEMPLATE/change.md": "## Change\n"}):
+            with self.subTest(templates=templates):
+                error, calls, _ = self.run_case(templates=templates)
+                self.assertIsNone(error)
+                create = next(call for call in calls if call[:3] == ["gh", "pr", "create"])
+                body = create[create.index("--body") + 1]
+                self.assertIn("Install the NFV prototype", body)
+                self.assertEqual("Manual review required" in body, bool(templates))
 
     def test_selecting_backend_sets_and_reads_it_without_activating_or_starting_review(self):
         error, calls, _ = self.run_case(backend="lean")
