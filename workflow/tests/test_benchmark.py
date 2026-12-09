@@ -371,6 +371,54 @@ class BenchmarkTests(unittest.TestCase):
                 for field, value in configured.items():
                     self.assertEqual(manifest["run"]["limits"][field], value)
 
+    def test_roofline_freezes_isolated_settings_and_worker_uses_them(self):
+        from nfv_workflow.inference_policy import inference_policy
+
+        prepared = self.directory / "roofline"
+        with patch.dict(os.environ, {"NFV_REVIEW_BUDGETS": '{"proof_rounds":0}'}):
+            self.run_info = benchmark.prepare(
+                self.dataset, prepared, RELEASE, "claude-opus-5.5", REPO, 1, 1,
+                count=5, backend="lean", profile="roofline")
+        manifest, inputs = benchmark.prepared_cases(prepared)
+        self.assertEqual(self.run_info["limits"], benchmark.ROOFLINE_REVIEW_BUDGETS)
+        self.assertEqual(self.run_info["inference"], inference_policy("roofline"))
+        self.assertEqual((self.run_info["shard_size"], self.run_info["shards"], len(inputs)), (1, 5, 5))
+        self.assertEqual(manifest["run"], self.run_info)
+
+        def fake_audit(path, limits, options, *, render_report, backend):
+            self.assertEqual(inference_policy(), self.run_info["inference"])
+            self.assertEqual(backend, "lean")
+            directory = Path(path).parent
+            case = cli.load(directory / "input.json")
+            report = self.abstention_report(case)
+            report["backend"] = backend
+            cli.save(directory / "report.json", report)
+
+        environment = {**self.environment, "NFV_MODEL": "claude-opus-5.5"}
+        with patch.dict(os.environ, environment, clear=True), \
+                patch.object(benchmark, "audit", side_effect=fake_audit) as audit, \
+                patch.object(sandbox, "submit"), redirect_stdout(io.StringIO()):
+            result = benchmark.worker(prepared / "shards/0.json", self.directory / "worker")
+        self.assertTrue(result["completed"])
+        audit.assert_called_once()
+        self.assertEqual(inference_policy(), inference_policy("default"))
+        payload = cli.load(prepared / "shards/1.json")
+        payload["run"]["inference"]["reasoning_effort"] = "medium"
+        cli.save(self.directory / "tampered.json", payload)
+        with patch.dict(os.environ, environment, clear=True), patch.object(benchmark, "audit") as audit:
+            with self.assertRaisesRegex(Abstain, "inference settings changed"):
+                benchmark.worker(self.directory / "tampered.json", self.directory / "invalid-worker")
+        audit.assert_not_called()
+
+    def test_roofline_rejects_other_models_backends_and_budget_overrides(self):
+        for model, backend, limits in (("gpt-5.6-sol", "lean", None),
+                                       ("claude-opus-5.5", "dafny", None),
+                                       ("claude-opus-5.5", "lean", Limits())):
+            with self.subTest(model=model, backend=backend), self.assertRaisesRegex(Abstain, "Roofline"):
+                benchmark.prepare(self.dataset, self.directory / "invalid", RELEASE, model,
+                                  REPO, 1, 1, limits, count=5, backend=backend, profile="roofline")
+        self.assertFalse((self.directory / "invalid").exists())
+
     def test_preparation_shuffles_class_leaking_dataset_order(self):
         with patch.object(benchmark.random.SystemRandom, "shuffle") as shuffle:
             benchmark.prepare(self.dataset, self.directory / "fresh", RELEASE, "test-model", REPO, 1, 1)
@@ -1622,6 +1670,11 @@ class BenchmarkTests(unittest.TestCase):
         for name in ("NFV_PROOF_ROUNDS_VERIF", "NFV_NUM_REFUT", "NFV_MODEL_TIMEOUT"):
             self.assertIn(f"{name}: ${{{{ vars.{name} }}}}", coordinator)
         self.assertIn('review_budgets:', coordinator)
+        self.assertIn('options: ["default", "roofline"]', coordinator)
+        self.assertIn("NFV_BENCH_PROFILE: ${{ github.event_name == 'workflow_dispatch' && "
+                      "inputs.profile || 'default' }}", coordinator)
+        self.assertIn('--profile "$NFV_BENCH_PROFILE"', coordinator)
+        self.assertIn('test "$NFV_BENCH_PROFILE" = default', coordinator)
         self.assertIn('resume_run_id:', coordinator)
         self.assertIn('--pending-count "$RESUME_ENTRIES"', coordinator)
         self.assertIn('nfv-bench-resume-source-${{ steps.prepare.outputs.sweep_id }}', coordinator)

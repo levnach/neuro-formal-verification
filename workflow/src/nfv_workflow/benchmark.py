@@ -44,6 +44,23 @@ DASHBOARD_TITLE = "Nightly nfv-micro-bench evaluation dashboard"
 ARCHIVE_TITLE = "Nightly nfv-micro-bench evaluation archive"
 BACKENDS = ("dafny", "lean")
 LEAN_EVIDENCE_PROTOCOL = "native-lean-pr-review-v1"
+ROOFLINE_REVIEW_BUDGETS = asdict(Limits(
+    syntax_rounds=20, proof_rounds_verif=30, proof_rounds=30, num_refut=5,
+    verifier_timeout=600, model_timeout=3600, entry_seconds=18000,
+    minimize_assumptions=False))
+
+
+def run_inference_profile(run):
+    from .inference_policy import inference_policy
+
+    profile = run.get("profile", "default")
+    if profile == "roofline" and (
+            run["model"] != "claude-opus-5.5" or run_backend(run) != "lean"
+            or run["limits"] != ROOFLINE_REVIEW_BUDGETS):
+        raise Abstain("Roofline requires the fixed Lean/Opus budgets")
+    if run.get("inference") != inference_policy(profile):
+        raise Abstain("Benchmark inference settings changed after preparation")
+    return profile
 
 
 def run_backend(run):
@@ -105,7 +122,7 @@ def shard_size(limits):
 
 
 def prepare(dataset, output, release, model, repo, run_id, attempt, limits=None, *, count=TOTAL,
-            sample_seed="", backend="dafny", execution="actions"):
+            sample_seed="", backend="dafny", execution="actions", profile="default"):
     if execution not in ("actions", "local"):
         raise Abstain("Unsupported benchmark execution location")
     release, repo = sha(release), repository(repo)
@@ -121,6 +138,10 @@ def prepare(dataset, output, release, model, repo, run_id, attempt, limits=None,
         raise Abstain("Use an explicitly configured benchmark model")
     if not all(re.fullmatch(r"[1-9]\d*", str(value)) for value in (run_id, attempt)):
         raise Abstain("Expected positive Actions run and attempt IDs")
+    if profile == "roofline":
+        if model != "claude-opus-5.5" or backend != "lean" or limits is not None:
+            raise Abstain("Roofline requires Lean/Opus and its fixed budgets, without overrides")
+        limits = Limits(**ROOFLINE_REVIEW_BUDGETS)
     limits = replace(limits or audit_limits(), minimize_assumptions=False)
     size = shard_size(limits)
     data = load(dataset)
@@ -139,7 +160,9 @@ def prepare(dataset, output, release, model, repo, run_id, attempt, limits=None,
     if execution == "local":
         run["execution"] = "local"
     from .inference_policy import inference_policy
-    run["inference"] = inference_policy()
+    run["inference"] = inference_policy(profile)
+    if profile != "default":
+        run["profile"] = profile
     if size != SHARD_SIZE:
         run["shard_size"] = size
     if backend == "lean":
@@ -176,6 +199,8 @@ def prepared_cases(directory):
     manifest = load(directory / "manifest.json")
     run = manifest["run"]
     run_backend(run)
+    if "profile" in run:
+        run_inference_profile(run)
     sha(run["release_sha"])
     repository(run["repository"])
     limits = Limits(**run["limits"])
@@ -312,9 +337,8 @@ def run_cases(payload_path, output):
     run = payload["run"]
     backend = run_backend(run)
     limits = Limits(**run["limits"])
-    from .inference_policy import inference_policy
-    if run.get("inference") != inference_policy():
-        raise Abstain("Benchmark inference settings changed after preparation")
+    from .inference_policy import inference_scope
+    profile = run_inference_profile(run)
     if limits.minimize_assumptions is not False or env.get("NFV_MODEL") != run["model"]:
         raise Abstain("Benchmark model or no-minimization policy changed")
     output = Path(output)
@@ -334,8 +358,9 @@ def run_cases(payload_path, output):
         env.update(NFV_BUNDLE=str(directory / "bundle.json"), NFV_MODEL=run["model"], NFV_OUT=str(directory))
         started = time.monotonic()
         try:
-            audit(directory / "proposals.json", limits, Options(False, False),
-                  render_report=False, backend=backend)
+            with inference_scope(profile):
+                audit(directory / "proposals.json", limits, Options(False, False),
+                      render_report=False, backend=backend)
             report = load(directory / "report.json")
             if report["limits"] != run["limits"]:
                 raise Abstain("Benchmark audit did not use the frozen PR-review budgets")
@@ -996,6 +1021,7 @@ def main(argv=None):
     p.add_argument("--entries", type=int, choices=ENTRY_COUNTS, default=TOTAL)
     p.add_argument("--sample-seed", default="")
     p.add_argument("--backend", choices=BACKENDS, default="dafny")
+    p.add_argument("--profile", choices=("default", "roofline"), default="default")
     p = commands.add_parser("select")
     for flag in ("prepared", "out", "release-sha", "model", "sweep"):
         p.add_argument("--" + flag, required=True)
@@ -1035,7 +1061,7 @@ def main(argv=None):
         if args.command == "prepare":
             run = prepare(args.dataset, args.out, args.release_sha, args.model,
                           args.repository, args.run_id, args.attempt, count=args.entries,
-                          sample_seed=args.sample_seed, backend=args.backend)
+                          sample_seed=args.sample_seed, backend=args.backend, profile=args.profile)
             if os.environ.get("GITHUB_OUTPUT"):
                 with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8", newline="\n") as stream:
                     for field in ("release_sha", "model", "sweep_id", "backend"):

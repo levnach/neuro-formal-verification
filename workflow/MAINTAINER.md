@@ -690,6 +690,45 @@ cumulative per-stage verifier accounting. Twelve refutation repairs target one
 fixed witness. It preserves native whole-model, domain and witness checks.
 The historical expense is not a forecast or spending cap for a new native run.
 
+#### One-off Lean / Opus roofline profile
+
+Manual dispatch can select `profile=roofline`, `backend=lean` and
+`model=claude-opus-5.5`. This fixed experimental profile ignores repository
+budget defaults and rejects a simultaneous `review_budgets` override. It uses
+20 draft repairs, 30 verification repairs and 30 refutation repairs across five
+witnesses (six per witness), 600 seconds per verifier call, 3,600 seconds per
+model call and 18,000 seconds per entry. Assumption minimization and optional
+follow-ups remain disabled. Models freeze at the first validated translation;
+repeated identical refusals and explicit unproved responses retain their
+existing early-stop behavior. Source/domain fidelity and kernel checks do not change.
+
+The profile requests `max` reasoning effort and 128,000 output tokens including
+reasoning through the existing Copilot provider. It does not change standard
+64k/medium inference. These are requested settings, not proof the provider
+honors them; unsupported requests fail without a lower-setting fallback.
+First authorize a five-entry compatibility pilot, inspect its native outcomes,
+infrastructure diagnostics and request policy, then obtain authorization for
+one full sweep (or explicitly authorize both stages with a successful-pilot gate).
+Do not infer compatibility from a successful Actions job alone.
+
+Each entry occupies its own shard: five workers for a pilot or 206 for a full
+sweep, with at most ten active. The five-hour entry allowance fits the existing
+six-hour worker, but a full sweep may take days. Repair/time limits are not a
+monetary cap; historical costs are not a forecast. Keep schedules and live
+repository variables unchanged. A manual dispatch from an approved maintainer
+feature revision is explicit testing of that revision, not a released client run.
+
+```text
+gh workflow run nfv-micro-bench.yml --repo microsoft/neuro-formal-verification --ref APPROVED_REVISION -f entries=5 -f backend=lean -f model=claude-opus-5.5 -f profile=roofline
+```
+
+Only completed native 206-entry runs with the exact recorded roofline budgets
+and inference policy enter the separate `roofline_leaderboard` download and
+supplementary site section. They never displace default or extended results
+or the README card. Pilots, partial runs and failures retain their normal archives.
+Deployment still requires the leaderboard code on `dev`; branch-run statistics
+remain archived and can be included by a later inference-free site refresh.
+
 Pilots report a denominator of five, not full-dataset accuracy. A default full sweep
 uses 26 shards of at most eight entries, with up to ten active six-hour workers.
 Longer entry allowances automatically reduce the shard size, frozen in the run

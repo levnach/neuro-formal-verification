@@ -58,6 +58,19 @@ it separately under `extended_leaderboard` and records `extended_review_budgets`
 This is not an import of the historical core-runner experiment or a guarantee of
 equivalent modeling, proof search or cost.
 
+A separate **Lean / Opus 5.5 roofline experiment** uses a fixed opt-in profile:
+20 draft repairs, 30 verification repairs, 30 refutation repairs across five
+witnesses, 600-second verifier calls, 3,600-second model calls and 18,000 seconds
+per entry, without assumption minimization. It requests max reasoning effort
+and 128,000 output tokens including reasoning; the provider's acceptance does
+not establish that it fully honors these requests. Native model, domain and
+witness checks are unchanged. Only completed 206-entry runs with the exact
+recorded profile enter `roofline_leaderboard` in the download and the separate
+supplementary section. They cannot replace default or extended results or the
+README card. An empty section means no eligible full result is archived.
+This is an experimental operating point, not a demonstrated upper bound or a
+monetary cap. See [maintainer operations](../workflow/MAINTAINER.md#one-off-lean--opus-roofline-profile).
+
 Ranking uses **F1**, then decisive coverage and recency. For this benchmark,
 **recall = agreement** with inherited labels over all 206 entries and
 **precision = decisive accuracy** (agreement among non-abstentions).

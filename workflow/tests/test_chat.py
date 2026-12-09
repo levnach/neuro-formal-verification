@@ -11,6 +11,26 @@ from unittest.mock import AsyncMock, call, patch
 
 
 class WorkflowChatTests(unittest.TestCase):
+    def test_roofline_scope_requests_max_effort_and_output_without_changing_defaults(self):
+        from nfv_workflow.chat import WorkflowChat
+        from nfv_workflow.inference_policy import inference_policy, inference_scope
+
+        provider = {"type": "openai", "base_url": "http://api-proxy:10002"}
+        chat = WorkflowChat(model="claude-opus-5.5", provider=provider)
+        default = inference_policy()
+        with self.assertRaisesRegex(RuntimeError, "test failure"):
+            with inference_scope("roofline"):
+                config = chat._session_config()
+                self.assertEqual(config["reasoning_effort"], "max")
+                self.assertEqual(config["provider"]["max_output_tokens"], 128000)
+                self.assertEqual(config["model_capabilities"].limits.max_output_tokens, 128000)
+                raise RuntimeError("test failure")
+        self.assertEqual(inference_policy(), default)
+        self.assertEqual(chat._session_config()["reasoning_effort"], "medium")
+        with self.assertRaisesRegex(ValueError, "Unsupported inference"):
+            with inference_scope("unknown"):
+                self.fail("Invalid profiles must not activate")
+
     def test_transient_service_error_retries_without_changing_the_request(self):
         from nfv.shared.copilot_client import LLMResponse, usage_scope
         from nfv_workflow.chat import WorkflowChat

@@ -206,6 +206,54 @@ class LeaderboardTests(unittest.TestCase):
         data = json.loads((self.directory / "site/leaderboard.json").read_text(encoding="utf-8"))
         self.assertEqual(len(data["extended_leaderboard"]), 1)
 
+    def test_roofline_requires_complete_exact_profile_and_stays_outside_other_rankings(self):
+        from nfv_workflow.inference_policy import inference_policy
+
+        default = self.record()
+        roofline, url = self.record(124, "claude-opus-5.5", correct=90)
+        roofline["run"].update(backend="lean", evidence_protocol=benchmark.LEAN_EVIDENCE_PROTOCOL,
+                               profile="roofline", limits=copy.deepcopy(benchmark.ROOFLINE_REVIEW_BUDGETS),
+                               inference=inference_policy("roofline"))
+        older = copy.deepcopy(roofline)
+        older["run"].update(run_id="125", sweep_id="125-1")
+        data = self.data([default, (roofline, url), (older, url)])
+        self.assertEqual(data["leaderboard"], self.data([default])["leaderboard"])
+        self.assertEqual(data["extended_leaderboard"], [])
+        self.assertEqual(len(data["roofline_leaderboard"]), 1)
+        html = leaderboard.render_site(data)
+        self.assertIn("128,000 output tokens", html)
+        self.assertIn("max", html)
+        self.assertGreater(html.index('id="roofline-lean"'), html.index('id="leaderboard"'))
+        for mutate in (lambda r: r["run"].pop("profile"),
+                       lambda r: r["run"].update(model="gpt-5.6-sol"),
+                       lambda r: r["run"]["limits"].update(num_refut=1),
+                       lambda r: r["run"]["inference"].update(reasoning_effort="medium"),
+                       lambda r: r["run"]["inference"].update(requested_max_output_tokens=64000),
+                       lambda r: r.update(completed=False, errors=["Interrupted"]),
+                       lambda r: r["run"].update(total=5)):
+            with self.subTest(mutation=mutate):
+                rejected = copy.deepcopy(roofline)
+                mutate(rejected)
+                if rejected["run"]["total"] == 5:
+                    rejected, _ = self.record(124, "claude-opus-5.5", total=5)
+                    rejected["run"].update({key: value for key, value in roofline["run"].items()
+                                            if key in ("profile", "limits", "inference", "backend",
+                                                       "evidence_protocol")})
+                self.assertEqual(self.data([(rejected, url)])["roofline_leaderboard"], [])
+
+    def test_changed_inference_cannot_enter_default_ranking_or_readme_card(self):
+        from nfv_workflow.inference_policy import inference_policy
+
+        default = self.record()
+        altered, url = self.record(124, "claude-opus-5.5", correct=90)
+        altered["run"]["inference"] = inference_policy("roofline")
+        records = [default, (altered, url)]
+        self.assertEqual(self.data(records)["leaderboard"], self.data([default])["leaderboard"])
+        with patch.object(benchmark, "archived_statistics", return_value=([], {}, records, set(), [])), \
+                patch.object(benchmark, "write_card") as card:
+            leaderboard.build_site(None, REPO, self.dataset, self.directory / "site")
+        self.assertEqual(card.call_args.args[0], [default])
+
     def test_every_recorded_budget_must_match_for_both_backends(self):
         for backend in ("dafny", "lean"):
             for field in ("syntax_rounds", "proof_rounds", "proof_rounds_verif", "num_refut",

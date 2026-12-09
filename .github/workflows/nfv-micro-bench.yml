@@ -31,6 +31,11 @@ on:
         description: Per-run NFV_REVIEW_BUDGETS JSON (empty preserves repository configuration)
         type: string
         default: ""
+      profile:
+        description: Roofline is an explicitly approved Lean/Opus experiment, not a nightly default
+        type: choice
+        options: ["default", "roofline"]
+        default: "default"
       resume_run_id:
         description: Continue unfinished entries from this completed benchmark Actions run
         type: string
@@ -137,10 +142,12 @@ jobs:
           RESUME_RUN_ID: ${{ inputs.resume_run_id }}
           RESUME_ENTRIES: ${{ inputs.resume_entries || '0' }}
           REQUESTED_BUDGETS: ${{ inputs.review_budgets }}
+          NFV_BENCH_PROFILE: ${{ github.event_name == 'workflow_dispatch' && inputs.profile || 'default' }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if [[ -n "$RESUME_RUN_ID" ]]; then
+            test "$NFV_BENCH_PROFILE" = default
             test -z "$NFV_BENCH_SAMPLE_SEED"
             test -z "$REQUESTED_BUDGETS"
             python -m nfv_workflow.benchmark_resume fetch \
@@ -153,11 +160,15 @@ jobs:
               --pending-count "$RESUME_ENTRIES"
           else
             test "$RESUME_ENTRIES" = 0
+            if [[ "$NFV_BENCH_PROFILE" == roofline ]]; then
+              test -z "$REQUESTED_BUDGETS"
+            fi
             python -m nfv_workflow.benchmark prepare \
               --dataset nfv-plugin/paper/data/nl2post_safe.json --out prepared \
               --release-sha "$NFV_RELEASE_SHA" --model "$NFV_MODEL" --backend "$NFV_BENCH_BACKEND" \
               --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
-              --entries "$NFV_BENCH_ENTRIES" --sample-seed "$NFV_BENCH_SAMPLE_SEED"
+              --entries "$NFV_BENCH_ENTRIES" --sample-seed "$NFV_BENCH_SAMPLE_SEED" \
+              --profile "$NFV_BENCH_PROFILE"
           fi
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: inputs.resume_run_id != ''

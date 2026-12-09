@@ -16,6 +16,7 @@ from urllib.parse import urlsplit
 
 from . import benchmark as bench
 from .github import Abstain, repository, sha
+from .inference_policy import inference_policy
 
 
 MODELS = ("gpt-5.6-sol", "gpt-6.2-sol", "claude-opus-5.5")
@@ -112,6 +113,11 @@ def eligible_budgets(run, budgets=REVIEW_BUDGETS):
                for field, value in budgets.items())
 
 
+def default_inference(run):
+    return (run.get("profile", "default") == "default"
+            and run.get("inference", inference_policy("default")) == inference_policy("default"))
+
+
 def leaderboard_data(records, repo, dataset_hash):
     repo = repository(repo)
     for summary, url in records:
@@ -123,13 +129,20 @@ def leaderboard_data(records, repo, dataset_hash):
     full.sort(key=lambda item: (-f1_score(item[0]), -item[0]["coverage"],
                                -bench.utc_date(item[0]["publication_run_created_at"]).timestamp(),
                                -int(item[0]["run"]["run_id"]), -bench.publication_attempt(item[0])))
-    configurations, extended = {}, {}
+    configurations, extended, roofline = {}, {}, {}
     for record in full:
         run = record[0]["run"]
         if run["model"] not in MODELS:
             continue
         key = (run.get("tool", "nfv"), run.get("backend", "dafny"),
                run["model"], run["dataset_sha256"])
+        if (run.get("profile") == "roofline" and run["model"] == "claude-opus-5.5"
+                and bench.run_backend(run) == "lean"
+                and eligible_budgets(run, bench.ROOFLINE_REVIEW_BUDGETS)
+                and run.get("inference") == inference_policy("roofline")):
+            roofline.setdefault(key, record)
+        if not default_inference(run):
+            continue
         if (run["model"] in ("claude-opus-5.5", "gpt-5.6-sol") and bench.run_backend(run) == "lean"
                 and eligible_budgets(run, EXTENDED_REVIEW_BUDGETS)):
             extended.setdefault(key, record)
@@ -162,6 +175,9 @@ def leaderboard_data(records, repo, dataset_hash):
             "review_budgets": REVIEW_BUDGETS,
             "extended_review_budgets": EXTENDED_REVIEW_BUDGETS,
             "extended_leaderboard": [public(record) for record in extended.values()],
+            "roofline_review_budgets": bench.ROOFLINE_REVIEW_BUDGETS,
+            "roofline_inference": inference_policy("roofline"),
+            "roofline_leaderboard": [public(record) for record in roofline.values()],
             "selection": "Best historical completed full PR-reviewer run per tool, backend and model "
                          "with matching repair and time budgets, selected by F1.",
             "ranking": "F1 (recall = agreement; precision = decisive accuracy), then coverage, then recency.",
@@ -185,6 +201,7 @@ def render_site(data):
             amount = row["estimated_cost_usd"]
             limits = escape(json.dumps(run["limits"], sort_keys=True, indent=2))
             revision = sha(run["release_sha"])
+            inference = escape(json.dumps(run.get("inference"), sort_keys=True, indent=2))
             cells = [
                 f'<span class="rank">{index:02}</span>',
                 f'<strong>{escape(run["model"])}</strong><span class="system">{escape(row["tool"].upper())}'
@@ -203,7 +220,7 @@ def render_site(data):
                 + f'<p>Coverage: {bench.percentage(row["coverage"])} &middot; '
                 f'Elapsed: {row["elapsed_seconds"] / 60:.1f} min</p>'
                 + f'<p>{escape(row["evidence_validation"])}</p>'
-                + f"<pre>{limits}</pre></div></details>"]
+                + f"<pre>{limits}</pre><pre>{inference}</pre></div></details>"]
             body.append(f'<tr data-backend="{row["backend"]}">'
                         + "".join(f"<td>{cell}</td>" for cell in cells) + "</tr>")
         return ('<div class="scroll"><table><thead><tr>'
@@ -225,6 +242,22 @@ def render_site(data):
             'Native PR-reviewer evidence, not an imported core-runner experiment.</p>'
             + table(extended) + '</section><p class="note">The larger allowance is not a monetary '
             'cap. Expand Details for recorded limits and provenance.</p>')
+
+    roofline = data.get("roofline_leaderboard", [])
+    roofline_board = (
+        '<section id="roofline-lean" class="board"><div class="board-head">'
+        '<h2>Supplementary Lean / Opus 5.5 roofline experiment</h2>'
+        '<span class="pill">Outside the official leaderboard</span></div>'
+        '<p class="board-description">Fixed high-budget profile: twenty draft repairs, '
+        'thirty verification repairs, thirty refutation repairs across five witnesses; '
+        '600-second verifier calls, 3,600-second model calls and 18,000 seconds per entry. '
+        'Requested max reasoning effort and 128,000 output tokens including reasoning; '
+        'provider acceptance does not establish that these requests are fully honored. '
+        'Unchanged native model, domain and witness checks. '
+        'Only completed 206-entry runs with this exact profile appear here.</p>'
+        + (table(roofline) if roofline else '<p class="board-description">No eligible full runs yet.</p>')
+        + '</section><p class="note">An experimental operating point, not a demonstrated upper bound '
+        'or a monetary cap. Pilots and partial runs remain in the statistics archives.</p>')
 
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -326,6 +359,7 @@ proofs of source correctness or confirmed source bugs. Entries use the PR-review
 matching budgets do not establish equivalent source modeling across commits or backends.
 Expand Details for provenance.</p>
 {extended_board}
+{roofline_board}
 <details id="metrics" class="methodology"><summary>About the benchmark &amp; scoring</summary>
 <p>206 Python programs, their docstrings and complete supplied postconditions.
 Inherited correct/incorrect labels are not independently proved ground truth.
@@ -397,7 +431,8 @@ def build_site(api, repo, dataset, output, *, holds=()):
     encoded = json.dumps(data, sort_keys=True, indent=2, allow_nan=False) + "\n"
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
-    bench.write_card([record for record in records if eligible_budgets(record[0]["run"])],
+    bench.write_card([record for record in records if eligible_budgets(record[0]["run"])
+                      and default_inference(record[0]["run"])],
                      output / "benchmark.svg")
     (output / "index.html").write_text(html, encoding="utf-8", newline="\n")
     (output / "leaderboard.json").write_text(encoded, encoding="utf-8", newline="\n")
