@@ -49,6 +49,10 @@ on:
         description: Exact number of unfinished entries approved for continuation
         type: number
         default: 0
+      rescore_run_id:
+        description: Rescore a completed run's saved evidence without any inference
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -61,7 +65,7 @@ concurrency:
 
 jobs:
   prepare:
-    if: vars.NFV_BENCH_ENABLED == 'true'
+    if: vars.NFV_BENCH_ENABLED == 'true' && inputs.rescore_run_id == ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -270,22 +274,22 @@ jobs:
         with:
           name: nfv-bench-inputs-${{ needs.prepare.outputs.sweep_id }}
           path: prepared
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      - name: Download all native shard evidence
         continue-on-error: true
-        with:
-          pattern: nfv-bench-evidence-${{ needs.prepare.outputs.sweep_id }}-*
-          path: evidence
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SWEEP: ${{ needs.prepare.outputs.sweep_id }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern "nfv-bench-evidence-$SWEEP-*" --dir evidence
+      - name: Download all backup agent evidence
         continue-on-error: true
-        with:
-          pattern: "*-agent"
-          path: agent-backups
-          merge-multiple: false
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern "*-agent" --dir agent-backups
+      - name: Download all usage ledgers
         continue-on-error: true
-        with:
-          pattern: "*-usage"
-          path: usage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern "*-usage" --dir usage
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         if: needs.prepare.outputs.control_sha != ''
         with:
@@ -349,3 +353,75 @@ jobs:
           overwrite: true
           retention-days: 30
           if-no-files-found: error
+
+  rescore:
+    if: github.event_name == 'workflow_dispatch' && inputs.rescore_run_id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      discussions: write
+      copilot-requests: none
+    env:
+      SOURCE_RUN_ID: ${{ inputs.rescore_run_id }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Validate source run ID
+        run: '[[ "$SOURCE_RUN_ID" =~ ^[1-9][0-9]*$ ]]'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: nfv-plugin
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "./nfv-plugin[inference]" ./nfv-plugin/workflow
+      - name: Recover all immutable evidence without inference
+        run: |
+          python -m nfv_workflow.benchmark_resume fetch \
+            --repository "$GITHUB_REPOSITORY" --source-run-id "$SOURCE_RUN_ID" --out recovered
+      - name: Require successful source workers and checkpoint handoffs
+        run: |
+          set -euo pipefail
+          gh api --paginate --slurp \
+            "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/jobs?per_page=100" \
+            --jq '[.[].jobs[] | {name, conclusion}]' > source-jobs.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          run = json.loads(Path("recovered/prepared/manifest.json").read_text())["run"]
+          jobs = json.loads(Path("source-jobs.json").read_text())
+          workers = [job for job in jobs if job["name"].endswith(" / agent")]
+          if len(workers) != run["shards"]:
+              raise SystemExit("Source worker count disagrees with frozen shards")
+          if any(job["name"] != "publish" and job["conclusion"] not in ("success", "skipped")
+                 for job in jobs):
+              raise SystemExit("A source analysis, detection or checkpoint handoff failed")
+          PY
+      - name: Revalidate and score saved native evidence
+        run: |
+          python -m nfv_workflow.benchmark summarize --prepared recovered/prepared \
+            --evidence recovered/evidence --usage recovered/usage --out statistics \
+            --workers-succeeded true
+      - name: Append corrected statistics and dashboard snapshot
+        env:
+          CATEGORY: ${{ vars.NFV_DISCUSSION_CATEGORY || 'General' }}
+        run: python -m nfv_workflow.benchmark publish --summary statistics/summary.json --repository "$GITHUB_REPOSITORY" --category "$CATEGORY"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: nfv-bench-rescored-${{ inputs.rescore_run_id }}
+          path: statistics
+          retention-days: 30
+          if-no-files-found: error
+      - name: Keep incomplete evidence and infrastructure failures visible
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          summary = json.loads(Path("statistics/summary.json").read_text())
+          if not summary["completed"] or summary.get("infrastructure_failures", 0):
+              raise SystemExit("Inspect saved statistics: incomplete evidence or infrastructure failures")
+          PY

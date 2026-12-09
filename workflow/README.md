@@ -503,6 +503,7 @@ the job-scoped Actions token; its Discussion dashboard receives append-only
 snapshot comments. Manual compatibility pilots can use one or five entries;
 the separately approved [roofline profile](MAINTAINER.md#one-off-lean--opus-roofline-profile)
 also supports explicit PAT billing without changing nightly defaults.
+Publication can be recovered with `rescore_run_id` without rerunning inference.
 Its [README statistics card](MAINTAINER.md#readme-statistics-card-github-pages)
 refreshes from persistent archives through GitHub Pages without per-run commits.
 The public leaderboard and README card temporarily withhold Lean results until

@@ -725,6 +725,16 @@ six-hour worker, but a full sweep may take days. Repair/time limits are not a
 monetary cap; historical costs are not a forecast. Keep schedules and live
 repository variables unchanged. A manual dispatch from an approved maintainer
 feature revision is explicit testing of that revision, not a released client run.
+The publisher uses paginated GitHub CLI downloads for shard evidence, backup
+agent artifacts and usage ledgers; the matrix can exceed 1,000 artifacts.
+Recover and rescore retained evidence without inference when publication is
+interrupted; do not rerun paid analysis to repair an artifact download.
+Manual `rescore_run_id=COMPLETED_RUN_ID` dispatch skips preparation and all
+inference workers, downloads the complete saved evidence and usage, checks the
+original worker/handoff results, and appends revalidated statistics and a
+dashboard snapshot. It preserves the original run ID, source, settings and
+outcomes; infrastructure failures remain visible. Use a trusted control revision
+that supports the saved profile.
 
 ```text
 gh workflow run nfv-micro-bench.yml --repo microsoft/neuro-formal-verification --ref APPROVED_REVISION -f entries=5 -f backend=lean -f model=claude-opus-5.5 -f profile=roofline

@@ -14,6 +14,7 @@ import re
 import shutil
 import subprocess
 import sys
+import textwrap
 import unittest
 import uuid
 from unittest.mock import AsyncMock, patch
@@ -1714,11 +1715,10 @@ class BenchmarkTests(unittest.TestCase):
         self.assertIn('--entries "$NFV_BENCH_ENTRIES"', coordinator)
         self.assertIn('NFV_BENCH_SAMPLE_SEED: ${{ inputs.sample_seed }}', coordinator)
         self.assertIn('--sample-seed "$NFV_BENCH_SAMPLE_SEED"', coordinator)
-        self.assertIn('pattern: "*-usage"', coordinator)
+        self.assertIn('--pattern "*-usage" --dir usage', coordinator)
         self.assertIn("--usage usage", coordinator)
         self.assertIn('--fallback agent-backups', coordinator)
-        self.assertIn('pattern: "*-agent"', coordinator)
-        self.assertIn("merge-multiple: false", coordinator)
+        self.assertIn('--pattern "*-agent" --dir agent-backups', coordinator)
         self.assertIn('https://www.githubstatus.com/api/v2/summary.json', coordinator)
         self.assertIn('[.components[] | select(.name == "Actions") | .status] == ["operational"]', coordinator)
         self.assertLess(coordinator.index("Require healthy GitHub Actions"),
@@ -1785,6 +1785,49 @@ class BenchmarkTests(unittest.TestCase):
         self.assertIn('test "$NFV_BACKEND" = lean', source)
         self.assertNotIn("id-token: write", compiled)
         self.assertIn('"compiler_version":"v1.2.2"', compiled)
+
+    def test_publisher_downloads_all_shards_and_usage_with_paginated_cli(self):
+        source = (ROOT / ".github/workflows/nfv-micro-bench.yml").read_text(encoding="utf-8")
+        publisher = source.split("\n  publish:", 1)[1]
+        self.assertEqual(publisher.count('gh run download "$GITHUB_RUN_ID"'), 3)
+        for pattern, directory in (("nfv-bench-evidence-$SWEEP-*", "evidence"),
+                                   ("*-agent", "agent-backups"), ("*-usage", "usage")):
+            self.assertIn(f'--pattern "{pattern}" --dir {directory}', publisher)
+        self.assertNotIn("pattern:", publisher)
+        self.assertIn('if not s["completed"]:', publisher)
+
+    def test_rescoring_skips_inference_and_requires_successful_source_workers(self):
+        source = (ROOT / ".github/workflows/nfv-micro-bench.yml").read_text(encoding="utf-8")
+        prepare = source.split("\n  prepare:", 1)[1].split("\n  evaluate:", 1)[0]
+        self.assertIn("inputs.rescore_run_id == ''", prepare)
+        rescore = source.split("\n  rescore:", 1)[1]
+        self.assertIn("inputs.rescore_run_id != ''", rescore)
+        self.assertIn("copilot-requests: none", rescore)
+        self.assertIn("benchmark_resume fetch", rescore)
+        self.assertIn("gh api --paginate --slurp", rescore)
+        self.assertIn('len(workers) != run["shards"]', rescore)
+        self.assertIn('job["conclusion"] not in ("success", "skipped")', rescore)
+        self.assertIn("nfv_workflow.benchmark summarize", rescore)
+        self.assertIn("nfv_workflow.benchmark publish", rescore)
+        self.assertNotIn("secrets.COPILOT_GITHUB_TOKEN", rescore)
+        self.assertNotIn("benchmark prepare", rescore)
+        self.assertNotIn("benchmark worker", rescore)
+        script = textwrap.dedent(rescore.split("python - <<'PY'\n", 1)[1].split("\n          PY", 1)[0])
+        directory = self.directory / "rescore-check"
+        cli.save(directory / "recovered/prepared/manifest.json", {"run": {"shards": 1}})
+        worker = {"name": "evaluate_pat (0) / agent", "conclusion": "success"}
+        cases = [
+            ([worker, {"name": "publish", "conclusion": "failure"}], True),
+            ([{"name": "publish", "conclusion": "failure"}], False),
+            ([{**worker, "conclusion": "failure"}], False),
+            ([worker, {"name": "evaluate_pat (0) / detection", "conclusion": "failure"}], False),
+        ]
+        for jobs, accepted in cases:
+            with self.subTest(jobs=jobs):
+                cli.save(directory / "source-jobs.json", jobs)
+                result = subprocess.run([sys.executable, "-c", script], cwd=directory,
+                                        capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode == 0, accepted, result.stderr)
 
 
 if __name__ == "__main__":
