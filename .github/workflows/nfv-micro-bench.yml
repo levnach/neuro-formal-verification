@@ -385,14 +385,15 @@ jobs:
       - name: Require successful source workers and checkpoint handoffs
         run: |
           set -euo pipefail
-          gh api --paginate --slurp \
+          gh api --paginate \
             "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/jobs?per_page=100" \
-            --jq '[.[].jobs[] | {name, conclusion}]' > source-jobs.json
+            --jq '.jobs[] | {name, conclusion} | tojson' > source-jobs.jsonl
           python - <<'PY'
           import json
           from pathlib import Path
           run = json.loads(Path("recovered/prepared/manifest.json").read_text())["run"]
-          jobs = json.loads(Path("source-jobs.json").read_text())
+          jobs = [json.loads(line) for line in Path("source-jobs.jsonl").read_text().splitlines()
+                  if line.strip()]
           workers = [job for job in jobs if job["name"].endswith(" / agent")]
           if len(workers) != run["shards"]:
               raise SystemExit("Source worker count disagrees with frozen shards")

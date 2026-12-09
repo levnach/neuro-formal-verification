@@ -1804,7 +1804,8 @@ class BenchmarkTests(unittest.TestCase):
         self.assertIn("inputs.rescore_run_id != ''", rescore)
         self.assertIn("copilot-requests: none", rescore)
         self.assertIn("benchmark_resume fetch", rescore)
-        self.assertIn("gh api --paginate --slurp", rescore)
+        self.assertIn("gh api --paginate", rescore)
+        self.assertNotIn("--slurp", rescore)
         self.assertIn('len(workers) != run["shards"]', rescore)
         self.assertIn('job["conclusion"] not in ("success", "skipped")', rescore)
         self.assertIn("nfv_workflow.benchmark summarize", rescore)
@@ -1824,7 +1825,8 @@ class BenchmarkTests(unittest.TestCase):
         ]
         for jobs, accepted in cases:
             with self.subTest(jobs=jobs):
-                cli.save(directory / "source-jobs.json", jobs)
+                (directory / "source-jobs.jsonl").write_text(
+                    "\n".join(json.dumps(job) for job in jobs), encoding="utf-8")
                 result = subprocess.run([sys.executable, "-c", script], cwd=directory,
                                         capture_output=True, text=True, timeout=30)
                 self.assertEqual(result.returncode == 0, accepted, result.stderr)
