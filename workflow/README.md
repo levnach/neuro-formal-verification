@@ -96,7 +96,9 @@ Use the [nfv-local skill](../.github/skills/nfv-local/SKILL.md) from your coding
 agent to review a PR URL, or a committed change with explicit intent. The
 trusted launcher captures immutable source as data; a detached Docker worker
 extracts properties and runs the same native reviewer engine. No PR code,
-dependencies, hooks or tests are executed, and no report is posted automatically.
+dependencies, hooks or tests are executed, and no report is posted to GitHub
+automatically. On hosts with background-command completion notifications, the
+skill delivers the saved Markdown report back to the initiating conversation.
 
 The AW path first runs an automatic source-context agent. Local review does
 not include that agent: optional `--context-manifest` hints name bounded paths
@@ -130,7 +132,8 @@ the Docker group grants effectively root-level access and requires approval
 on managed machines. In WSL, use a Linux virtualenv rather than a Windows one.
 
 **Choose a trusted revision.** Use the latest published stable NFV release that
-contains `nfv-workflow local start --pr`, resolved once to a full commit SHA,
+contains `nfv-workflow local start --pr` and `nfv-workflow local wait`,
+resolved once to a full commit SHA,
 following [release selection](ONBOARDING.md#select-a-release). If no such release
 exists, stop or explicitly authorize testing a maintainer-provided development
 SHA. Never substitute the default branch tip. Replace `APPROVED_NFV_SHA` in the
@@ -147,7 +150,8 @@ Start `copilot` from your own repository checkout and ask it:
 > Install both NFV packages from that revision, using only the workflow's
 > `[local]` extra on the host. Build the Docker image from the same pinned remote
 > Git context, tagged `nfv-local:APPROVED_NFV_SHA`. Check host and container
-> `local start --help`. Do not clone NFV into my checkout, install my repository's
+> `local start --help`, and check host `local wait --help`. Do not clone NFV into
+> my checkout, install my repository's
 > dependencies, change repository files, start inference or publish anything.
 
 The setup agent can use GitHub's read-only contents API to download the skill
@@ -199,10 +203,12 @@ registry visibility must be public for anonymous pulls.
 
 Restart Copilot so it discovers the skill. Before launching the new session,
 configure `COPILOT_GITHUB_TOKEN` securely in its terminal environment for the
-approved inference account; use `GH_TOKEN` for authenticated source API access.
+approved inference account. `GH_TOKEN`, when needed, is host-only for
+authenticated source API access; native and Docker local workers do not inherit
+it. This does not unset the variable in your shell or alter `gh` login.
 Never paste tokens into agent chat, shell command arguments or files. Copilot
-CLI sign-in or `gh auth login` alone does not configure these container
-environment variables. Do not let the agent print or retrieve token values.
+CLI sign-in or `gh auth login` alone does not configure the container's
+inference credential. Do not let the agent print or retrieve token values.
 The Docker worker receives environment credentials, not your home directory;
 the inspected checkout is not mounted into it.
 
@@ -218,7 +224,10 @@ explicit `--model`; they do not silently inherit the coding agent's own model.
 > (dafny or lean), and model APPROVED_MODEL. This is a PR review, not a benchmark.
 > Keep runs under ~/.local/share/nfv/runs. Confirm the PR scope, limits and billing
 > account and obtain my explicit authorization before starting inference.
-> Return the asynchronous run ID and keep the generated Markdown report local.
+> Return the asynchronous run ID, register completion delivery, and deliver the
+> saved Markdown report verbatim here when finished (or the failure/cancellation).
+> Keep evidence local. If this host cannot resume this conversation on background
+> command completion, explain that limitation before starting.
 > Do not execute PR code or publish anything.
 
 The PR description, discussion and immutable comparison commit messages supply
@@ -244,10 +253,37 @@ six hours; agree on limits before starting. `--authorize-inference` records
 permission, not an AIC or monetary cap. Local compute avoids Actions minutes,
 not Copilot inference charges.
 
-### Retrieve the report or cancel
+### Completion delivery, retrieval and cancellation
 
-Later ask the coding agent to check the recorded run ID or retrieve its report.
-It must reuse the same launcher and runs directory, not restart inference:
+Before yielding, the skill registers one non-inference waiter with the host's
+background-command completion mechanism:
+
+```bash
+"$NFV_HOME/venv/bin/nfv-workflow" local --runs-dir "$HOME/.local/share/nfv/runs" \
+  wait RUN_ID --timeout-seconds 25200
+```
+
+The waiter sleeps between status/liveness checks and returns the saved result
+path only for a completed, error-free report. Failure, cancellation and skipped
+reviews return their diagnostics with a nonzero exit; missing/incomplete reports
+and waiter errors also fail explicitly. The seven-hour wait covers the default
+six-hour worker limit; increase the wait when authorizing a longer review.
+A wait timeout does not cancel the worker. On completion, the agent reads the
+saved Markdown and delivers it verbatim, without rerunning inference.
+
+In the Copilot app with asynchronous PowerShell command notifications, the
+waiter uses an attached `mode: "async"` command, retaining its `shellId` for the
+completion event and output read. With WSL, both launcher and runs directory
+remain in the same Linux distribution. This is host integration, not a CLI
+notification service: the initiating agent/tool session must remain available.
+There is no guaranteed delivery across app/session closure, machine loss or a
+stopped waiter, and no automatic cross-restart resume. Other hosts need their
+documented equivalent; without it, the skill explains the limitation and requires
+explicit acceptance of start-only/manual retrieval before launching.
+
+After an interrupted delivery, reattach `wait` to the original ID, or inspect,
+retrieve or cancel directly. Reuse the same launcher and runs directory, never
+restart inference:
 
 ```bash
 "$NFV_HOME/venv/bin/nfv-workflow" local --runs-dir "$HOME/.local/share/nfv/runs" status RUN_ID
@@ -257,7 +293,7 @@ It must reuse the same launcher and runs directory, not restart inference:
 
 The detached worker continues after the conversation closes while the machine
 and Docker remain running. Status includes phases and failure diagnostics;
-`worker.log` retains progress. There is no automatic notification or resume.
+`worker.log` retains progress. The waiter does not own the worker's lifetime.
 Cancellation stops only the run's owned worker/container and preserves evidence.
 
 For a completed, error-free PR review, `result` returns `evidence/comment.md`
@@ -267,6 +303,14 @@ Ask the agent to display or attach the generated report verbatim; do not
 manually edit it. Incomplete or failed runs are not completed reviews.
 Publication requires a separate explicit request. Run directories and containers
 are not removed automatically.
+
+To upgrade an existing personal installation, review and replace the installed
+skill and matching guide, and install the isolated host launcher from a published
+stable release containing `local wait`. Verify `local wait --help` with that
+absolute launcher; copying the skill alone does not add the command to an older
+CLI. Keep the approved release/image pins consistent. Before such a release is
+published, only explicitly authorized maintainer testing may use a development
+SHA. Existing saved runs can be retrieved without new inference.
 
 To review a committed change instead of a PR URL, run from that repository and
 replace `--pr URL` with `--base BASE --head HEAD --intent-file INTENT_FILE`.
