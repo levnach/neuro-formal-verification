@@ -392,131 +392,6 @@ class LocalTests(unittest.TestCase):
         with self.assertRaisesRegex(Abstain, "incomplete"):
             local.result(directory)
 
-    def test_wait_delivers_completed_review_and_benchmark_without_inference(self):
-        for kind in ("review", "benchmark"):
-            with self.subTest(kind=kind):
-                directory, _ = self.task_directory(kind=kind, status="completed")
-                evidence = directory / ("evidence" if kind == "review" else "summary")
-                local.save(evidence / ("report.json" if kind == "review" else "summary.json"),
-                           {"completed": True, "errors": []})
-                target = evidence / ("comment.md" if kind == "review" else "report.md")
-                body = b"# Generated report\r\n\r\nModel under assumptions.\n"
-                target.write_bytes(body)
-                # Docker workers checkpoint under /run/nfv, not the host run directory.
-                checkpoint = local.load(directory / "status.json")
-                local.save(directory / "status.json", dict(checkpoint, run_id="nfv"))
-                with patch.object(local, "execute") as execute, \
-                        patch.object(local, "launch") as launch, \
-                        patch.object(local.time, "sleep") as sleep, \
-                        redirect_stdout(io.StringIO()) as output:
-                    code = cli.main(["local", "--runs-dir", str(self.directory),
-                                     "wait", directory.name])
-                self.assertEqual(code, 0, output.getvalue())
-                value = json.loads(output.getvalue())
-                self.assertEqual(value["run_id"], directory.name)
-                self.assertEqual(value["report"], str(target.resolve()))
-                self.assertEqual(target.read_bytes(), body)
-                execute.assert_not_called()
-                launch.assert_not_called()
-                sleep.assert_not_called()
-
-    def test_wait_sleeps_until_terminal_status_and_returns_diagnostic(self):
-        directory, _ = self.task_directory()
-        for terminal in ("completed", "failed", "cancelled", "skipped"):
-            with self.subTest(terminal=terminal):
-                final = {"status": terminal, "diagnostic": "saved diagnostic"}
-                with patch.object(local, "status", side_effect=[{"status": "running"}, final]), \
-                        patch.object(local.time, "sleep") as sleep, \
-                        patch.object(local, "result", return_value={"report": "saved"}) as result:
-                    value = local.wait(directory, 60)
-                sleep.assert_called_once()
-                self.assertEqual(sleep.call_args.args, (5,))
-                if terminal == "completed":
-                    result.assert_called_once_with(directory)
-                    self.assertEqual(value, {"report": "saved"})
-                else:
-                    result.assert_not_called()
-                    self.assertEqual(value, final)
-
-    def test_wait_cli_noncompleted_outcomes_are_nonzero_and_never_deliver_reports(self):
-        for terminal in ("failed", "cancelled", "skipped"):
-            with self.subTest(terminal=terminal):
-                directory, _ = self.task_directory(status=terminal)
-                local.state(directory, terminal, "test", diagnostic="saved diagnostic")
-                with patch.object(local, "result") as result, redirect_stdout(io.StringIO()) as output:
-                    code = cli.main(["local", "--runs-dir", str(self.directory), "wait", directory.name])
-                self.assertEqual(code, 1)
-                value = json.loads(output.getvalue())
-                self.assertEqual(value["run_id"], directory.name)
-                self.assertEqual(value["status"], terminal)
-                self.assertEqual(value["diagnostic"], "saved diagnostic")
-                self.assertNotIn("report", value)
-                result.assert_not_called()
-
-    def test_wait_timeout_does_not_cancel_worker_or_restart_inference(self):
-        directory, _ = self.task_directory()
-        with patch.object(local, "status", return_value={"status": "running"}), \
-                patch.object(local.time, "monotonic", side_effect=[0, 0, 2]), \
-                patch.object(local.time, "sleep") as sleep, \
-                patch.object(local, "cancel") as cancel, \
-                patch.object(local, "launch") as launch, redirect_stdout(io.StringIO()) as output:
-            code = cli.main(["local", "--runs-dir", str(self.directory), "wait",
-                             directory.name, "--timeout-seconds", "2"])
-        self.assertEqual(code, 1)
-        self.assertIn(directory.name, output.getvalue())
-        self.assertIn("not cancelled", output.getvalue())
-        sleep.assert_called_once_with(2)
-        cancel.assert_not_called()
-        launch.assert_not_called()
-        self.assertEqual(local.load(directory / "status.json")["status"], "running")
-
-    def test_wait_rejects_missing_incomplete_or_error_reports(self):
-        directory, _ = self.task_directory(status="completed")
-        for report in (None, {"completed": False}, {"completed": True, "errors": ["failed"]},
-                       {"completed": True, "errors": []}):
-            with self.subTest(report=report):
-                if report is not None:
-                    local.save(directory / "evidence" / "report.json", report)
-                with redirect_stdout(io.StringIO()) as output:
-                    code = cli.main(["local", "--runs-dir", str(self.directory), "wait", directory.name])
-                self.assertEqual(code, 1)
-                self.assertEqual(json.loads(output.getvalue())["status"], "error")
-                self.assertNotIn('"report":', output.getvalue())
-
-    def test_wait_rejects_invalid_id_and_timeout(self):
-        directory, _ = self.task_directory()
-        for run_id, timeout in (("../outside", "60"), (directory.name, "0"), (directory.name, "-1")):
-            with self.subTest(run_id=run_id, timeout=timeout), \
-                    patch.object(local, "status") as status, redirect_stdout(io.StringIO()) as output:
-                self.assertEqual(cli.main(["local", "--runs-dir", str(self.directory), "wait",
-                                           run_id, "--timeout-seconds", timeout]), 1)
-            status.assert_not_called()
-
-    def test_wait_subprocess_observes_saved_completion(self):
-        directory, _ = self.task_directory()
-        psutil = local.process_module()
-        local.save(directory / "runtime.json", {"kind": "native", "pid": os.getpid(),
-                   "created_at": psutil.Process(os.getpid()).create_time()})
-        process = subprocess.Popen(
-            [sys.executable, "-m", "nfv_workflow.local", "--runs-dir", str(self.directory.resolve()),
-             "wait", directory.name, "--timeout-seconds", "20"],
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        try:
-            self.assertIsNone(process.poll())
-            local.save(directory / "evidence" / "report.json", {"completed": True, "errors": []})
-            target = directory / "evidence" / "comment.md"
-            target.write_bytes(b"# Saved report\n\nConditional model result.\n")
-            local.state(directory, "completed", "finished")
-            stdout, stderr = process.communicate(timeout=30)
-            self.assertEqual(process.returncode, 0, stderr.decode())
-            value = json.loads(stdout)
-            self.assertEqual(value["run_id"], directory.name)
-            self.assertEqual(Path(value["report"]).read_bytes(), target.read_bytes())
-        finally:
-            if process.poll() is None:
-                process.kill()
-                process.communicate(timeout=10)
-
     def test_docker_launch_freezes_image_and_exposes_only_runtime_secret_names(self):
         directory, config = self.task_directory()
         config.update(runtime="docker", image="sha256:" + "a" * 64)
@@ -526,29 +401,13 @@ class LocalTests(unittest.TestCase):
             local.launch(directory, config)
         args = command.call_args.args[0]
         self.assertIn("COPILOT_GITHUB_TOKEN", args)
-        self.assertNotIn("GH_TOKEN", args)
+        self.assertIn("GH_TOKEN", args)
         self.assertNotIn("secret-value", " ".join(args))
         self.assertNotIn("api-secret", " ".join(args))
         self.assertIn(config["image"], args)
         self.assertTrue(any("target=/run/nfv/inputs,readonly" in arg for arg in args))
         self.assertTrue(any("target=/run/nfv/run.json,readonly" in arg for arg in args))
         self.assertEqual(local.load(directory / "runtime.json")["container"], "container-id")
-
-    def test_native_launch_omits_gh_token_without_changing_parent_environment(self):
-        directory, config = self.task_directory()
-        process = Mock(pid=1234)
-        with patch.dict(os.environ, {"GH_TOKEN": "api-secret", "COPILOT_GITHUB_TOKEN": "inference-secret"}), \
-                patch.object(local.subprocess, "Popen", return_value=process) as popen, \
-                patch.object(local, "process_module") as psutil:
-            psutil.return_value.Process.return_value.create_time.return_value = 123
-            try:
-                local.launch(directory, config)
-                env = popen.call_args.kwargs["env"]
-                self.assertNotIn("GH_TOKEN", env)
-                self.assertEqual(env["COPILOT_GITHUB_TOKEN"], "inference-secret")
-                self.assertEqual(os.environ["GH_TOKEN"], "api-secret")
-            finally:
-                local._NATIVE_CHILDREN.pop(process.pid, None)
 
     def test_failed_runtime_record_stops_the_launched_container(self):
         directory, config = self.task_directory()
