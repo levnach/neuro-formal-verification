@@ -279,7 +279,7 @@ def general_section(index, finding, bundle, repo, commit, presentation=None, com
              if followup and followup["simplification"]["status"] == "checked" else claim["property"])
     lines = [
         f"\n### {index}. Potential issue",
-        f"**{'Inferred property' if claim.get('origin') == 'source' else 'Intended property'}:** {text(shown)}",
+        f"**{'Inferred property' if claim.get('origin') in ('source', 'base') else 'Intended property'}:** {text(shown)}",
         "> " + text(" ".join(str(claim["quote"]).split())),
         f"**Input on which it fails:** {inputs}",
         f"**Sketch of the failure:** {text(explanation)}",
@@ -575,18 +575,22 @@ def analysis_comment(report, bundle, evidence_url, presentation=None, followups=
     for index, item in sorted(enumerate(properties, 1),
                               key=lambda pair: pair[1]["status"] != REFUTED):
         status = item["status"]
-        label = "Inferred property" if item.get("origin") == "source" else "Intended property"
+        label = "Inferred property" if item.get("origin") in ("source", "base") else "Intended property"
         extra = enrichments.get(item["id"])
         shown = (extra["simplification"]["property"]
                  if extra and extra["simplification"]["status"] == "checked" else item["property"])
         lines.extend([f"### P{index}", f"**{label}:** {text(shown)}",
                       f"**Outcome: {status}**"])
+        if item.get("purpose") in ("bug_fix", "preservation"):
+            lines.append("**Patch obligation:** " + (
+                "Bug fix." if item["purpose"] == "bug_fix" else
+                "Preservation of functionality inferred from pre-patch code."))
         if status == REFUTED:
             evidence = findings.get(item.get("duplicate_of", item["id"]))
             if evidence is None:
                 raise Abstain("Refuted property lacks accepted evidence")
             if any(item.get(key) != evidence["candidate"].get(key)
-                   for key in ("path", "lines", "property", "quote", "origin")):
+                   for key in ("path", "lines", "property", "quote", "origin", "purpose")):
                 raise Abstain("Displayed refuted property differs from its checked evidence")
             mapping = mappings.get(evidence["candidate"]["id"])
             compact_sections.append((status, len(lines), "\n\n".join(
@@ -600,13 +604,15 @@ def analysis_comment(report, bundle, evidence_url, presentation=None, followups=
             if evidence is None:
                 raise Abstain("Verified property lacks accepted evidence")
             if any(item.get(key) != evidence["candidate"].get(key)
-                   for key in ("path", "lines", "property", "quote", "origin")):
+                   for key in ("path", "lines", "property", "quote", "origin", "purpose")):
                 raise Abstain("Displayed verified property differs from its checked evidence")
             translation = evidence["translation"]
             backend_name, _, model_hash, model_language = model_evidence(evidence)
             conditions = [condition["description"] for condition in translation["assumptions"]]
             lines.append("The property was verified for the translated model.")
-            label = "Captured source (inferred property)" if evidence["candidate"].get("origin") == "source" else "Quoted intention"
+            origin = evidence["candidate"].get("origin")
+            label = ("Pre-patch source (inferred preservation property)" if origin == "base" else
+                     "Captured source (inferred property)" if origin == "source" else "Quoted intention")
             assumptions = "**Assumptions:** " + text("; ".join(conditions) or "No additional input restrictions.")
             evidence_line = (f"Evidence: {code_span(evidence['evidence'])}; "
                              f"SHA-256 {code_span(model_hash)}.")

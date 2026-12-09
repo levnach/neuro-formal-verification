@@ -631,6 +631,30 @@ class PublicationTests(ScratchTest):
             render(report, data, self.url)
 
 class CollectionTests(unittest.TestCase):
+    def test_pre_patch_source_uses_immutable_base_tree_and_keeps_renamed_path(self):
+        api = self.api()
+        original = api.request
+        base_sha = event()["pull_request"]["base"]["sha"]
+        def request(path):
+            result = original(path)
+            if "/compare/" in path:
+                result["files"][0].update(status="renamed", previous_filename="src/old.cpp")
+            if path == f"repos/owner/project/git/trees/{base_sha}?recursive=1":
+                result["tree"] = [{"path": "src/old.cpp", "type": "blob",
+                                   "mode": "100644", "sha": "f" * 40}]
+            return result
+        original_blob = api.blob
+        api.request = request
+        api.blob = lambda repo, oid: ("int f(int x) { return x - 1; }\n" if oid == "f" * 40
+                                     else original_blob(repo, oid))
+        result = collect(event(), api)
+        before = result["base_sources"]["src/f.cpp"]
+        self.assertEqual(before["path"], "src/old.cpp")
+        self.assertEqual(before["blob_sha"], "f" * 40)
+        self.assertEqual(before["changed_lines"], [1])
+        self.assertIn("x - 1", before["text"])
+        self.assertNotIn("x - 1", result["sources"]["src/f.cpp"]["text"])
+
     def test_comment_only_skip_evidence_uses_immutable_base_and_head_blobs(self):
         api = self.api()
         original = api.request
@@ -1770,6 +1794,13 @@ class TemplateTests(unittest.TestCase):
         prompt = (Path(__file__).parents[1] / "src/nfv_workflow/general_prompt.txt").read_text(encoding="utf-8")
         self.assertIn("Conjunctions and multiple ensures are permitted", " ".join(prompt.split()))
         self.assertIn("negates their complete conjunction", " ".join(prompt.split()))
+
+    def test_patch_review_mode_reaches_foreground_extraction(self):
+        source, lock = self.source(), self.lock()
+        for value in (source, lock.replace('\\"', '"')):
+            self.assertIn("NFV_REVIEW_MODE", value)
+            self.assertIn("vars.NFV_REVIEW_MODE", value)
+            self.assertIn('echo "NFV_REVIEW_MODE=$NFV_REVIEW_MODE"', value)
 
     def test_verifier_uses_hash_pinned_archive_and_explicit_bundled_z3(self):
         source = self.source()
