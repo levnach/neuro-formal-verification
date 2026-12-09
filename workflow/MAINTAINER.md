@@ -702,9 +702,9 @@ follow-ups remain disabled. Models freeze at the first validated translation;
 repeated identical refusals and explicit unproved responses retain their
 existing early-stop behavior. Source/domain fidelity and kernel checks do not change.
 
-The profile requests `max` reasoning effort and 128,000 output tokens including
-reasoning through the existing Copilot provider. It does not change standard
-64k/medium inference. These are requested settings, not proof the provider
+The profile keeps `medium` reasoning effort and 64,000 output tokens including
+reasoning through the existing Copilot provider, matching standard inference.
+These are requested settings, not proof the provider
 honors them; unsupported requests fail without a lower-setting fallback.
 The one-off experiment can additionally select `billing=personal-pat`, using
 the existing `COPILOT_GITHUB_TOKEN` secret through a separate PAT-only AW worker.
@@ -714,12 +714,12 @@ is frozen in the run metadata. Ordinary manual runs and schedules remain on
 organization billing and their existing worker. Different credential routes
 can expose different model catalogs; never infer PAT availability from the
 organization catalog or vice versa.
-First authorize a five-entry compatibility pilot, inspect its native outcomes,
+First authorize a one- or five-entry compatibility pilot, inspect its native outcomes,
 infrastructure diagnostics and request policy, then obtain authorization for
 one full sweep (or explicitly authorize both stages with a successful-pilot gate).
 Do not infer compatibility from a successful Actions job alone.
 
-Each entry occupies its own shard: five workers for a pilot or 206 for a full
+Each entry occupies its own shard: one or five workers for a pilot or 206 for a full
 sweep, with at most ten active. The five-hour entry allowance fits the existing
 six-hour worker, but a full sweep may take days. Repair/time limits are not a
 monetary cap; historical costs are not a forecast. Keep schedules and live

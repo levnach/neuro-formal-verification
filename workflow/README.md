@@ -498,9 +498,12 @@ Local benchmark setup and explicitly approved
 [local nfv-micro-bench](MAINTAINER.md#local-nfv-micro-bench); they are separate
 from reviewing a PR.
 The independent [micro-benchmark](MAINTAINER.md#nightly-nfv-micro-bench) does not
-run in client repositories and uses organization-level Copilot billing through
+run in client repositories and defaults to organization-level Copilot billing through
 the job-scoped Actions token; its Discussion dashboard receives append-only
-snapshot comments. Its [README statistics card](MAINTAINER.md#readme-statistics-card-github-pages)
+snapshot comments. Manual compatibility pilots can use one or five entries;
+the separately approved [roofline profile](MAINTAINER.md#one-off-lean--opus-roofline-profile)
+also supports explicit PAT billing without changing nightly defaults.
+Its [README statistics card](MAINTAINER.md#readme-statistics-card-github-pages)
 refreshes from persistent archives through GitHub Pages without per-run commits.
 The public leaderboard and README card temporarily withhold Lean results until
 PR 117 merges; archived evidence is preserved.

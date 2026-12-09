@@ -61,8 +61,8 @@ equivalent modeling, proof search or cost.
 A separate **Lean / Opus 5.5 roofline experiment** uses a fixed opt-in profile:
 20 draft repairs, 30 verification repairs, 30 refutation repairs across five
 witnesses, 600-second verifier calls, 3,600-second model calls and 18,000 seconds
-per entry, without assumption minimization. It requests max reasoning effort
-and 128,000 output tokens including reasoning; the provider's acceptance does
+per entry, without assumption minimization. It requests medium reasoning effort
+and 64,000 output tokens including reasoning; the provider's acceptance does
 not establish that it fully honors these requests. Native model, domain and
 witness checks are unchanged. Only completed 206-entry runs with the exact
 recorded profile enter `roofline_leaderboard` in the download and the separate

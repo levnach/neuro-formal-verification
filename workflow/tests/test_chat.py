@@ -11,7 +11,7 @@ from unittest.mock import AsyncMock, call, patch
 
 
 class WorkflowChatTests(unittest.TestCase):
-    def test_roofline_scope_requests_max_effort_and_output_without_changing_defaults(self):
+    def test_roofline_scope_keeps_medium_effort_and_64k_output(self):
         from nfv_workflow.chat import WorkflowChat
         from nfv_workflow.inference_policy import inference_policy, inference_scope
 
@@ -21,9 +21,9 @@ class WorkflowChatTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "test failure"):
             with inference_scope("roofline"):
                 config = chat._session_config()
-                self.assertEqual(config["reasoning_effort"], "max")
-                self.assertEqual(config["provider"]["max_output_tokens"], 128000)
-                self.assertEqual(config["model_capabilities"].limits.max_output_tokens, 128000)
+                self.assertEqual(config["reasoning_effort"], "medium")
+                self.assertEqual(config["provider"]["max_output_tokens"], 64000)
+                self.assertEqual(config["model_capabilities"].limits.max_output_tokens, 64000)
                 raise RuntimeError("test failure")
         self.assertEqual(inference_policy(), default)
         self.assertEqual(chat._session_config()["reasoning_effort"], "medium")

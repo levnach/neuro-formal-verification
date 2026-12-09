@@ -403,7 +403,7 @@ class BenchmarkTests(unittest.TestCase):
         audit.assert_called_once()
         self.assertEqual(inference_policy(), inference_policy("default"))
         payload = cli.load(prepared / "shards/1.json")
-        payload["run"]["inference"]["reasoning_effort"] = "medium"
+        payload["run"]["inference"]["reasoning_effort"] = "max"
         cli.save(self.directory / "tampered.json", payload)
         with patch.dict(os.environ, environment, clear=True), patch.object(benchmark, "audit") as audit:
             with self.assertRaisesRegex(Abstain, "inference settings changed"):
@@ -438,45 +438,48 @@ class BenchmarkTests(unittest.TestCase):
         shuffle.assert_called_once()
         self.assertEqual(len(shuffle.call_args.args[0]), 206)
 
-    def test_five_entry_pilot_runs_exactly_five_cases_in_one_shard(self):
-        self.prepared = self.directory / "pilot"
-        self.run_info = benchmark.prepare(
-            self.dataset, self.prepared, RELEASE, "test-model", REPO, 123, 1, count=5)
-        manifest, inputs = benchmark.prepared_cases(self.prepared)
-        self.assertEqual((self.run_info["total"], self.run_info["shards"]), (5, 1))
-        self.assertEqual(len(manifest["cases"]), 5)
-        self.assertEqual(len(inputs), 5)
-        self.assertEqual(len(list((self.prepared / "shards").glob("*.json"))), 1)
-        self.assertNotIn('"label"', json.dumps(list(inputs.values())))
-        self.assertEqual(hashlib.sha256(self.dataset.read_bytes()).hexdigest(), self.dataset_hash)
-        payload = self.prepared / "shards/0.json"
-        output = self.evidence / "shard-0"
+    def test_pilots_run_exact_requested_case_count_in_one_shard(self):
+        for count, kind in ((1, "one-entry pilot"), (5, "five-entry pilot")):
+            with self.subTest(count=count):
+                self.prepared = self.directory / f"pilot-{count}"
+                self.run_info = benchmark.prepare(
+                    self.dataset, self.prepared, RELEASE, "test-model", REPO, 123, 1,
+                    count=count, sample_seed="compatibility")
+                manifest, inputs = benchmark.prepared_cases(self.prepared)
+                self.assertEqual((self.run_info["total"], self.run_info["shards"]), (count, 1))
+                self.assertEqual(len(manifest["cases"]), count)
+                self.assertEqual(len(inputs), count)
+                self.assertEqual(len(list((self.prepared / "shards").glob("*.json"))), 1)
+                self.assertNotIn('"label"', json.dumps(list(inputs.values())))
+                self.assertEqual(hashlib.sha256(self.dataset.read_bytes()).hexdigest(), self.dataset_hash)
+                payload = self.prepared / "shards/0.json"
+                evidence = self.directory / f"evidence-{count}"
 
-        def fake_audit(path, limits, options, *, render_report, backend):
-            self.assertEqual(backend, "dafny")
-            case = cli.load(Path(path).parent / "input.json")
-            cli.save(Path(path).parent / "report.json", self.abstention_report(case))
+                def fake_audit(path, limits, options, *, render_report, backend):
+                    self.assertEqual(backend, "dafny")
+                    case = cli.load(Path(path).parent / "input.json")
+                    cli.save(Path(path).parent / "report.json", self.abstention_report(case))
 
-        with patch.dict(os.environ, self.environment, clear=True), \
-                patch.object(benchmark, "audit", side_effect=fake_audit) as audit, \
-                patch.object(sandbox, "submit"), redirect_stdout(io.StringIO()):
-            result = benchmark.worker(payload, output)
-        self.assertEqual(audit.call_count, 5)
-        self.assertTrue(result["completed"])
-        summary = benchmark.summarize(self.prepared, self.evidence, self.directory / "stats")
-        self.assertTrue(summary["completed"])
-        self.assertEqual((summary["evaluated"], summary["not_evaluated"]), (5, 0))
-        rendered = benchmark.render(summary)
-        self.assertIn("Complete five-entry pilot", rendered)
-        self.assertIn("Attempted **5/5**", rendered)
-        self.assertNotIn("/206", rendered)
-        self.assertIn("not a full-dataset accuracy estimate", rendered)
-        api = PublicationAPI()
-        benchmark.publish(summary, api, REPO, "General")
-        self.assertIn("five-entry pilot", api.comments["discussion-1"][0]["body"])
-        with self.assertRaises(Abstain):
-            benchmark.select(self.prepared, 1, self.directory / "invalid.json",
-                             RELEASE, "test-model", "123-1")
+                with patch.dict(os.environ, self.environment, clear=True), \
+                        patch.object(benchmark, "audit", side_effect=fake_audit) as audit, \
+                        patch.object(sandbox, "submit"), redirect_stdout(io.StringIO()):
+                    result = benchmark.worker(payload, evidence / "shard-0")
+                self.assertEqual(audit.call_count, count)
+                self.assertTrue(result["completed"])
+                summary = benchmark.summarize(self.prepared, evidence, self.directory / f"stats-{count}")
+                self.assertTrue(summary["completed"])
+                self.assertEqual((summary["evaluated"], summary["not_evaluated"]), (count, 0))
+                rendered = benchmark.render(summary)
+                self.assertIn(f"Complete {kind}", rendered)
+                self.assertIn(f"Attempted **{count}/{count}**", rendered)
+                self.assertNotIn("/206", rendered)
+                self.assertIn("not a full-dataset accuracy estimate", rendered)
+                api = PublicationAPI()
+                benchmark.publish(summary, api, REPO, "General")
+                self.assertIn(kind, api.comments["discussion-1"][0]["body"])
+                with self.assertRaises(Abstain):
+                    benchmark.select(self.prepared, 1, self.directory / "invalid.json",
+                                     RELEASE, "test-model", "123-1")
 
     def test_seeded_pilots_repeat_identical_blinded_inputs_across_models(self):
         samples = []
@@ -523,7 +526,7 @@ class BenchmarkTests(unittest.TestCase):
         self.assertIn("(3/5)", benchmark.render(summary))
 
     def test_cli_preparation_defaults_to_full_sweep_and_emits_pilot_matrix(self):
-        for entries, total, shards in ((None, 206, 26), ("5", 5, 1)):
+        for entries, total, shards in ((None, 206, 26), ("5", 5, 1), ("1", 1, 1)):
             with self.subTest(entries=entries):
                 prepared = self.directory / f"prepared-{total}"
                 outputs = self.directory / f"outputs-{total}"
@@ -541,7 +544,7 @@ class BenchmarkTests(unittest.TestCase):
                 self.assertEqual(json.loads(emitted["matrix"]), {"shard": list(range(shards))})
 
     def test_invalid_pilot_sizes_and_tampered_dimensions_are_rejected(self):
-        for count in (0, 1, 6, 205, 207, True, "5"):
+        for count in (0, 2, 6, 205, 207, True, "5"):
             with self.subTest(count=count), self.assertRaises(Abstain):
                 benchmark.prepare(self.dataset, self.directory / "invalid", RELEASE,
                                   "test-model", REPO, 1, 1, count=count)
@@ -666,7 +669,7 @@ class BenchmarkTests(unittest.TestCase):
         with patch.dict(os.environ, {**self.environment, "NFV_BACKEND": "lean"}, clear=True), \
                 patch.object(benchmark, "audit", side_effect=fake_audit) as audit, \
                 patch.object(sandbox, "submit") as submit, redirect_stdout(io.StringIO()):
-            result = benchmark.worker(self.payload, output)
+            result = benchmark.worker(self.payload, str(output))
             self.assertEqual(audit.call_count, 8)
             with self.assertRaises(FileExistsError):
                 benchmark.worker(self.payload, output)
@@ -674,6 +677,7 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(len(result["rows"]), 8)
         self.assertEqual(cli.load(output / "results.json"), result)
         submit.assert_called_once()
+        self.assertEqual(submit.call_args.args[0], output)
         self.assertEqual(submit.call_args.args[1], "benchmark_checkpoint")
 
     def test_worker_inference_failures_are_terminal_and_do_not_stop_the_shard(self):
@@ -1705,7 +1709,7 @@ class BenchmarkTests(unittest.TestCase):
         for schedule in schedules:
             minute, hour, *_ = schedule.split()
             self.assertIn(f"**{int(hour):02}:{int(minute):02} UTC daily**", documentation)
-        self.assertIn("options: [\"206\", \"5\"]", coordinator)
+        self.assertIn("options: [\"206\", \"5\", \"1\"]", coordinator)
         self.assertIn("inputs.entries || '206'", coordinator)
         self.assertIn('--entries "$NFV_BENCH_ENTRIES"', coordinator)
         self.assertIn('NFV_BENCH_SAMPLE_SEED: ${{ inputs.sample_seed }}', coordinator)

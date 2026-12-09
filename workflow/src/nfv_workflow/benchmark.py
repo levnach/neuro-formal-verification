@@ -33,7 +33,7 @@ from .source_context import function_catalog
 
 
 TOTAL = 206
-ENTRY_COUNTS = (5, TOTAL)
+ENTRY_COUNTS = (1, 5, TOTAL)
 SHARD_SIZE = 8
 LABELS = ("correct", "incorrect")
 INFRASTRUCTURE = "infrastructure_failure"
@@ -135,10 +135,10 @@ def prepare(dataset, output, release, model, repo, run_id, attempt, limits=None,
     if backend not in BACKENDS:
         raise Abstain("Benchmark backend must be dafny or lean")
     if type(count) is not int or count not in ENTRY_COUNTS:
-        raise Abstain("Choose a five-entry pilot or the complete 206-entry benchmark")
+        raise Abstain("Choose a one- or five-entry pilot or the complete 206-entry benchmark")
     if (not isinstance(sample_seed, str) or (sample_seed and (
-            count != 5 or not re.fullmatch(r"[A-Za-z0-9._-]{1,80}", sample_seed)))):
-        raise Abstain("A sample seed is a 1..80 character identifier for five-entry pilots only")
+            count not in (1, 5) or not re.fullmatch(r"[A-Za-z0-9._-]{1,80}", sample_seed)))):
+        raise Abstain("A sample seed is a 1..80 character identifier for one- or five-entry pilots only")
     if (not isinstance(model, str) or not model.strip() or model != model.strip()
             or len(model) > 200 or any(ord(char) < 32 for char in model)):
         raise Abstain("Use an explicitly configured benchmark model")
@@ -321,6 +321,7 @@ def validate_infrastructure_failure(directory, case, run):
 
 
 def worker(payload_path, output):
+    output = Path(output)
     env = os.environ
     if (env.get("GITHUB_AW") != "true" or env.get("AWF_REFLECT_ENABLED") != "1"
             or not env.get("COPILOT_SDK_URI") or not env.get("COPILOT_CONNECTION_TOKEN")
@@ -597,12 +598,13 @@ def summarize(prepared, evidence, output, workers_succeeded=True, usage_director
 def render(summary):
     run = summary["run"]
     total = run["total"]
-    kind = "five-entry pilot" if total == 5 else "sweep"
+    pilot = {1: "one-entry pilot", 5: "five-entry pilot"}.get(total)
+    kind = pilot or "sweep"
     local = run.get("execution") == "local"
     url = f"https://github.com/{run['repository']}/actions/runs/{run['run_id']}"
     answered = summary["answered_accuracy"]
     lines = [f"<!-- nfv-micro-bench:{run['repository']}:{run['run_id']} -->",
-             "# nfv-micro-bench " + ("five-entry pilot" if total == 5 else "local" if local else "nightly") + " statistics", "",
+             "# nfv-micro-bench " + (pilot or ("local" if local else "nightly")) + " statistics", "",
              (f"**Complete {kind}" + (" with infrastructure failures.**" if summary.get("infrastructure_failures")
                                       else ".**")) if summary["completed"]
              else f"**PARTIAL {kind}; interrupted or unevaluated entries remain.**",
@@ -634,8 +636,8 @@ def render(summary):
               "Ground-truth labels are the original benchmark labels; disagreements require triage.", ""]
     if "publication_run_created_at" in summary:
         lines += [f"Actions run created (UTC): {text(summary['publication_run_created_at'])}.", ""]
-    if total == 5:
-        lines += ["Five-entry pilot only; this is not a full-dataset accuracy estimate.", ""]
+    if pilot:
+        lines += [f"{pilot.capitalize()} only; this is not a full-dataset accuracy estimate.", ""]
     crashes = summary.get("verifier_crashes", 0)
     if crashes:
         lines += [f"**Isolated verifier crashes: {crashes}.** These entries count as abstentions, "

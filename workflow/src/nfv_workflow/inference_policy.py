@@ -14,8 +14,8 @@ def inference_policy(profile=None):
     profile = _active_profile.get() if profile is None else profile
     if profile not in ("default", "roofline"):
         raise ValueError("Unsupported inference profile")
-    return {"requested_max_output_tokens": 128000 if profile == "roofline" else 64000,
-            "reasoning_effort": "max" if profile == "roofline" else "medium",
+    return {"requested_max_output_tokens": 64000,
+            "reasoning_effort": "medium",
             "provider_policy": "configured-copilot-provider"}
 
 

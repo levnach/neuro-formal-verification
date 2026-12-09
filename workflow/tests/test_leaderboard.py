@@ -221,14 +221,14 @@ class LeaderboardTests(unittest.TestCase):
         self.assertEqual(data["extended_leaderboard"], [])
         self.assertEqual(len(data["roofline_leaderboard"]), 1)
         html = leaderboard.render_site(data)
-        self.assertIn("128,000 output tokens", html)
-        self.assertIn("max", html)
+        self.assertIn("64,000 output tokens", html)
+        self.assertIn("medium reasoning effort", html)
         self.assertGreater(html.index('id="roofline-lean"'), html.index('id="leaderboard"'))
         for mutate in (lambda r: r["run"].pop("profile"),
                        lambda r: r["run"].update(model="gpt-5.6-sol"),
                        lambda r: r["run"]["limits"].update(num_refut=1),
-                       lambda r: r["run"]["inference"].update(reasoning_effort="medium"),
-                       lambda r: r["run"]["inference"].update(requested_max_output_tokens=64000),
+                       lambda r: r["run"]["inference"].update(reasoning_effort="max"),
+                       lambda r: r["run"]["inference"].update(requested_max_output_tokens=128000),
                        lambda r: r.update(completed=False, errors=["Interrupted"]),
                        lambda r: r["run"].update(total=5)):
             with self.subTest(mutation=mutate):
@@ -246,7 +246,7 @@ class LeaderboardTests(unittest.TestCase):
 
         default = self.record()
         altered, url = self.record(124, "claude-opus-5.5", correct=90)
-        altered["run"]["inference"] = inference_policy("roofline")
+        altered["run"]["inference"] = {**inference_policy(), "reasoning_effort": "max"}
         records = [default, (altered, url)]
         self.assertEqual(self.data(records)["leaderboard"], self.data([default])["leaderboard"])
         with patch.object(benchmark, "archived_statistics", return_value=([], {}, records, set(), [])), \

@@ -251,7 +251,7 @@ def render_site(data):
         '<p class="board-description">Fixed high-budget profile: twenty draft repairs, '
         'thirty verification repairs, thirty refutation repairs across five witnesses; '
         '600-second verifier calls, 3,600-second model calls and 18,000 seconds per entry. '
-        'Requested max reasoning effort and 128,000 output tokens including reasoning; '
+        'Requested medium reasoning effort and 64,000 output tokens including reasoning; '
         'provider acceptance does not establish that these requests are fully honored. '
         'Unchanged native model, domain and witness checks. '
         'Only completed 206-entry runs with this exact profile appear here.</p>'

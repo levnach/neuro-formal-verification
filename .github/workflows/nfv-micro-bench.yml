@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       entries:
-        description: Entries to evaluate (5 is a pilot; scheduled runs always use 206)
+        description: Entries to evaluate (1 or 5 is a pilot; scheduled runs always use 206)
         type: choice
-        options: ["206", "5"]
+        options: ["206", "5", "1"]
         default: "206"
       model:
         description: Inference model (scheduled runs use gpt-5.6-sol for both backends)
@@ -24,7 +24,7 @@ on:
         options: ["dafny", "lean"]
         default: "dafny"
       sample_seed:
-        description: Repeatable label-blind five-entry pilot sample (empty uses fresh randomness)
+        description: Repeatable label-blind pilot sample (empty uses fresh randomness)
         type: string
         default: ""
       review_budgets:
