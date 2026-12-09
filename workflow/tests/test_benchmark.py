@@ -419,6 +419,19 @@ class BenchmarkTests(unittest.TestCase):
                                   REPO, 1, 1, limits, count=5, backend=backend, profile="roofline")
         self.assertFalse((self.directory / "invalid").exists())
 
+    def test_explicit_actions_pat_billing_is_frozen_and_restricted_to_roofline(self):
+        run = benchmark.prepare(
+            self.dataset, self.directory / "pat", RELEASE, "claude-opus-5.5", REPO, 1, 1,
+            count=5, backend="lean", profile="roofline", billing="personal-pat")
+        manifest, _ = benchmark.prepared_cases(self.directory / "pat")
+        self.assertEqual(run["billing"], "personal-pat")
+        self.assertEqual(manifest["run"]["billing"], "personal-pat")
+        for kwargs in ({"billing": "personal-pat"}, {"billing": ""},
+                       {"billing": "organization", "execution": "local"}):
+            with self.subTest(kwargs=kwargs), self.assertRaisesRegex(Abstain, "PAT billing"):
+                benchmark.prepare(self.dataset, self.directory / "invalid", RELEASE, "test-model",
+                                  REPO, 1, 1, count=5, **kwargs)
+
     def test_preparation_shuffles_class_leaking_dataset_order(self):
         with patch.object(benchmark.random.SystemRandom, "shuffle") as shuffle:
             benchmark.prepare(self.dataset, self.directory / "fresh", RELEASE, "test-model", REPO, 1, 1)
@@ -1640,7 +1653,9 @@ class BenchmarkTests(unittest.TestCase):
         self.assertIn('gh api "repos/$GITHUB_REPOSITORY" --jq .owner.type', coordinator)
         self.assertIn('test "$owner_type" = Organization', coordinator)
         self.assertIn("no personal-billing fallback", coordinator)
-        self.assertNotIn("COPILOT_GITHUB_TOKEN", coordinator)
+        self.assertIn("HAS_INFERENCE_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN != '' }}", coordinator)
+        self.assertIn("NFV_BENCH_BILLING: ${{ github.event_name == 'workflow_dispatch' && "
+                      "inputs.billing || 'organization' }}", coordinator)
         cron = re.search(r'cron: "(\d+) (\d+) \* \* \*"', coordinator)
         self.assertIsNotNone(cron)
         documentation = (ROOT / "workflow/MAINTAINER.md").read_text(encoding="utf-8")
@@ -1743,6 +1758,29 @@ class BenchmarkTests(unittest.TestCase):
         self.assertNotIn('"tools":["create_issue"', compiled)
         package = (ROOT / "workflow/aw.yml").read_text(encoding="utf-8")
         self.assertNotIn("micro-bench", package)
+
+    def test_pat_roofline_uses_a_separate_manual_opt_in_worker_without_org_fallback(self):
+        coordinator = (ROOT / ".github/workflows/nfv-micro-bench.yml").read_text(encoding="utf-8")
+        source = (ROOT / ".github/workflows/nfv-roofline-pat-worker.md").read_text(encoding="utf-8")
+        compiled = (ROOT / ".github/workflows/nfv-roofline-pat-worker.lock.yml").read_text(encoding="utf-8")
+        self.assertIn('test "$EVENT_NAME" = workflow_dispatch', coordinator)
+        self.assertIn('test "$NFV_BENCH_PROFILE" = roofline', coordinator)
+        self.assertIn("no organization-billing fallback", coordinator)
+        self.assertIn("needs.prepare.outputs.billing == 'organization'", coordinator)
+        pat = coordinator.split("\n  evaluate_pat:", 1)[1].split("\n  publish:", 1)[0]
+        self.assertIn("needs.prepare.outputs.billing == 'personal-pat'", pat)
+        self.assertIn("copilot-requests: none", pat)
+        self.assertIn("nfv-roofline-pat-worker.lock.yml", pat)
+        self.assertIn("copilot-requests: none", source)
+        self.assertNotRegex(compiled, r"(?m)^\s+copilot-requests: write")
+        self.assertIn("Validate COPILOT_GITHUB_TOKEN secret", compiled)
+        self.assertIn("COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}", compiled)
+        self.assertIn("github-token: ${{ secrets.GITHUB_TOKEN }}", source)
+        self.assertIn('.run.billing == "personal-pat"', source)
+        self.assertIn('test "$NFV_MODEL" = claude-opus-5.5', source)
+        self.assertIn('test "$NFV_BACKEND" = lean', source)
+        self.assertNotIn("id-token: write", compiled)
+        self.assertIn('"compiler_version":"v1.2.2"', compiled)
 
 
 if __name__ == "__main__":

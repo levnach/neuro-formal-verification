@@ -122,9 +122,15 @@ def shard_size(limits):
 
 
 def prepare(dataset, output, release, model, repo, run_id, attempt, limits=None, *, count=TOTAL,
-            sample_seed="", backend="dafny", execution="actions", profile="default"):
+            sample_seed="", backend="dafny", execution="actions", profile="default", billing=None):
     if execution not in ("actions", "local"):
         raise Abstain("Unsupported benchmark execution location")
+    if billing is None:
+        billing = "organization" if execution == "actions" else "personal-pat"
+    if (billing not in ("organization", "personal-pat")
+            or execution == "local" and billing != "personal-pat"
+            or execution == "actions" and billing == "personal-pat" and profile != "roofline"):
+        raise Abstain("Actions PAT billing is restricted to the explicit roofline experiment")
     release, repo = sha(release), repository(repo)
     if backend not in BACKENDS:
         raise Abstain("Benchmark backend must be dafny or lean")
@@ -156,7 +162,7 @@ def prepare(dataset, output, release, model, repo, run_id, attempt, limits=None,
            "dataset_sha256": hashlib.sha256(Path(dataset).read_bytes()).hexdigest(),
            "tool": "nfv", "backend": backend,
            "started_at": now(), "total": count, "shards": shards,
-           "billing": "organization" if execution == "actions" else "personal-pat"}
+           "billing": billing}
     if execution == "local":
         run["execution"] = "local"
     from .inference_policy import inference_policy
@@ -1022,6 +1028,7 @@ def main(argv=None):
     p.add_argument("--sample-seed", default="")
     p.add_argument("--backend", choices=BACKENDS, default="dafny")
     p.add_argument("--profile", choices=("default", "roofline"), default="default")
+    p.add_argument("--billing", choices=("organization", "personal-pat"), default="organization")
     p = commands.add_parser("select")
     for flag in ("prepared", "out", "release-sha", "model", "sweep"):
         p.add_argument("--" + flag, required=True)
@@ -1061,10 +1068,11 @@ def main(argv=None):
         if args.command == "prepare":
             run = prepare(args.dataset, args.out, args.release_sha, args.model,
                           args.repository, args.run_id, args.attempt, count=args.entries,
-                          sample_seed=args.sample_seed, backend=args.backend, profile=args.profile)
+                          sample_seed=args.sample_seed, backend=args.backend, profile=args.profile,
+                          billing=args.billing)
             if os.environ.get("GITHUB_OUTPUT"):
                 with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8", newline="\n") as stream:
-                    for field in ("release_sha", "model", "sweep_id", "backend"):
+                    for field in ("release_sha", "model", "sweep_id", "backend", "billing"):
                         stream.write(f"{field}={run[field]}\n")
                     stream.write("matrix=" + json.dumps({"shard": list(range(run["shards"]))}) + "\n")
             print(json.dumps(run))

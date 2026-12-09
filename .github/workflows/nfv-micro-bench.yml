@@ -36,6 +36,11 @@ on:
         type: choice
         options: ["default", "roofline"]
         default: "default"
+      billing:
+        description: PAT is only for the separately approved one-off roofline experiment
+        type: choice
+        options: ["organization", "personal-pat"]
+        default: "organization"
       resume_run_id:
         description: Continue unfinished entries from this completed benchmark Actions run
         type: string
@@ -70,8 +75,9 @@ jobs:
       sweep_id: ${{ steps.prepare.outputs.sweep_id }}
       matrix: ${{ steps.prepare.outputs.matrix }}
       control_sha: ${{ steps.prepare.outputs.control_sha }}
+      billing: ${{ steps.source.outputs.billing }}
     steps:
-      - name: Require organization billing and resolve trusted dev once
+      - name: Require explicit billing and resolve trusted dev once
         id: source
         env:
           GH_TOKEN: ${{ github.token }}
@@ -79,10 +85,20 @@ jobs:
           NFV_BENCH_BACKEND: ${{ github.event_name == 'workflow_dispatch' && inputs.backend || github.event.schedule == '17 9 * * *' && 'lean' || 'dafny' }}
           EVENT_NAME: ${{ github.event_name }}
           WORKFLOW_SHA: ${{ github.sha }}
+          NFV_BENCH_BILLING: ${{ github.event_name == 'workflow_dispatch' && inputs.billing || 'organization' }}
+          NFV_BENCH_PROFILE: ${{ inputs.profile }}
+          HAS_INFERENCE_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN != '' }}
         run: |
           set -euo pipefail
-          owner_type="$(gh api "repos/$GITHUB_REPOSITORY" --jq .owner.type)"
-          test "$owner_type" = Organization || { echo "::error::Nightly benchmarks require an organization-owned repository with Copilot CLI billing enabled; no personal-billing fallback"; exit 1; }
+          if [[ "$NFV_BENCH_BILLING" == personal-pat ]]; then
+            test "$EVENT_NAME" = workflow_dispatch
+            test "$NFV_BENCH_PROFILE" = roofline
+            test "$HAS_INFERENCE_TOKEN" = true || { echo "::error::COPILOT_GITHUB_TOKEN is required; no organization-billing fallback"; exit 1; }
+          else
+            test "$NFV_BENCH_BILLING" = organization
+            owner_type="$(gh api "repos/$GITHUB_REPOSITORY" --jq .owner.type)"
+            test "$owner_type" = Organization || { echo "::error::Nightly benchmarks require an organization-owned repository with Copilot CLI billing enabled; no personal-billing fallback"; exit 1; }
+          fi
           case "$NFV_MODEL" in
             gpt-5.6-sol|gpt-6.2-sol|claude-opus-5.5) ;;
             *) echo "::error::Unsupported benchmark model"; exit 1 ;;
@@ -100,6 +116,7 @@ jobs:
           echo "release_sha=$release_sha" >> "$GITHUB_OUTPUT"
           echo "model=$NFV_MODEL" >> "$GITHUB_OUTPUT"
           echo "backend=$NFV_BENCH_BACKEND" >> "$GITHUB_OUTPUT"
+          echo "billing=$NFV_BENCH_BILLING" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ steps.source.outputs.release_sha }}
@@ -143,11 +160,13 @@ jobs:
           RESUME_ENTRIES: ${{ inputs.resume_entries || '0' }}
           REQUESTED_BUDGETS: ${{ inputs.review_budgets }}
           NFV_BENCH_PROFILE: ${{ github.event_name == 'workflow_dispatch' && inputs.profile || 'default' }}
+          NFV_BENCH_BILLING: ${{ steps.source.outputs.billing }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if [[ -n "$RESUME_RUN_ID" ]]; then
             test "$NFV_BENCH_PROFILE" = default
+            test "$NFV_BENCH_BILLING" = organization
             test -z "$NFV_BENCH_SAMPLE_SEED"
             test -z "$REQUESTED_BUDGETS"
             python -m nfv_workflow.benchmark_resume fetch \
@@ -168,7 +187,7 @@ jobs:
               --release-sha "$NFV_RELEASE_SHA" --model "$NFV_MODEL" --backend "$NFV_BENCH_BACKEND" \
               --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
               --entries "$NFV_BENCH_ENTRIES" --sample-seed "$NFV_BENCH_SAMPLE_SEED" \
-              --profile "$NFV_BENCH_PROFILE"
+              --profile "$NFV_BENCH_PROFILE" --billing "$NFV_BENCH_BILLING"
           fi
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: inputs.resume_run_id != ''
@@ -186,7 +205,7 @@ jobs:
 
   evaluate:
     needs: prepare
-    if: needs.prepare.result == 'success'
+    if: needs.prepare.result == 'success' && needs.prepare.outputs.billing == 'organization'
     permissions:
       # Required by gh-aw's trusted conclusion job, not the inference process.
       actions: read
@@ -207,8 +226,29 @@ jobs:
       control_sha: ${{ needs.prepare.outputs.control_sha }}
     secrets: inherit
 
+  evaluate_pat:
+    needs: prepare
+    if: needs.prepare.result == 'success' && needs.prepare.outputs.billing == 'personal-pat'
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+      copilot-requests: none
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    uses: ./.github/workflows/nfv-roofline-pat-worker.lock.yml
+    with:
+      release_sha: ${{ needs.prepare.outputs.release_sha }}
+      model: ${{ needs.prepare.outputs.model }}
+      backend: ${{ needs.prepare.outputs.backend }}
+      sweep_id: ${{ needs.prepare.outputs.sweep_id }}
+      shard: ${{ matrix.shard }}
+    secrets: inherit
+
   publish:
-    needs: [prepare, evaluate]
+    needs: [prepare, evaluate, evaluate_pat]
     if: always() && !cancelled() && needs.prepare.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -253,7 +293,7 @@ jobs:
           path: resume-source
       - name: Revalidate proof evidence and score against the hidden labels
         env:
-          WORKERS_SUCCEEDED: ${{ needs.evaluate.result == 'success' }}
+          WORKERS_SUCCEEDED: ${{ needs.evaluate.result == 'success' || needs.evaluate_pat.result == 'success' }}
           CONTROL_SHA: ${{ needs.prepare.outputs.control_sha }}
         run: |
           set -euo pipefail

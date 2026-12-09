@@ -706,6 +706,14 @@ The profile requests `max` reasoning effort and 128,000 output tokens including
 reasoning through the existing Copilot provider. It does not change standard
 64k/medium inference. These are requested settings, not proof the provider
 honors them; unsupported requests fail without a lower-setting fallback.
+The one-off experiment can additionally select `billing=personal-pat`, using
+the existing `COPILOT_GITHUB_TOKEN` secret through a separate PAT-only AW worker.
+It requires manual dispatch, `profile=roofline`, Lean and Opus; missing PAT
+access fails without organization-billing fallback. The selected billing mode
+is frozen in the run metadata. Ordinary manual runs and schedules remain on
+organization billing and their existing worker. Different credential routes
+can expose different model catalogs; never infer PAT availability from the
+organization catalog or vice versa.
 First authorize a five-entry compatibility pilot, inspect its native outcomes,
 infrastructure diagnostics and request policy, then obtain authorization for
 one full sweep (or explicitly authorize both stages with a successful-pilot gate).
@@ -721,6 +729,9 @@ feature revision is explicit testing of that revision, not a released client run
 ```text
 gh workflow run nfv-micro-bench.yml --repo microsoft/neuro-formal-verification --ref APPROVED_REVISION -f entries=5 -f backend=lean -f model=claude-opus-5.5 -f profile=roofline
 ```
+
+For an explicitly approved PAT experiment, append `-f billing=personal-pat`.
+Do not pass token values or change repository secrets or nightly variables.
 
 Only completed native 206-entry runs with the exact recorded roofline budgets
 and inference policy enter the separate `roofline_leaderboard` download and
