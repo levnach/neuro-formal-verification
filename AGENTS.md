@@ -64,6 +64,11 @@ with `gpt-5.6-sol` and 206 entries each.
 - Bind new proposals to trusted, snapshot-bound function IDs; derive changed
   anchors in code. Source-inferred quotes may come from anywhere in the selected
   captured function. Preserve immutable cross-file source-context capture.
+  Patch extraction derives preservation properties from captured pre-patch base
+  source, never substitutes head code for missing base evidence, and checks both
+  preservation and bug-fix properties on the patched head. Base quotes are
+  specification provenance, not assumptions or a base/head equivalence proof.
+  Record ungrounded categories and ambiguous function pairings as coverage gaps.
   Retain draft formalizations and diagnostics, then freeze the first fully
   validated, type-checked model before proof or refutation. Keep each conjectured
   property whole; never decompose it into atomic propositions or child checks.

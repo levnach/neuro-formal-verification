@@ -32,6 +32,37 @@ explicitly selected.
 For the shared engine and preparation/output paths, see the
 [workflow diagram](MAINTAINER.md#connected-nfv-workflows).
 
+### Patch-aware property extraction
+
+The default `auto` review mode uses captured PR intent to recognize bug fixes.
+For a patch, NFV seeks two kinds of whole properties and checks **both against
+the patched code**, using the same Dafny or Lean pipeline:
+
+- **Bug fix:** the intended correction holds on the bug-triggering inputs.
+- **Preservation:** existing functionality inferred from the **pre-patch code**
+  still holds, excluding behavior that the fix intentionally corrects.
+
+Pre-patch source is captured as immutable base blobs and used as specification
+evidence, not as the implementation under verification. Preservation properties
+carry base-snapshot quotations; they are hypotheses about intended functionality,
+not a blanket assertion that every old behavior was correct or a proof of full
+base/head equivalence. Both kinds retain NFV's model-conditional interpretation.
+
+Use repository variable `NFV_REVIEW_MODE=patch` to force patch extraction or
+`general` to retain ordinary property selection. Local reviews and the `extract`
+command accept `--review-mode auto|patch|general`, overriding that environment
+variable. An explicit patch-review request in captured intent can also inform
+automatic classification; it cannot change proof gates or trusted configuration.
+
+Patch selection inspects at most five changed functions, sharing the existing
+ten-property budget to leave room for both kinds. Missing or ambiguous pre-patch
+context, or an ungrounded obligation, produces an explicit extraction coverage
+gap rather than an invented contract. `extraction.json` records classification
+evidence, selected/omitted functions and per-function gaps; property evidence and
+the report label bug-fix versus preservation obligations. Extraction coverage
+does not establish that every regression or intended correction was checked.
+Benchmarks use their supplied properties and do not classify patches.
+
 ## AW-based review
 
 Same-repository PRs targeting any branch are eligible; fork PRs are

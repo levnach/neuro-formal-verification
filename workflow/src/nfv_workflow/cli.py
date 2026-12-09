@@ -69,11 +69,13 @@ def input_index(bundle):
             "context_omissions": bundle.get("context_omissions", [])}
 
 
-async def propose(bundle, model, intent_only=False, output=None):
+async def propose(bundle, model, intent_only=False, output=None, *, review_mode=None):
+    if intent_only:
+        from .extraction import extract, review_mode as resolve_mode
+        review_mode = resolve_mode(review_mode)
     async with inference_chat(model, "extraction") as chat:
         if intent_only:
-            from .extraction import extract
-            return await extract(bundle, chat, output=output)
+            return await extract(bundle, chat, output=output, mode=review_mode)
         prompt = read_prompt("proposal_prompt.txt")
         from .general import json_answer
         return json_answer((await chat.ask(prompt, json.dumps(bundle), timeout=240)).text)
@@ -336,6 +338,8 @@ def main(argv=None):
     p.add_argument("--model", required=True)
     p.add_argument("--out", required=True)
     p = commands.add_parser("extract", help="Postulate nontrivial properties from intent and source")
+    p.add_argument("--review-mode", choices=("auto", "patch", "general"),
+                   help="Extraction focus (default: NFV_REVIEW_MODE, or auto)")
     p.add_argument("--bundle", required=True)
     p.add_argument("--model", required=True)
     p.add_argument("--out", required=True)
@@ -429,7 +433,7 @@ def main(argv=None):
             save(args.out, asyncio.run(propose(load(args.bundle), args.model)))
         elif args.command == "extract":
             save(args.out, asyncio.run(propose(load(args.bundle), args.model, intent_only=True,
-                                              output=Path(args.out).parent)))
+                                              output=Path(args.out).parent, review_mode=args.review_mode)))
         elif args.command == "run":
             limits = command_limits(args)
             options = followup_options(args)
