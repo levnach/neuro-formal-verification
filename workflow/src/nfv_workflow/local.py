@@ -349,7 +349,7 @@ def launch(directory, config):
         input_name = "prepared" if config["kind"] == "benchmark" else "inputs"
         args.extend(["--mount", f"type=bind,source={directory / input_name},target=/run/nfv/{input_name},readonly",
                      "--mount", f"type=bind,source={directory / 'run.json'},target=/run/nfv/run.json,readonly"])
-        for key in ("COPILOT_GITHUB_TOKEN", "GH_TOKEN", "NFV_EXPECTED_LOGIN", "NFV_ALLOW_EMU"):
+        for key in ("COPILOT_GITHUB_TOKEN", "NFV_EXPECTED_LOGIN", "NFV_ALLOW_EMU"):
             if os.environ.get(key):
                 args.extend(["--env", key])
         args.extend([config["image"], "-m", "nfv_workflow.local", "_worker", "--run-dir", "/run/nfv"])
@@ -363,7 +363,7 @@ def launch(directory, config):
         import nfv
         psutil = process_module()
         env = dict(os.environ)
-        for key in ("GITHUB_ACTIONS", "GITHUB_AW", "COPILOT_SDK_URI", "COPILOT_CONNECTION_TOKEN",
+        for key in ("GH_TOKEN", "GITHUB_ACTIONS", "GITHUB_AW", "COPILOT_SDK_URI", "COPILOT_CONNECTION_TOKEN",
                     "COPILOT_PROVIDER_BASE_URL", "COPILOT_PROVIDER_TYPE"):
             env.pop(key, None)
         # Only trusted NFV package locations enter the worker's import path, never the subject checkout.
@@ -413,7 +413,9 @@ def status(directory):
             if value["status"] not in TERMINAL:
                 value = state(directory, "failed", value["phase"],
                               diagnostic="Worker exited without a completion checkpoint; inspect worker/launcher logs")
-    return {**value, "directory": str(directory), "log": str(directory / "worker.log")}
+    # Container checkpoints use /run/nfv; the host-selected directory owns the run ID.
+    return {**value, "run_id": directory.name,
+            "directory": str(directory), "log": str(directory / "worker.log")}
 
 
 def result(directory):
@@ -432,6 +434,21 @@ def result(directory):
     if report.get("completed") is not True or report.get("errors") or not target.is_file():
         raise Abstain("Final report is missing or incomplete")
     return {**value, "report": str(target), "evidence": str(evidence)}
+
+
+def wait(directory, timeout_seconds):
+    if timeout_seconds < 1:
+        raise Abstain("Wait timeout must be positive")
+    deadline = time.monotonic() + timeout_seconds
+    while True:
+        value = status(directory)
+        if value["status"] in TERMINAL:
+            return result(directory) if value["status"] == "completed" else value
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise Abstain(f"Timed out waiting for local run {directory.name}; "
+                          "the worker was not cancelled. Reattach with local wait or inspect local status")
+        time.sleep(min(5, remaining))
 
 
 def cancel(directory):
@@ -661,6 +678,10 @@ def main(argv=None):
     p.add_argument("--check-fixes", action=argparse.BooleanOptionalAction, default=True)
     for name in ("status", "result", "cancel"):
         commands.add_parser(name).add_argument("run_id")
+    p = commands.add_parser("wait", help="Wait without inference; return the final result or failure diagnostic")
+    p.add_argument("run_id")
+    p.add_argument("--timeout-seconds", type=int, default=25200,
+                   help="Maximum wait, independent of the worker deadline (default: 7 hours); does not cancel")
     commands.add_parser("_worker", help="Internal worker; use start to launch").add_argument("--run-dir", required=True)
     p = commands.add_parser("_benchmark-shard", help="Internal isolated local benchmark shard")
     p.add_argument("--run-dir", required=True)
@@ -676,9 +697,12 @@ def main(argv=None):
             value = start(args)
         else:
             directory = run_directory(args.runs_dir, args.run_id)
-            value = {"status": status, "result": result, "cancel": cancel}[args.command](directory)
+            if args.command == "wait":
+                value = wait(directory, args.timeout_seconds)
+            else:
+                value = {"status": status, "result": result, "cancel": cancel}[args.command](directory)
         print(json.dumps(value))
-        return 0
+        return int(args.command == "wait" and value["status"] != "completed")
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, ImportError,
             subprocess.SubprocessError) as exc:
         print(json.dumps({"status": "error", "message": diagnostic(exc)}))
