@@ -458,11 +458,28 @@ def render(report, bundle, evidence_url, presentation=None, followups=None):
     return body
 
 
+def collapsed(body):
+    """Fold a PR comment under its "# NFV: ..." headline.
+
+    GitHub renders <details> closed by default, so a PR conversation shows one
+    line per review. The dedup marker and workflow id stay outside the fold.
+    Untrusted text is already escaped by text(), so it cannot close the block.
+    """
+    parts = body.split("\n\n")
+    head = next(i for i, part in enumerate(parts) if part.startswith("# NFV: "))
+    if not (parts[0].startswith("<!-- nfv-") and parts[-1].startswith("<!-- gh-aw-workflow-id:")):
+        raise Abstain("Unexpected PR comment layout")
+    title = html.escape(parts[head][len("# "):], quote=False)
+    # Adds a constant ~40 characters and no links; COMMENT_LIMIT leaves headroom below GitHub's limit.
+    return "\n\n".join([parts[0], f"<details><summary><b>{title}</b></summary>",
+                         *parts[1:head], *parts[head + 1:-1], "</details>", parts[-1]])
+
+
 def comment(report, bundle, evidence_url, proposed, presentation=None, followups=None):
     """The PR comment: the findings report, or a short summary when nothing was refuted."""
     body = render(report, bundle, evidence_url, presentation=presentation, followups=followups)
     if body is not None:
-        return body
+        return collapsed(body)
     ident = report["identity"]
     abstentions, errors = report.get("abstentions", []), report.get("errors", [])
     lines = [marker(ident), INTRO, f"# NFV: no refutations in PR #{ident['number']}",
@@ -489,7 +506,7 @@ def comment(report, bundle, evidence_url, proposed, presentation=None, followups
     body = "\n\n".join(lines)
     if not comment_fits(body):
         raise Abstain("Publication exceeds bounded size or link count")
-    return body
+    return collapsed(body)
 
 
 def local_comment(report, bundle, presentation=None, followups=None):

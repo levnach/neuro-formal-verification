@@ -2054,6 +2054,22 @@ class AuditTests(ScratchTest):
         self.assertIn("```dafny\nensures result >= 0\n```", body)
         self.assertIn("p1: Abstain: no witness", body)
 
+    def test_pr_comment_is_collapsed_under_its_headline(self):
+        data = bundle()
+        report = {"identity": data["identity"], "findings": [], "errors": [],
+                  "abstentions": [{"id": "p1", "reason": "</details></summary> escape"}],
+                  "properties": []}
+        body = comment(report, data, "https://github.com/owner/project/actions/runs/1", 1)
+        parts = body.split("\n\n")
+        self.assertEqual(parts[0], marker(data["identity"]))
+        self.assertEqual(parts[1], f"<details><summary><b>NFV: no refutations in PR #"
+                                   f"{data['identity']['number']}</b></summary>")
+        self.assertEqual(parts[-2:], ["</details>", "<!-- gh-aw-workflow-id: nfv-pr-review -->"])
+        self.assertNotIn("\n\n# NFV:", body)
+        # Untrusted text stays escaped; only the fold and the inner abstention section close <details>.
+        self.assertEqual(body.count("</details>"), 2)
+        self.assertEqual(body.count("<details>"), 2)
+
     def test_awf_provider_targets_the_api_proxy(self):
         with patch.dict(os.environ, {}, clear=True):
             provider = awf_provider()
