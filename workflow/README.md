@@ -38,7 +38,9 @@ For the shared engine and preparation/output paths, see the
 This prototype service uses NFV-owned infrastructure, credentials and inference
 credits. Repository owners do not install AW or a GitHub App, supply secrets,
 or grant NFV collaborator access. They can install the AW reviewer independently
-later. Availability requires [operator activation](MAINTAINER.md#hosted-review-service).
+later. Inference is billed directly to the **NFV host organization**, not the
+target repository or an individual's Copilot seat. Availability requires
+[operator activation](MAINTAINER.md#hosted-review-service).
 
 To sign up:
 
@@ -68,12 +70,14 @@ Repository interaction restrictions and disabled issues can prevent delivery.
 NFV scans consenting repositories for non-draft, same-repository open PRs.
 Fork PRs, private repositories and archived repositories are excluded.
 It selects the oldest unattempted PR in each repository, cycling round-robin
-with a durable cursor between runs. It admits at most **50 attempts per UTC day**
+with a durable cursor between runs. It admits at most **10 attempts per UTC day**
 across the whole service, including failures and interruptions. Each PR has
 one automatic attempt, even after pushes or later consent changes. Publication
 is suppressed if the PR head changed after capture. Source remains immutable,
 inspection-only data; the engine supports Dafny and Lean without executing PR
-code, installing target dependencies or running target tests.
+code, installing target dependencies or running target tests. Each PR's review
+worker is terminated after **60 minutes**, including extraction, verification,
+refutation, optional follow-ups and report generation.
 
 Removing the consent file stops PR scanning at the next check and blocks new
 analysis or publication once detected. Consent and delivery preferences are

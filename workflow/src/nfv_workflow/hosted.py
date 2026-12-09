@@ -26,7 +26,8 @@ STATE_BRANCH = "nfv-hosted-state"
 STATE_PATH = "hosted-state.json"
 MONTHLY_AIC = 1_000_000
 ATTEMPT_AIC = 500
-DAILY_ATTEMPTS = 50
+DAILY_ATTEMPTS = 10
+REVIEW_SECONDS = 60 * 60
 STATE_LIMIT = 12_000_000
 REPO_PATTERN = r"[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_-][A-Za-z0-9_.-]*"
 
@@ -299,8 +300,11 @@ def publish(api, config, pr, body, checkpoint, publications):
 
 
 def review(bundle, output, model, backend):
-    """Foreground child; its environment contains inference credentials only."""
+    """Foreground child using the NFV host's organization-billed Actions token."""
     from .cli import audit, load, propose, require_backend, review_limits, save
+    from .inference_policy import hosted_organization_token
+    if not hosted_organization_token():
+        raise Abstain("Hosted reviews require organization billing; no PAT fallback")
     require_backend(backend)
     output.mkdir(parents=True, exist_ok=True)
     save(output / "bundle.json", bundle)
@@ -317,14 +321,18 @@ def review(bundle, output, model, backend):
     save(output / "result.json", {"status": "completed"})
 
 
-def run_review(bundle, output, model, backend, timeout=3600):
+def run_review(bundle, output, model, backend):
     from .cli import save
+    from .inference_policy import hosted_organization_token
     from .local import process_module, stop_process
+    if not hosted_organization_token():
+        raise Abstain("Hosted reviews require organization billing; no PAT fallback")
     output.mkdir(parents=True, exist_ok=True)
     save(output / "bundle.json", bundle)
     allowed = {"PATH", "HOME", "USERPROFILE", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "TMPDIR",
                "LANG", "LC_ALL", "LD_LIBRARY_PATH", "PYTHONPATH", "VIRTUAL_ENV",
-               "COPILOT_GITHUB_TOKEN", "COPILOT_CLI_PATH", "GITHUB_ACTIONS", "GITHUB_REPOSITORY",
+               "NFV_HOSTED_INFERENCE_TOKEN", "NFV_HOSTED_BILLING", "NFV_HOSTED_OWNER_TYPE",
+               "COPILOT_CLI_PATH", "GITHUB_ACTIONS", "GITHUB_REPOSITORY",
                "GITHUB_SERVER_URL", "GITHUB_RUN_ID", "NFV_EXPECTED_LOGIN", "NFV_ALLOW_EMU",
                "NFV_DAFNY_PATH", "NFV_Z3_PATH", "NFV_LEAN_PATH", "NFV_REVIEW_BUDGETS",
                "NFV_SIMPLIFY_REFUTATIONS", "NFV_CHECK_FIXES"}
@@ -336,7 +344,7 @@ def run_review(bundle, output, model, backend, timeout=3600):
              "--model", model, "--backend", backend], env=env, cwd=output,
             stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
         try:
-            code = process.wait(timeout=timeout)
+            code = process.wait(timeout=REVIEW_SECONDS)
         except subprocess.TimeoutExpired as exc:
             stop_process(process_module().Process(process.pid))
             process.wait(timeout=30)
@@ -355,7 +363,7 @@ def run_review(bundle, output, model, backend, timeout=3600):
 def poll(api, state, host, discussion, output, model, backend, max_attempts=5, runner=run_review,
          clock=utcnow):
     if not 1 <= max_attempts <= DAILY_ATTEMPTS:
-        raise Abstain("A hosted invocation must admit between 1 and 50 attempts")
+        raise Abstain(f"A hosted invocation must admit between 1 and {DAILY_ATTEMPTS} attempts")
     summary = {"admitted": 0, "daily_limit": DAILY_ATTEMPTS,
                "estimated_aic_per_attempt": ATTEMPT_AIC, "monthly_aic_limit": MONTHLY_AIC,
                "diagnostics": []}
@@ -464,8 +472,18 @@ def main(argv=None):
             print("Initialized hosted ledger; no inference or target publication performed")
             return 0
         token = os.environ.get("NFV_HOSTED_GITHUB_TOKEN")
-        if not token or not os.environ.get("COPILOT_GITHUB_TOKEN"):
-            raise Abstain("NFV-owned publication and inference credentials are required")
+        if not token:
+            raise Abstain("NFV-owned publication credentials are required")
+        from .inference_policy import hosted_organization_token
+        inference_token = hosted_organization_token()
+        if not inference_token or inference_token != state_token:
+            raise Abstain("Hosted inference must use the same host Actions token as admissions; no PAT fallback")
+        if os.environ.get("GITHUB_REPOSITORY", "").lower() != args.host.lower():
+            raise Abstain("Hosted organization billing must run in its NFV host repository")
+        meta = state.api.request(f"repos/{state.host}")
+        if (meta.get("owner", {}).get("type") != "Organization"
+                or meta.get("full_name", "").lower() != state.host.lower()):
+            raise Abstain("Hosted organization billing requires an organization-owned NFV host")
         from .cli import require_backend
         require_backend(args.backend)
         state.load()

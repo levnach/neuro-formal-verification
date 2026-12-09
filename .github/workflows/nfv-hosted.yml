@@ -30,12 +30,14 @@ jobs:
     timeout-minutes: 330
     permissions:
       contents: write
-      copilot-requests: none
+      copilot-requests: write
     env:
       PYTHONPATH: ${{ github.workspace }}/workflow/src
       NFV_HOSTED_DISCUSSION: ${{ vars.NFV_HOSTED_DISCUSSION }}
       NFV_HOSTED_MODEL: ${{ vars.NFV_MODEL || 'gpt-5.6-sol' }}
       NFV_HOSTED_BACKEND: ${{ vars.NFV_BACKEND || 'dafny' }}
+      NFV_HOSTED_BILLING: organization
+      NFV_HOSTED_OWNER_TYPE: ${{ github.event.repository.owner.type }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -53,11 +55,10 @@ jobs:
         if: ${{ !inputs.initialize_state }}
         env:
           HAS_PUBLICATION_TOKEN: ${{ secrets.NFV_HOSTED_GITHUB_TOKEN != '' }}
-          HAS_INFERENCE_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN != '' }}
         run: |
           set -euo pipefail
           test "$HAS_PUBLICATION_TOKEN" = true || { echo "::error::NFV_HOSTED_GITHUB_TOKEN is required"; exit 1; }
-          test "$HAS_INFERENCE_TOKEN" = true || { echo "::error::COPILOT_GITHUB_TOKEN is required"; exit 1; }
+          test "$NFV_HOSTED_OWNER_TYPE" = Organization || { echo "::error::Hosted inference requires an organization-owned NFV host"; exit 1; }
           [[ "$NFV_HOSTED_DISCUSSION" =~ ^[1-9][0-9]*$ ]] || { echo "::error::Configure NFV_HOSTED_DISCUSSION"; exit 1; }
           case "$NFV_HOSTED_BACKEND" in dafny|lean) ;; *) echo "::error::Invalid backend"; exit 1 ;; esac
       - name: Install trusted runtime dependencies
@@ -87,7 +88,7 @@ jobs:
         env:
           NFV_HOSTED_STATE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NFV_HOSTED_GITHUB_TOKEN: ${{ secrets.NFV_HOSTED_GITHUB_TOKEN }}
-          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          NFV_HOSTED_INFERENCE_TOKEN: ${{ github.token }}
         run: |
           python -m nfv_workflow.hosted poll --host "$GITHUB_REPOSITORY" \
             --discussion "$NFV_HOSTED_DISCUSSION" --model "$NFV_HOSTED_MODEL" \

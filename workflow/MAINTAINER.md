@@ -23,13 +23,21 @@ Operator activation:
    [consent file](README.md#hosted-opt-in-review). Set the host repository variable
    `NFV_HOSTED_DISCUSSION` to that discussion's number.
 2. Configure the **NFV-owned** secret `NFV_HOSTED_GITHUB_TOKEN` for public-source
-   inspection and target publication, and `COPILOT_GITHUB_TOKEN` for inference.
+   inspection and target publication.
    A dedicated service account's classic PAT with `public_repo` can participate
    where ordinary public contributors are allowed. Fine-grained PATs do not
    generally support contributions to unrelated public repositories. Observe
    organization token policies, interaction restrictions and API rate limits;
    never request repository-owner credentials or widen a client policy.
-   The job's `GITHUB_TOKEN` only writes the NFV-owned state branch.
+   The host must be organization-owned, with its existing **Allow use of
+   Copilot CLI billed to the organization** policy permitting the selected
+   model. Inference uses the host job's short-lived `GITHUB_TOKEN` with
+   `copilot-requests: write`, not `secrets.COPILOT_GITHUB_TOKEN`. This meters
+   requests directly to the NFV host organization, regardless of which public
+   repository is reviewed. There is no PAT or cached-user fallback. The same
+   job token also checkpoints the NFV-owned state branch; it cannot publish
+   across arbitrary target repositories. The separate publication credential
+   remains necessary.
 3. Configure `NFV_MODEL` (default `gpt-5.6-sol`) and optionally `NFV_BACKEND`
    (`dafny` or `lean`). Both pinned verifiers are installed by the workflow.
 4. Manually dispatch **NFV consent-based hosted reviews** with
@@ -53,10 +61,20 @@ automatically. Inspect these records and retained evidence manually rather
 than deleting reservations. State commits use `[skip ci]` so checkpoints do
 not start unrelated push CI.
 
-The worker receives only inference authentication, not publication, ledger or
-Actions-runtime credentials. It uses tool-free extraction and the shared native
-review engine; deterministic `comment.md` is published verbatim. Each invocation
-admits at most five sequential attempts, with a one-hour deadline per attempt.
+The worker receives the explicit host installation token for organization
+inference, not the separate publication secret, a Copilot PAT or Actions-runtime
+credentials. This token also carries the host job's contents-write permission;
+the model has no tools and target source is never executed. The SDK is started
+with that exact token and cached-user authentication disabled; installation
+authentication does not require an individual login. Authentication/policy/model
+denials stop the review rather than selecting another credential.
+The worker uses tool-free extraction and the shared native review engine;
+deterministic `comment.md` is published verbatim. Each invocation admits at most
+five sequential attempts, with a hard **60-minute review-worker deadline**
+covering extraction, proofs, optional follow-ups and report generation.
+Expiry terminates the worker process tree, consumes its reservation and
+prevents publication of an incomplete report. Discovery, source capture and
+publication are separate bounded GitHub API operations.
 Its repository cursor survives invocations, including a daily cutoff partway
 through a round. A large repository therefore cannot monopolize selection
 while other repositories have eligible PRs. Empty and inactive repositories
@@ -78,16 +96,16 @@ of **1,000,000 AIC**. The admission plan is:
 
 | Limit | Amount |
 |---|---:|
-| Daily attempts, across all repositories | 50 |
-| Daily estimated reservation | 25,000 AIC |
-| Maximum in a 28-day month | 700,000 AIC |
-| Maximum in a 29-day month | 725,000 AIC |
-| Maximum in a 30-day month | 750,000 AIC |
-| Maximum in a 31-day month | 775,000 AIC |
-| Headroom in a 31-day month | 225,000 AIC (22.5%) |
+| Daily attempts, across all repositories | 10 |
+| Daily estimated reservation | 5,000 AIC |
+| Maximum in a 28-day month | 140,000 AIC |
+| Maximum in a 29-day month | 145,000 AIC |
+| Maximum in a 30-day month | 150,000 AIC |
+| Maximum in a 31-day month | 155,000 AIC |
+| Headroom in a 31-day month | 845,000 AIC (84.5%) |
 
 Before each attempt, persist a 500-AIC reservation. Stop admitting when either
-50 attempts have been reserved that UTC day or the next reservation would
+10 attempts have been reserved that UTC day or the next reservation would
 exceed 1,000,000 AIC for the UTC month. At 00:00 UTC, daily admission resumes;
 at the calendar-month boundary monthly accounting starts a new period without
 erasing prior attempts. Unused daily slots do not carry over. A new day resumes
@@ -95,14 +113,17 @@ after the last admitted repository, not at the start of the list.
 
 These are **estimated admission limits, not provider-measured billing or a
 hard per-review 500-AIC cap**. Extraction, translation, repairs, presentation and
-optional follow-ups all contribute to actual usage. Keep the 225,000-AIC
+optional follow-ups all contribute to actual usage. Keep the 845,000-AIC
 headroom unallocated; compare actual provider usage with reservations daily.
 Pause admission if overruns or other workloads threaten the remaining quota,
 and lower the daily cutoff or increase the reservation based on observed
 costs before resuming. Use an available provider-side spending cap for a hard
 account-level limit; this ledger cannot account for spending by other
 workflows or credentials. Do not silently use the buffer to increase the
-50-attempt daily limit.
+10-attempt daily limit. Organization-billed CLI requests do not use an
+individual's Copilot budget; monitor the NFV host organization's usage and
+applicable cost-center budgets. See GitHub's
+[organization billing documentation](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/copilot-cli-in-github-actions).
 
 ## Self-review configuration
 

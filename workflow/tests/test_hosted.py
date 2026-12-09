@@ -8,15 +8,19 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 
 from nfv_workflow import hosted
 from nfv_workflow.github import Abstain
 
 NOW = datetime(2026, 12, 9, 12, tzinfo=timezone.utc)
 HEAD, BASE = "a" * 40, "b" * 40
+ORGANIZATION = {"GITHUB_ACTIONS": "true", "NFV_HOSTED_BILLING": "organization",
+                "NFV_HOSTED_OWNER_TYPE": "Organization", "NFV_HOSTED_INFERENCE_TOKEN": "job-token",
+                "GITHUB_REPOSITORY": "nfv/service"}
 
 
 def configuration(name="owner/project", repo_id=1, **overrides):
@@ -106,15 +110,15 @@ class ConsentTests(unittest.TestCase):
 class AccountingTests(unittest.TestCase):
     def test_daily_cutoff_counts_failed_attempts_and_keeps_dedup_across_days(self):
         state = ledger()
-        for number in range(1, 51):
+        for number in range(1, 11):
             key = state.reserve(configuration(), pull(number=number), NOW)
             self.assertIsNotNone(key)
             state.finish(key, "failed")
-        self.assertIsNone(state.reserve(configuration(), pull(number=51), NOW))
+        self.assertIsNone(state.reserve(configuration(), pull(number=11), NOW))
         tomorrow = NOW + timedelta(days=1)
         self.assertIsNone(state.reserve(configuration(), pull(number=1), tomorrow))
-        self.assertIsNotNone(state.reserve(configuration(), pull(number=51), tomorrow))
-        self.assertEqual(sum(row["aic"] for row in state.value["attempts"].values()), 25_500)
+        self.assertIsNotNone(state.reserve(configuration(), pull(number=11), tomorrow))
+        self.assertEqual(sum(row["aic"] for row in state.value["attempts"].values()), 5_500)
 
     def test_monthly_cap_is_independent_and_resets_without_erasing_attempts(self):
         state = ledger()
@@ -262,8 +266,8 @@ class PollTests(unittest.TestCase):
 
     def test_daily_cutoff_is_shared_across_invocations(self):
         state = ledger()
-        summary, _, _ = self.run_poll(["a/repo"], state, max_attempts=49)
-        self.assertEqual(summary["admitted"], 49)
+        summary, _, _ = self.run_poll(["a/repo"], state, max_attempts=9)
+        self.assertEqual(summary["admitted"], 9)
         summary, snapshots, _ = self.run_poll(["a/repo"], state)
         self.assertEqual(summary["admitted"], 1)
         self.assertEqual(len(snapshots), 1)
@@ -301,7 +305,7 @@ class PollTests(unittest.TestCase):
         runner.assert_not_called()
         self.assertEqual(state.value["attempts"]["1:1"]["status"], "suppressed")
 
-    def test_child_does_not_inherit_publication_or_actions_credentials(self):
+    def test_child_uses_org_token_without_inheriting_pat_publication_or_runtime_credentials(self):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary)
             (output / "result.json").write_text('{"status":"completed"}')
@@ -310,6 +314,7 @@ class PollTests(unittest.TestCase):
             process = Mock()
             process.wait.return_value = 0
             with patch.dict(os.environ, {
+                **ORGANIZATION,
                 "NFV_HOSTED_GITHUB_TOKEN": "publisher", "NFV_HOSTED_STATE_TOKEN": "state",
                 "GH_TOKEN": "gh", "GITHUB_TOKEN": "actions",
                 "ACTIONS_RUNTIME_TOKEN": "runtime", "COPILOT_GITHUB_TOKEN": "inference"
@@ -317,10 +322,70 @@ class PollTests(unittest.TestCase):
                 body = hosted.run_review({}, output, "test-model", "dafny")
             self.assertEqual(body, "accepted report\n")
             env = launch.call_args.kwargs["env"]
-            self.assertEqual(env["COPILOT_GITHUB_TOKEN"], "inference")
+            self.assertEqual(env["NFV_HOSTED_INFERENCE_TOKEN"], "job-token")
+            self.assertEqual(env["NFV_HOSTED_BILLING"], "organization")
             for name in ("NFV_HOSTED_GITHUB_TOKEN", "NFV_HOSTED_STATE_TOKEN",
-                         "GH_TOKEN", "GITHUB_TOKEN", "ACTIONS_RUNTIME_TOKEN"):
+                         "GH_TOKEN", "GITHUB_TOKEN", "ACTIONS_RUNTIME_TOKEN", "COPILOT_GITHUB_TOKEN"):
                 self.assertNotIn(name, env)
+            process.wait.assert_called_once_with(timeout=3600)
+
+    def test_sixty_minute_deadline_terminates_the_worker_tree_and_cannot_publish(self):
+        process, owned_process = Mock(pid=123), Mock()
+        process.wait.side_effect = [subprocess.TimeoutExpired("worker", 3600), 0]
+        with tempfile.TemporaryDirectory() as temporary, \
+                patch.dict(os.environ, ORGANIZATION, clear=True), \
+                patch.object(hosted.subprocess, "Popen", return_value=process), \
+                patch("nfv_workflow.local.process_module") as process_module, \
+                patch("nfv_workflow.local.stop_process") as stop:
+            process_module.return_value.Process.return_value = owned_process
+            with self.assertRaisesRegex(Abstain, "one hour"):
+                hosted.run_review({}, Path(temporary), "test-model", "dafny")
+        process.wait.assert_has_calls([call(timeout=3600), call(timeout=30)])
+        process_module.return_value.Process.assert_called_once_with(123)
+        stop.assert_called_once_with(owned_process)
+
+    def test_parent_rejects_pat_fallback_personal_host_and_mismatched_host_tokens(self):
+        for changes, meta in (
+                ({"NFV_HOSTED_INFERENCE_TOKEN": ""}, {"type": "Organization"}),
+                ({"NFV_HOSTED_INFERENCE_TOKEN": "other-token"}, {"type": "Organization"}),
+                ({"NFV_HOSTED_OWNER_TYPE": "User"}, {"type": "User"}),
+                ({}, {"type": "User"})):
+            with self.subTest(changes=changes, meta=meta), tempfile.TemporaryDirectory() as temporary:
+                state = ledger()
+                state.load = Mock()
+                state.api.request.return_value = {"full_name": "nfv/service", "owner": meta}
+                environment = {**ORGANIZATION, "NFV_HOSTED_STATE_TOKEN": "job-token",
+                               "NFV_HOSTED_GITHUB_TOKEN": "publisher",
+                               "COPILOT_GITHUB_TOKEN": "must-not-fall-back", **changes}
+                with patch.dict(os.environ, environment, clear=True), \
+                        patch.object(hosted, "State", return_value=state), \
+                        patch.object(hosted, "poll") as poll, \
+                        patch("nfv_workflow.cli.require_backend") as preflight:
+                    self.assertEqual(hosted.main([
+                        "poll", "--host", "nfv/service", "--discussion", "42",
+                        "--out", temporary, "--model", "test-model"]), 1)
+                state.load.assert_not_called()
+                preflight.assert_not_called()
+                poll.assert_not_called()
+
+    def test_parent_accepts_organization_host_actions_token_without_a_copilot_pat(self):
+        state = ledger()
+        state.load = Mock()
+        state.api.request.return_value = {"full_name": "nfv/service", "owner": {"type": "Organization"}}
+        environment = {**ORGANIZATION, "NFV_HOSTED_STATE_TOKEN": "job-token",
+                       "NFV_HOSTED_GITHUB_TOKEN": "publisher"}
+        with tempfile.TemporaryDirectory() as temporary, \
+                patch.dict(os.environ, environment, clear=True), \
+                patch.object(hosted, "State", return_value=state), \
+                patch.object(hosted, "poll", return_value={"diagnostics": []}) as poll, \
+                patch("nfv_workflow.cli.require_backend") as preflight:
+            self.assertEqual(hosted.main([
+                "poll", "--host", "nfv/service", "--discussion", "42",
+                "--out", temporary, "--model", "test-model"]), 0)
+        state.load.assert_called_once()
+        preflight.assert_called_once_with("dafny")
+        self.assertEqual(poll.call_args.args[0].token, "publisher")
+        self.assertEqual(poll.call_args.args[2:4], ("nfv/service", 42))
 
 
 if __name__ == "__main__":
