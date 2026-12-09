@@ -71,7 +71,18 @@ the same approved revision is a separately approved fallback.
 The container packages worker dependencies, but the host still needs the
 compatible launcher. These checks do not authorize or start inference.
 
-The user must export credentials **before** starting the launching agent.
+For environment-based authentication, the user exports credentials in the
+launch shell; this does not guarantee inheritance by Copilot's shell tools.
+Before starting NFV, check only presence booleans in the actual launching tool
+environment. WSL Copilot launch/resume has been observed to pass a non-secret
+environment probe while omitting the exported `COPILOT_GITHUB_TOKEN`.
+Token-specific consumption/filtering is unconfirmed; do not assert a cause.
+If the token is absent, stop agent-led inference and require a credential handoff
+documented as supported by that host/version. Re-exporting in a tool shell cannot
+recover a missing value. Never invent aliases, token files, process/keychain
+extraction or guessed bypasses. A working direct user-shell launch does not
+establish skill-managed launch; do not silently substitute that workflow.
+
 The launcher forwards nonempty exported `COPILOT_GITHUB_TOKEN` and `GH_TOKEN`
 to Docker by name, without their values in command arguments or a home mount.
 `GH_TOKEN` is optional source API authentication, not a second model token.

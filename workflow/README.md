@@ -109,7 +109,9 @@ supplied, label-blinded properties and do not exercise that extraction.
 Ask your coding agent to load/invoke **nfv-local** and handle setup, preflight,
 start and later status/result requests. The shell commands below are a
 [secondary reference](#docker-setup-and-cli-reference), not a required manual
-copy/paste workflow. Loading a skill is not installing its runtime.
+copy/paste workflow. Loading a skill is not installing its runtime. Agent-managed
+start also depends on a supported credential handoff to the launching tool
+environment; it is not guaranteed by loading the skill or exporting in Bash.
 
 For PR URL mode, no target checkout, clone or fork is needed. A clone or fork
 may serve your separate development workflow, but is not NFV setup. Committed
@@ -163,11 +165,25 @@ upgrade or change a pinned runtime.
 ### Review a PR from your coding agent
 
 Credential entry remains user-owned in a private terminal, never agent chat.
-Configure and **export** `COPILOT_GITHUB_TOKEN` for the approved inference
-account before starting the agent that launches NFV. Copilot CLI sign-in alone
-does not supply that variable to Docker. The launcher forwards nonempty exported
+For environment-based authentication, configure and **export**
+`COPILOT_GITHUB_TOKEN` for the approved inference account in the launch shell.
+This is not a guarantee that Copilot's shell tools inherit it. Copilot CLI sign-in
+alone does not supply that variable to Docker. The launcher forwards nonempty exported
 `COPILOT_GITHUB_TOKEN` and `GH_TOKEN` by name (`--env KEY`), not values in command
 arguments; it mounts neither your home nor the inspected checkout.
+
+**Credential-handoff boundary:** a WSL Copilot launch/resume has been observed
+to pass an ordinary non-secret environment probe to agent shell tools while
+`COPILOT_GITHUB_TOKEN` was absent there despite being exported in the launch
+shell. Token-specific consumption/filtering is a possible explanation, not a
+confirmed cause. Agent-managed launch is not established end-to-end in that
+configuration. Before starting, check only token-presence booleans in the
+actual tool environment that would invoke NFV. If absent, stop agent-led
+inference and require a credential handoff documented as supported by that
+Copilot host/version. Repeating `export` in a tool shell cannot recover a missing
+value. Do not invent aliases, token files, process/keychain extraction or other
+bypasses. A direct user-owned shell launch is a separate workflow, not proof
+that skill-managed launch works; do not silently substitute it.
 
 `GH_TOKEN` is optional source GitHub API authentication, not a second model
 credential. The source collector reads it directly; `gh auth login` is not an
@@ -190,6 +206,8 @@ Ask Copilot, replacing the placeholders with approved values:
 > This is a PR review, not a benchmark. Keep runs under ~/.local/share/nfv/runs.
 > Handle setup and non-inference preflight; confirm this scope, billing and limits
 > and obtain my explicit authorization before starting inference.
+> If credentials are absent from the launching tool environment, stop and report
+> the unsupported handoff; do not work around it or launch inference.
 > Return the asynchronous run ID, directory and log path immediately.
 > Later status/result/cancel requests must reuse that launcher and runs directory.
 > Keep generated reports local and verbatim. Do not execute PR code or publish anything.
@@ -378,10 +396,12 @@ else
 fi
 ```
 
-This checks shape/export, not credential validity or model access. Use the same
+This checks shape/export only in this shell, not inheritance by agent tools,
+credential validity or model access. Use the same
 one-command-at-a-time procedure for `GH_TOKEN` only if source API authentication
-is needed. Configure credentials before launching Copilot; an existing agent
-cannot acquire new exports from an unrelated shell. Never ask an agent to
+is needed. Exporting before launching/resuming Copilot may still leave its shell
+tools without the token; apply the credential-handoff boundary above.
+An existing agent cannot acquire new exports from an unrelated shell. Never ask an agent to
 retrieve stored credentials for you. If a value was exposed, revoke/rotate it
 on GitHub, replace any reused credential, and re-enter privately; `unset` alone
 does not revoke it. Do not share raw errors that may contain malformed values.
@@ -391,7 +411,8 @@ does not revoke it. Do not share raw errors that may contain malformed values.
 | Absolute launcher missing, or `local`/`start` rejected | Skill/CLI mismatch. Inspect the SHA-scoped install; never fall back to PATH or a development tip. |
 | `docker info` fails | Docker access/daemon problem, separate from CLI compatibility or model authentication. |
 | Source API access/rate-limit failure | Inspect source-access requirements; `GH_TOKEN` is optional for public access and `gh` sign-in is not a collector fallback. |
-| Credential absent, contains whitespace, or was not exported | Re-enter privately and export in the launch environment; never print the value. |
+| User-owned launch shell has no credential, contains whitespace, or has not exported it | Re-enter privately and export there; never print the value. This does not establish inheritance by agent tools. |
+| Launch shell has exported token but agent shell tool does not | Stop agent-led inference. A non-secret probe can distinguish general environment inheritance from token absence, not establish its cause. Require a host/version-documented supported handoff; repeated exports, aliases, token files and process/keychain extraction are not solutions. |
 | SDK sign-in succeeds but inference authentication fails | Sign-in is not session/model access. Preserve the failed run, report a sanitized diagnostic, and investigate without automatic inference retries or billing-account changes. |
 
 ## Choose a review backend
