@@ -1127,6 +1127,19 @@ class AdmissionTests(ScratchTest):
         self.assertIn("<!-- nfv-pr-attempt:owner/project:7:42 -->", self.writes[0]["body"])
         self.assertIn("a" * 40, self.writes[0]["body"])
 
+    def test_start_notice_is_two_compact_lines_with_snapshot_and_retry_links(self):
+        self.assertTrue(admission.admit(self.event, self.api, "42"))
+        marker_line, snapshot, policy = self.writes[0]["body"].splitlines()
+        self.assertEqual(marker_line, "<!-- nfv-pr-attempt:owner/project:7:42 -->")
+        self.assertIn("[head `aaaaaaa`](https://github.com/owner/project/commit/" + "a" * 40 + ")", snapshot)
+        self.assertIn("[base `bbbbbbb`](https://github.com/owner/project/commit/" + "b" * 40 + ")", snapshot)
+        self.assertIn("[Run and diagnostics](https://github.com/owner/project/actions/runs/42)", snapshot)
+        self.assertIn("One automatic attempt", policy)
+        self.assertIn("Keep this record", policy)
+        self.assertIn("maintainers can rerun failures", policy)
+        visible = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", snapshot) + " " + policy
+        self.assertLessEqual(len(visible), 240)
+
     def test_explicit_rerun_reuses_reservation_without_another_start_comment(self):
         self.assertTrue(admission.admit(self.event, self.api, "42"))
         self.assertTrue(admission.admit(self.event, self.api, "42", 2))
