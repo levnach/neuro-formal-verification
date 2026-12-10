@@ -2058,17 +2058,17 @@ class AuditTests(ScratchTest):
         data = bundle()
         report = {"identity": data["identity"], "findings": [], "errors": [],
                   "abstentions": [{"id": "p1", "reason": "</details></summary> escape"}],
-                  "properties": []}
+                  "properties": [{"property": "Keep </details> input\non one line",
+                                  "status": "abstained", "quote": "claim"}]}
         body = comment(report, data, "https://github.com/owner/project/actions/runs/1", 1)
-        parts = body.split("\n\n")
-        self.assertEqual(parts[0], marker(data["identity"]))
-        self.assertEqual(parts[1], f"<details><summary><b>NFV: no refutations in PR #"
-                                   f"{data['identity']['number']}</b></summary>")
-        self.assertEqual(parts[-2:], ["</details>", "<!-- gh-aw-workflow-id: nfv-pr-review -->"])
-        self.assertNotIn("\n\n# NFV:", body)
-        # Untrusted text stays escaped; only the fold and the inner abstention section close <details>.
+        visible = body.split("<details><summary>Full report:", 1)[0]
+        self.assertTrue(visible.startswith(marker(data["identity"])))
+        self.assertIn("# NFV: no refutations in PR #7", visible)
+        self.assertIn("| Property | Outcome | Description |\n| --- | --- | --- |", visible)
+        self.assertIn("| P1 | abstained | Keep &lt;/details&gt; input on one line |", visible)
+        self.assertIn("translated models under their stated assumptions", visible)
+        self.assertTrue(body.endswith("</details>\n\n<!-- gh-aw-workflow-id: nfv-pr-review -->"))
         self.assertEqual(body.count("</details>"), 2)
-        self.assertEqual(body.count("<details>"), 2)
 
     def test_awf_provider_targets_the_api_proxy(self):
         with patch.dict(os.environ, {}, clear=True):
