@@ -1129,14 +1129,21 @@ class AdmissionTests(ScratchTest):
 
     def test_start_notice_is_two_compact_lines_with_snapshot_and_retry_links(self):
         self.assertTrue(admission.admit(self.event, self.api, "42"))
-        marker_line, snapshot, policy = self.writes[0]["body"].splitlines()
+        body = self.writes[0]["body"]
+        marker_line, snapshot, policy = body.split("\n\n", 1)[0].splitlines()
         self.assertEqual(marker_line, "<!-- nfv-pr-attempt:owner/project:7:42 -->")
         self.assertIn("[head `aaaaaaa`](https://github.com/owner/project/commit/" + "a" * 40 + ")", snapshot)
         self.assertIn("[base `bbbbbbb`](https://github.com/owner/project/commit/" + "b" * 40 + ")", snapshot)
         self.assertIn("[Run and diagnostics](https://github.com/owner/project/actions/runs/42)", snapshot)
-        self.assertIn("One automatic attempt", policy)
-        self.assertIn("Keep this record", policy)
-        self.assertIn("maintainers can rerun failures", policy)
+        self.assertIn("Keep this deduplication record", policy)
+        self.assertIn("one automatic review attempt, including failures", policy)
+        self.assertIn("<details><summary>Review behavior and retries</summary>", body)
+        self.assertIn("updated, closed or merged", body)
+        self.assertIn("including when there are no NFV refutations", body)
+        self.assertIn("Operational failures remain visible in the linked run", body)
+        self.assertIn("Later pushes or draft-to-ready transitions do not start another review", body)
+        self.assertIn("rerun the original workflow to retry a failed attempt", body)
+        self.assertTrue(body.endswith("</details>"))
         visible = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", snapshot) + " " + policy
         self.assertLessEqual(len(visible), 240)
 
